@@ -15,7 +15,7 @@ priors and no defaults.
 
 All **31,552 traces** (8 models × 493 items × 2 budgets × 4 samples) were generated on 11–13 Dec 2026 on one RTX 6000 Ada 48 GB
 in **29.8 GPU-hours** of generation (forecast: 40–50), with no gaps or duplicates.
-Next: hand check of the grading, then the brms models. Apertus 1.5 8B is planned as a ninth model.
+Next: hand check of the grading (sheets ready in [`handcheck/`](handcheck/)), then the brms models. Apertus 1.5 8B is planned as a ninth model.
 
 | Model | KV cache | GPU-h | Accuracy, 2k → 16k budget | AIME only, 2k → 16k | AIME traces capped at 16k |
 |---|---|---|---|---|---|
@@ -37,6 +37,8 @@ By difficulty level: [`results/full/accuracy.csv`](results/full/accuracy.csv).
 - **No clear contamination signal:** accuracy at 16k is about the same on AIME 2026 and AIME 2024/25. With 30 new items this is weak evidence.
 
 **Known limitations**
+- **The automatic grading misses some right answers.** About 180 traces (0.6 %) on a few items look right but were graded wrong, mostly because
+  the model put several solutions in separate boxes and only the last was read. To be confirmed in the hand check, then regraded.
 - **DeepSeek-R1-Distill ran with the default KV cache, the other seven with FP8.** With FP8 its first shard was garbage (0.5 % correct at
   16k, 44 % unparsed); the validation step stopped it, and the rerun with the default cache was normal. FP8 is the likely cause.
 - **FP8 could cost some accuracy elsewhere.** On the 42 smoke-test items, Qwen3-8B and gpt-oss show no difference beyond noise, but
@@ -157,6 +159,8 @@ gen/run_smoke.sh       runs one model's smoke test (logs GPU state); run_s2_kvfp
 gen/full_run.sh        full run: every model in configs/full_queue.txt, resumable by shard, stops a model that fails validation
 gen/grab_gpu.sh        waits for the shared GPU to be free, then starts full_run.sh
 gen/summarize_full.py  raw traces → results/full/ tables
+gen/make_handcheck.py  builds the hand-check sheets; gen/score_handcheck.py = grader error rate from the filled-in sheets
+handcheck/             grading hand check: Excel sheets for two coders, key, instructions
 configs/full_queue.txt models and their sampling settings
 gen/gpu_watch.sh       watches the shared GPU and logs/notifies when it becomes free or busy
 docs/smoke_report.md   full timing report

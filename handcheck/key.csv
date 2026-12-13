@@ -1,0 +1,160 @@
+check_id,model,item_id,stratum,budget,sample,status,end,verdict,answer,cell_population,cell_sampled
+H001,allenai/Olmo-3-7B-Think,aime2026_12,AIME-26,2048,1,forced,forced,wrong,109,847,5
+H002,Qwen/Qwen3-4B,aime2026_04,AIME-26,2048,3,forced,forced,wrong,76,749,5
+H003,Qwen/Qwen3-1.7B,aime2025_07,AIME-old,16384,3,forced,forced,wrong,13,880,5
+H004,nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8,math_test_precalculus_625,L3,16384,3,natural,finished,wrong,\begin{pmatrix}\dfrac{16}{49}\\[4pt]\dfrac{48}{49}\\[4pt]\dfrac{24}{49}\end{pmatrix},46,5
+H005,Qwen/Qwen3-4B,aime2026_26,AIME-26,2048,2,forced,forced,wrong,11,749,5
+H006,Qwen/Qwen3-1.7B,aime2025_15,AIME-old,2048,0,forced,forced,unparsed,,53,22
+H007,allenai/Olmo-3-7B-Think,math_test_geometry_795,L3,2048,2,forced,forced,unparsed,,53,22
+H008,allenai/Olmo-3-7B-Think,math_test_geometry_538,L4,2048,2,forced,forced,correct,"(\!8\!,\!-\!2\!)",962,3
+H009,Qwen/Qwen3-8B,math_test_geometry_221,L3,2048,3,forced,forced,correct,30,974,3
+H010,Qwen/Qwen3-1.7B,math_test_precalculus_499,L4,16384,2,natural,finished,correct,"\left[ \dfrac{\pi^2}{8}, \dfrac{5\pi^2}{4} \right]",2142,3
+H011,nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8,math_test_intermediate_algebra_428,L2,2048,1,forced,forced,correct,"3,5,7",420,3
+H012,deepseek-ai/DeepSeek-R1-Distill-Qwen-7B,aime2026_05,AIME-26,2048,0,forced,forced,wrong,13,767,5
+H013,deepseek-ai/DeepSeek-R1-Distill-Qwen-7B,math_test_geometry_965,L5,2048,1,forced,forced,wrong,21,767,5
+H014,openai/gpt-oss-20b,math_test_number_theory_598,L3,2048,1,forced,forced,correct,0.0000672,638,3
+H015,Qwen/Qwen3-8B,math_test_counting_and_probability_731,L5,2048,2,forced,forced,wrong, \dfrac{1}{4} ,715,5
+H016,nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8,math_test_algebra_2476,L2,2048,3,natural,finished,correct,10,2803,3
+H017,allenai/Olmo-3-7B-Think,aime2024_09,AIME-old,2048,2,forced,forced,wrong,1012,847,5
+H018,Qwen/Qwen3-14B,math_test_prealgebra_874,L4,2048,1,forced,forced,wrong,64,667,5
+H019,openai/gpt-oss-20b,math_test_geometry_434,L1,16384,2,forced,forced,correct,28,638,3
+H020,Qwen/Qwen3-14B,aime2025_07,AIME-old,16384,1,natural,finished,wrong,271,47,5
+H021,Qwen/Qwen3-8B,math_test_geometry_456,L2,16384,0,natural,finished,correct,3,2194,3
+H022,Qwen/Qwen3-4B,aime2026_27,AIME-26,2048,0,forced,forced,wrong,137,749,5
+H023,deepseek-ai/DeepSeek-R1-Distill-Qwen-7B,aime2026_10,AIME-26,16384,0,natural,finished,wrong,15,154,5
+H024,allenai/Olmo-3-7B-Think,math_test_algebra_2277,L5,16384,0,natural,finished,correct,0,2062,3
+H025,Qwen/Qwen3-1.7B,math_test_number_theory_838,L5,16384,0,natural,finished,correct,6,2142,3
+H026,deepseek-ai/DeepSeek-R1-Distill-Qwen-7B,math_test_algebra_2176,L5,2048,0,forced,forced,wrong,6,767,5
+H027,allenai/Olmo-3-7B-Think,aime2026_10,AIME-26,16384,3,natural,finished,wrong,103,34,5
+H028,nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8,math_test_precalculus_145,L4,2048,2,answer_cut,finished,wrong,"(-7,\ 16,\ 5)",46,5
+H029,nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8,math_test_counting_and_probability_188,L5,2048,1,forced,forced,wrong,1,672,5
+H030,Qwen/Qwen3-8B,math_test_algebra_661,L3,2048,2,forced,forced,wrong,24,715,5
+H031,Qwen/Qwen3-14B,math_test_intermediate_algebra_428,L2,16384,2,natural,finished,wrong,7,47,5
+H032,Qwen/Qwen3-4B,math_test_prealgebra_874,L4,16384,0,natural,finished,wrong,26,55,5
+H033,nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8,math_test_intermediate_algebra_190,L4,2048,2,forced,forced,correct,2,420,3
+H034,nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8,aime2025_08,AIME-old,2048,2,forced,forced,wrong,101,672,5
+H035,Qwen/Qwen3-14B,math_test_precalculus_1172,L5,2048,2,forced,forced,wrong,14,667,5
+H036,Qwen/Qwen3-4B,aime2024_03,AIME-old,16384,1,forced,forced,wrong,137,749,5
+H037,openai/gpt-oss-20b,aime2025_14,AIME-old,2048,1,forced,forced,wrong,73,670,5
+H038,Qwen/Qwen3-4B,math_test_precalculus_398,L5,16384,3,natural,finished,wrong,"\left( \dfrac{1}{5}, -\dfrac{18}{5} \right)",55,5
+H039,allenai/Olmo-3-7B-Think,math_test_algebra_2257,L4,2048,1,forced,forced,unparsed,,53,22
+H040,openai/gpt-oss-20b,math_test_precalculus_625,L3,16384,0,natural,finished,wrong,\displaystyle \begin{pmatrix}\frac{16}{49}\\[2pt]\frac{48}{49}\\[2pt]\frac{24}{49}\end{pmatrix},27,5
+H041,openai/gpt-oss-20b,aime2026_13,AIME-26,2048,3,forced,forced,wrong,502,670,5
+H042,allenai/Olmo-3-7B-Think,math_test_geometry_473,L4,2048,2,forced,forced,correct,864,962,3
+H043,allenai/Olmo-3-7B-Think,math_test_prealgebra_1995,L3,2048,0,forced,forced,unparsed,,53,22
+H044,nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8,math_test_precalculus_1300,L3,2048,1,natural,finished,wrong,\displaystyle \begin{pmatrix}-\frac{1}{3}\\[2pt]\frac{2}{3}\\[2pt]\frac{5}{3}\end{pmatrix},46,5
+H045,Qwen/Qwen3-1.7B,math_test_precalculus_1199,L4,2048,0,forced,forced,wrong,0,880,5
+H046,Qwen/Qwen3-1.7B,aime2024_14,AIME-old,16384,2,natural,finished,wrong,144,154,5
+H047,Qwen/Qwen3-4B,math_test_geometry_686,L5,16384,1,natural,finished,correct,18 + 2\pi,2189,3
+H048,allenai/Olmo-3-7B-Think,math_test_precalculus_96,L3,2048,2,forced,forced,unparsed,,53,22
+H049,allenai/Olmo-3-7B-Think,math_test_precalculus_768,L5,2048,1,forced,forced,wrong, \pm \sqrt{3} ,847,5
+H050,allenai/Olmo-3-7B-Think,math_test_intermediate_algebra_960,L5,16384,3,forced,forced,unparsed,,53,22
+H051,Qwen/Qwen3-4B,aime2026_13,AIME-26,16384,0,forced,forced,wrong,58,749,5
+H052,Qwen/Qwen3-1.7B,math_test_intermediate_algebra_558,L5,16384,3,forced,forced,wrong,4,880,5
+H053,Qwen/Qwen3-1.7B,math_test_prealgebra_1128,L5,16384,0,natural,finished,wrong,96,154,5
+H054,Qwen/Qwen3-4B,math_test_intermediate_algebra_966,L5,2048,1,forced,forced,correct,16,951,3
+H055,allenai/Olmo-3-7B-Think,math_test_algebra_686,L5,2048,3,forced,forced,unparsed,,53,22
+H056,allenai/Olmo-3-7B-Think,math_test_precalculus_24313,L2,2048,1,forced,forced,unparsed,,53,22
+H057,allenai/Olmo-3-7B-Think,math_test_counting_and_probability_216,L5,2048,2,forced,forced,correct,1940,962,3
+H058,nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8,math_test_number_theory_1032,L3,2048,1,forced,forced,correct,2220,420,3
+H059,deepseek-ai/DeepSeek-R1-Distill-Qwen-7B,math_test_precalculus_768,L5,16384,0,natural,finished,wrong,-3 - 2\sqrt{2},154,5
+H060,allenai/Olmo-3-7B-Think,math_test_prealgebra_951,L5,2048,1,forced,forced,unparsed,,53,22
+H061,Qwen/Qwen3-14B,aime2024_03,AIME-old,16384,1,forced,forced,wrong,373,667,5
+H062,openai/gpt-oss-20b,aime2026_07,AIME-26,2048,0,forced,forced,wrong,720,670,5
+H063,Qwen/Qwen3-8B,aime2024_22,AIME-old,16384,0,natural,finished,wrong,15,61,5
+H064,Qwen/Qwen3-1.7B,math_test_number_theory_679,L2,16384,3,natural,finished,wrong,0,154,5
+H065,allenai/Olmo-3-7B-Think,aime2025_21,AIME-old,16384,0,answer_cut,finished,correct,293,2062,3
+H066,Qwen/Qwen3-14B,math_test_counting_and_probability_181,L5,2048,2,forced,forced,wrong,12,667,5
+H067,deepseek-ai/DeepSeek-R1-Distill-Qwen-7B,math_test_number_theory_753,L4,2048,2,forced,forced,correct,13,504,3
+H068,deepseek-ai/DeepSeek-R1-Distill-Qwen-7B,math_test_geometry_802,L2,16384,3,natural,finished,correct,12,2517,3
+H069,Qwen/Qwen3-8B,aime2025_30,AIME-old,16384,3,forced,forced,wrong,168,715,5
+H070,Qwen/Qwen3-14B,math_test_number_theory_1032,L3,16384,1,natural,finished,correct,2220,2387,3
+H071,openai/gpt-oss-20b,math_test_precalculus_1133,L5,16384,0,no_think_end,finished,unparsed,,53,22
+H072,deepseek-ai/DeepSeek-R1-Distill-Qwen-7B,math_test_precalculus_768,L5,2048,1,forced,forced,wrong,3 - 2\sqrt{2},767,5
+H073,deepseek-ai/DeepSeek-R1-Distill-Qwen-7B,math_test_intermediate_algebra_1197,L5,16384,1,natural,finished,wrong,\dfrac{1}{9},154,5
+H074,Qwen/Qwen3-8B,aime2026_26,AIME-26,16384,0,forced,forced,wrong,396,715,5
+H075,allenai/Olmo-3-7B-Think,math_test_prealgebra_1646,L5,16384,2,natural,finished,wrong,110,34,5
+H076,allenai/Olmo-3-7B-Think,aime2026_28,AIME-26,2048,3,forced,forced,wrong,2020,847,5
+H077,Qwen/Qwen3-1.7B,aime2025_15,AIME-old,2048,1,forced,forced,unparsed,,53,22
+H078,allenai/Olmo-3-7B-Think,math_test_algebra_2680,L2,16384,0,natural,finished,correct,5r^5,2062,3
+H079,Qwen/Qwen3-1.7B,math_test_counting_and_probability_216,L5,2048,2,forced,forced,correct,1940,764,3
+H080,Qwen/Qwen3-14B,aime2025_14,AIME-old,2048,1,forced,forced,wrong,130,667,5
+H081,openai/gpt-oss-20b,math_test_intermediate_algebra_101,L3,16384,2,natural,finished,correct,10,2604,3
+H082,Qwen/Qwen3-8B,aime2025_15,AIME-old,2048,1,forced,forced,wrong,126,715,5
+H083,openai/gpt-oss-20b,math_test_precalculus_398,L5,16384,3,natural,finished,wrong,\begin{pmatrix}\dfrac15\\[2pt]-\dfrac{18}5\end{pmatrix},27,5
+H084,Qwen/Qwen3-1.7B,math_test_intermediate_algebra_2146,L4,2048,3,forced,forced,wrong,181,880,5
+H085,Qwen/Qwen3-4B,math_test_precalculus_398,L5,16384,0,natural,finished,wrong,"\left( \dfrac{1}{5}, -\dfrac{18}{5} \right)",55,5
+H086,openai/gpt-oss-20b,math_test_prealgebra_1908,L3,2048,2,natural,finished,correct,3,2604,3
+H087,nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8,math_test_precalculus_768,L5,16384,0,natural,finished,wrong,"3+2\sqrt2,\;3-2\sqrt2,\;-3+2\sqrt2,\;-3-2\sqrt2",46,5
+H088,openai/gpt-oss-20b,math_test_precalculus_96,L3,2048,2,forced,forced,correct,7/4,638,3
+H089,openai/gpt-oss-20b,math_test_algebra_1343,L4,2048,0,natural,finished,correct,256,2604,3
+H090,Qwen/Qwen3-8B,math_test_algebra_114,L1,2048,2,forced,forced,correct,4,974,3
+H091,nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8,math_test_prealgebra_874,L4,16384,3,natural,finished,wrong,154,46,5
+H092,Qwen/Qwen3-1.7B,math_test_counting_and_probability_508,L3,16384,0,natural,finished,correct,10080,2142,3
+H093,Qwen/Qwen3-14B,aime2024_05,AIME-old,16384,1,natural,finished,wrong,42,47,5
+H094,Qwen/Qwen3-1.7B,math_test_geometry_686,L5,16384,2,natural,finished,wrong,18 + 7\pi,154,5
+H095,allenai/Olmo-3-7B-Think,aime2026_10,AIME-26,16384,0,answer_cut,finished,wrong,103,34,5
+H096,Qwen/Qwen3-14B,math_test_prealgebra_192,L1,2048,1,natural,finished,correct,2,2387,3
+H097,allenai/Olmo-3-7B-Think,aime2026_10,AIME-26,16384,2,natural,finished,wrong,103,34,5
+H098,Qwen/Qwen3-8B,math_test_prealgebra_2019,L2,16384,2,natural,finished,correct,4.5,2194,3
+H099,deepseek-ai/DeepSeek-R1-Distill-Qwen-7B,aime2026_05,AIME-26,2048,1,forced,forced,wrong,5,767,5
+H100,Qwen/Qwen3-4B,math_test_algebra_509,L5,2048,1,forced,forced,correct, \dfrac{13}{6} ,951,3
+H101,deepseek-ai/DeepSeek-R1-Distill-Qwen-7B,math_test_intermediate_algebra_183,L5,16384,0,natural,finished,wrong,"[2, \infty)",154,5
+H102,Qwen/Qwen3-14B,aime2026_30,AIME-26,16384,1,natural,finished,wrong,243,47,5
+H103,allenai/Olmo-3-7B-Think,math_test_algebra_1275,L3,2048,0,forced,forced,unparsed,,53,22
+H104,nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8,math_test_number_theory_459,L3,16384,0,natural,finished,correct,\frac{639}{40},2803,3
+H105,Qwen/Qwen3-14B,math_test_geometry_967,L3,16384,3,natural,finished,correct,72,2387,3
+H106,Qwen/Qwen3-14B,math_test_algebra_524,L2,2048,3,forced,forced,correct,4005,843,3
+H107,nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8,aime2025_23,AIME-old,16384,1,forced,forced,wrong,720,672,5
+H108,Qwen/Qwen3-4B,math_test_intermediate_algebra_894,L3,2048,3,forced,forced,correct,2,951,3
+H109,allenai/Olmo-3-7B-Think,math_test_precalculus_779,L2,2048,2,forced,forced,unparsed,,53,22
+H110,allenai/Olmo-3-7B-Think,math_test_prealgebra_1995,L3,2048,2,forced,forced,unparsed,,53,22
+H111,openai/gpt-oss-20b,math_test_precalculus_625,L3,16384,3,natural,finished,wrong,\begin{pmatrix}\dfrac{16}{49} \\[2pt] \dfrac{48}{49} \\[2pt] \dfrac{24}{49}\end{pmatrix},27,5
+H112,Qwen/Qwen3-14B,math_test_prealgebra_465,L4,16384,1,forced,forced,correct,5,843,3
+H113,deepseek-ai/DeepSeek-R1-Distill-Qwen-7B,math_test_algebra_1814,L2,2048,2,natural,finished,correct,143,2517,3
+H114,Qwen/Qwen3-1.7B,math_test_algebra_224,L4,2048,0,forced,forced,correct,8,764,3
+H115,deepseek-ai/DeepSeek-R1-Distill-Qwen-7B,math_test_precalculus_285,L2,2048,3,forced,forced,correct,6,504,3
+H116,Qwen/Qwen3-4B,math_test_geometry_547,L4,16384,2,natural,finished,correct,54,2189,3
+H117,Qwen/Qwen3-8B,math_test_intermediate_algebra_428,L2,16384,3,natural,finished,wrong,7,61,5
+H118,openai/gpt-oss-20b,math_test_algebra_2036,L3,16384,1,natural,finished,wrong,4\sqrt{7},27,5
+H119,nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8,aime2026_14,AIME-26,2048,0,forced,forced,wrong,112,672,5
+H120,allenai/Olmo-3-7B-Think,math_test_intermediate_algebra_1365,L3,2048,0,forced,forced,unparsed,,53,22
+H121,Qwen/Qwen3-1.7B,math_test_geometry_547,L4,2048,2,forced,forced,wrong,4.5,880,5
+H122,Qwen/Qwen3-8B,aime2024_30,AIME-old,16384,1,natural,finished,wrong,2,61,5
+H123,allenai/Olmo-3-7B-Think,math_test_intermediate_algebra_431,L1,2048,2,forced,forced,unparsed,,53,22
+H124,Qwen/Qwen3-4B,math_test_algebra_849,L1,2048,1,answer_cut,finished,correct,18,2189,3
+H125,deepseek-ai/DeepSeek-R1-Distill-Qwen-7B,math_test_number_theory_1032,L3,2048,3,forced,forced,correct,2220,504,3
+H126,Qwen/Qwen3-1.7B,aime2025_15,AIME-old,2048,2,forced,forced,unparsed,,53,22
+H127,Qwen/Qwen3-4B,aime2024_05,AIME-old,16384,2,natural,finished,wrong,155,55,5
+H128,Qwen/Qwen3-8B,math_test_intermediate_algebra_1388,L5,16384,2,natural,finished,wrong,1,61,5
+H129,deepseek-ai/DeepSeek-R1-Distill-Qwen-7B,math_test_prealgebra_1922,L2,16384,3,natural,finished,correct,1251,2517,3
+H130,nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8,aime2024_04,AIME-old,16384,1,forced,forced,wrong,16,672,5
+H131,Qwen/Qwen3-4B,aime2024_14,AIME-old,16384,2,natural,finished,wrong,593,55,5
+H132,Qwen/Qwen3-1.7B,math_test_algebra_1842,L2,2048,1,forced,forced,correct,49,764,3
+H133,nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8,math_test_number_theory_1257,L4,16384,0,natural,finished,correct,204_{5},2803,3
+H134,Qwen/Qwen3-1.7B,aime2025_26,AIME-old,16384,0,natural,finished,wrong,15,154,5
+H135,Qwen/Qwen3-14B,math_test_intermediate_algebra_1544,L5,16384,2,natural,finished,wrong,4,47,5
+H136,deepseek-ai/DeepSeek-R1-Distill-Qwen-7B,aime2026_18,AIME-26,16384,3,natural,finished,wrong,501,154,5
+H137,allenai/Olmo-3-7B-Think,math_test_precalculus_24313,L2,2048,2,forced,forced,unparsed,,53,22
+H138,Qwen/Qwen3-8B,math_test_prealgebra_465,L4,2048,3,forced,forced,correct,5,974,3
+H139,openai/gpt-oss-20b,math_test_precalculus_1300,L3,16384,0,natural,finished,wrong,\mathbf{v}=\begin{pmatrix}-\dfrac13\\[4pt] \dfrac23\\[4pt]\dfrac53\end{pmatrix},27,5
+H140,Qwen/Qwen3-14B,math_test_intermediate_algebra_2022,L5,2048,1,forced,forced,correct,64,843,3
+H141,openai/gpt-oss-20b,math_test_precalculus_768,L5,16384,3,forced,forced,wrong,"\, -3-2\sqrt{2},\,-3+2\sqrt{2},\,3-2\sqrt{2},\,3+2\sqrt{2}\,",670,5
+H142,allenai/Olmo-3-7B-Think,aime2026_16,AIME-26,2048,3,forced,forced,unparsed,,53,22
+H143,allenai/Olmo-3-7B-Think,math_test_algebra_1275,L3,2048,3,forced,forced,unparsed,,53,22
+H144,openai/gpt-oss-20b,aime2026_27,AIME-26,2048,2,forced,forced,wrong,13,670,5
+H145,allenai/Olmo-3-7B-Think,math_test_precalculus_263,L3,2048,0,forced,forced,wrong,"[-2, -14, -7]^T",847,5
+H146,Qwen/Qwen3-8B,math_test_prealgebra_2037,L4,16384,1,natural,finished,correct,550,2194,3
+H147,allenai/Olmo-3-7B-Think,math_test_precalculus_768,L5,16384,2,natural,finished,wrong,"3 + 2\sqrt{2}, 3 - 2\sqrt{2}, -3 + 2\sqrt{2}, -3 - 2\sqrt{2}",34,5
+H148,nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8,math_test_precalculus_1300,L3,16384,3,natural,finished,unparsed,"\begin{pmatrix}
+-\dfrac13\\[6pt]
+\dfrac23\\[6pt]
+\dfrac53
+\end{pmatrix}",53,22
+H149,Qwen/Qwen3-8B,math_test_prealgebra_874,L4,16384,2,natural,finished,wrong,26,61,5
+H150,openai/gpt-oss-20b,math_test_precalculus_1300,L3,2048,3,natural,finished,unparsed,"\displaystyle 
+\mathbf v=\begin{pmatrix}
+-\frac13\\[4pt]
+\frac23\\[4pt]
+\frac53
+\end{pmatrix}",53,22
