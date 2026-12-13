@@ -1,0 +1,67 @@
+{
+  "model": "openai/gpt-oss-20b",
+  "tag": "shard01of05",
+  "n_items": 99,
+  "samples": 4,
+  "budgets": [
+    2048,
+    16384
+  ],
+  "load_s": 0.0,
+  "phase1_s": 689.9,
+  "phase2_s": 131.6,
+  "phase1_tokens": 2796744,
+  "phase2_tokens": 5997,
+  "phase1_tok_per_s": 4053.9,
+  "phase2_requests": 270,
+  "status_counts": {
+    "natural": 522,
+    "forced": 255,
+    "answer_cut": 15
+  },
+  "by_budget": [
+    {
+      "budget": 2048,
+      "mean_think": 1340.4419,
+      "frac_capped": 0.4823,
+      "accuracy": 0.7222,
+      "frac_unparsed": 0.0
+    },
+    {
+      "budget": 16384,
+      "mean_think": 5327.7677,
+      "frac_capped": 0.1616,
+      "accuracy": 0.9268,
+      "frac_unparsed": 0.0
+    }
+  ],
+  "settings": {
+    "model": "openai/gpt-oss-20b",
+    "smoke": null,
+    "shard": "all/5",
+    "budgets": [
+      2048,
+      16384
+    ],
+    "samples": 4,
+    "style": "harmony",
+    "template_kwargs": "{\"reasoning_effort\": \"high\"}",
+    "temperature": 1.0,
+    "top_p": 1.0,
+    "top_k": 0,
+    "max_num_seqs": 256,
+    "gpu_mem": 0.92,
+    "kv_cache_dtype": "fp8",
+    "quantization": null,
+    "trust_remote_code": false,
+    "seed": 2027,
+    "validate": true
+  },
+  "versions": {
+    "vllm": "0.35.0",
+    "python": "3.12.14"
+  },
+  "gpu": {
+    "nvidia_smi": "NVIDIA RTX 6000 Ada Generation, 595.71.05, 49140 MiB, 45040 MiB"
+  }
+}

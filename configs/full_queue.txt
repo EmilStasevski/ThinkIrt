@@ -1,0 +1,13 @@
+# Full-run queue: core models first, in order. One line: MODEL|extra gen.py arguments.
+# Every model gets: --shard all/5 --kv-cache-dtype fp8 --gpu-mem 0.92 --validate (see gen/full_run.sh).
+# Sampling settings are from each model's generation_config.json / model card (checked 11 Dec 2026).
+Qwen/Qwen3-8B|--template-kwargs '{"enable_thinking": true}'
+openai/gpt-oss-20b|--style harmony --template-kwargs '{"reasoning_effort": "high"}' --temperature 1.0 --top-p 1.0 --top-k 0
+Qwen/Qwen3-1.7B|--template-kwargs '{"enable_thinking": true}'
+#deepseek-ai/DeepSeek-R1-Distill-Qwen-7B|--template-kwargs '{}' --top-k 0
+allenai/Olmo-3-7B-Think|--template-kwargs '{}' --top-k 0
+Qwen/Qwen3-4B|--template-kwargs '{"enable_thinking": true}'
+nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8|--template-kwargs '{}' --temperature 1.0 --top-p 1.0 --top-k 0 --trust-remote-code
+Qwen/Qwen3-14B|--template-kwargs '{"enable_thinking": true}'
+# R1-Distill with an FP8 KV cache produced garbage (12 Dec), so it reruns with the default cache (last flag wins)
+deepseek-ai/DeepSeek-R1-Distill-Qwen-7B|--template-kwargs '{}' --top-k 0 --kv-cache-dtype auto

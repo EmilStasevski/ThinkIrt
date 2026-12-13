@@ -1,0 +1,67 @@
+{
+  "model": "deepseek-ai/DeepSeek-R1-Distill-Qwen-7B",
+  "tag": "shard03of05",
+  "n_items": 98,
+  "samples": 4,
+  "budgets": [
+    2048,
+    16384
+  ],
+  "load_s": 0.0,
+  "phase1_s": 1654.6,
+  "phase2_s": 216.3,
+  "phase1_tokens": 2686004,
+  "phase2_tokens": 11083,
+  "phase1_tok_per_s": 1623.3,
+  "phase2_requests": 289,
+  "status_counts": {
+    "natural": 495,
+    "forced": 263,
+    "answer_cut": 26
+  },
+  "by_budget": [
+    {
+      "budget": 2048,
+      "mean_think": 1706.5153,
+      "frac_capped": 0.5536,
+      "accuracy": 0.6419,
+      "frac_unparsed": 0.0026
+    },
+    {
+      "budget": 16384,
+      "mean_think": 4686.875,
+      "frac_capped": 0.1173,
+      "accuracy": 0.8112,
+      "frac_unparsed": 0.0
+    }
+  ],
+  "settings": {
+    "model": "deepseek-ai/DeepSeek-R1-Distill-Qwen-7B",
+    "smoke": null,
+    "shard": "all/5",
+    "budgets": [
+      2048,
+      16384
+    ],
+    "samples": 4,
+    "style": "think",
+    "template_kwargs": "{}",
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 0,
+    "max_num_seqs": 256,
+    "gpu_mem": 0.92,
+    "kv_cache_dtype": "auto",
+    "quantization": null,
+    "trust_remote_code": false,
+    "seed": 2027,
+    "validate": true
+  },
+  "versions": {
+    "vllm": "0.35.0",
+    "python": "3.12.14"
+  },
+  "gpu": {
+    "nvidia_smi": "NVIDIA RTX 6000 Ada Generation, 595.71.05, 49140 MiB, 45290 MiB"
+  }
+}

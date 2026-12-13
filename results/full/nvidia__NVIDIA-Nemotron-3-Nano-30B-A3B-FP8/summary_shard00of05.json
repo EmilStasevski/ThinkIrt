@@ -1,0 +1,67 @@
+{
+  "model": "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8",
+  "tag": "shard00of05",
+  "n_items": 99,
+  "samples": 4,
+  "budgets": [
+    2048,
+    16384
+  ],
+  "load_s": 118.3,
+  "phase1_s": 1164.5,
+  "phase2_s": 48.1,
+  "phase1_tokens": 2063743,
+  "phase2_tokens": 5598,
+  "phase1_tok_per_s": 1772.3,
+  "phase2_requests": 213,
+  "status_counts": {
+    "natural": 579,
+    "forced": 197,
+    "answer_cut": 16
+  },
+  "by_budget": [
+    {
+      "budget": 2048,
+      "mean_think": 1133.3813,
+      "frac_capped": 0.4015,
+      "accuracy": 0.7904,
+      "frac_unparsed": 0.0
+    },
+    {
+      "budget": 16384,
+      "mean_think": 3624.2525,
+      "frac_capped": 0.096,
+      "accuracy": 0.952,
+      "frac_unparsed": 0.0
+    }
+  ],
+  "settings": {
+    "model": "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8",
+    "smoke": null,
+    "shard": "all/5",
+    "budgets": [
+      2048,
+      16384
+    ],
+    "samples": 4,
+    "style": "think",
+    "template_kwargs": "{}",
+    "temperature": 1.0,
+    "top_p": 1.0,
+    "top_k": 0,
+    "max_num_seqs": 256,
+    "gpu_mem": 0.92,
+    "kv_cache_dtype": "fp8",
+    "quantization": null,
+    "trust_remote_code": true,
+    "seed": 2027,
+    "validate": true
+  },
+  "versions": {
+    "vllm": "0.35.0",
+    "python": "3.12.14"
+  },
+  "gpu": {
+    "nvidia_smi": "NVIDIA RTX 6000 Ada Generation, 595.71.05, 49140 MiB, 45254 MiB"
+  }
+}

@@ -25,6 +25,7 @@ import random
 import re
 import subprocess
 import time
+import zlib
 from pathlib import Path
 
 import pandas as pd
@@ -112,7 +113,7 @@ def main() -> None:
     ap.add_argument("--out", default="runs/smoke")
     sel = ap.add_mutually_exclusive_group(required=True)
     sel.add_argument("--smoke", type=int, help="stratified subset of this many items")
-    sel.add_argument("--shard", help="k/n: every n-th item starting at k")
+    sel.add_argument("--shard", help="k/n: every n-th item starting at k; all/n: every unfinished shard, one model load")
     ap.add_argument("--budgets", type=int, nargs="+", default=[2048, 16384])
     ap.add_argument("--samples", type=int, default=4, help="samples per item and budget")
     ap.add_argument("--style", choices=STYLES, default="think")
@@ -127,19 +128,24 @@ def main() -> None:
     ap.add_argument("--quantization", default=None)
     ap.add_argument("--trust-remote-code", action="store_true")
     ap.add_argument("--seed", type=int, default=2027)
+    ap.add_argument("--validate", action="store_true",
+                    help="stop after the first shard if no_think_end > 5 %% or unparsed > 3 %% (template/parsing bug)")
     args = ap.parse_args()
 
-    from vllm import LLM, SamplingParams
-    from vllm.inputs import TokensPrompt
-    import vllm
+    from vllm import LLM
 
     style = STYLES[args.style]
-    items, tag = select_items(pd.read_parquet(args.items), args.smoke, args.shard, args.seed)
+    all_items = pd.read_parquet(args.items)
     out_dir = Path(args.out) / args.model.replace("/", "__")
     out_dir.mkdir(parents=True, exist_ok=True)
-    done_flag = out_dir / f"summary_{tag}.json"
-    if done_flag.exists():
-        print(f"{done_flag} exists, skipping (delete it to rerun)")
+    if args.shard and args.shard.startswith("all/"):
+        n = int(args.shard.split("/")[1])
+        jobs = [select_items(all_items, None, f"{k}/{n}", args.seed) for k in range(n)]
+    else:
+        jobs = [select_items(all_items, args.smoke, args.shard, args.seed)]
+    jobs = [(it, tag) for it, tag in jobs if not (out_dir / f"summary_{tag}.json").exists()]
+    if not jobs:
+        print(f"{out_dir}: all shards done, skipping (delete summary_*.json to rerun)")
         return
 
     t0 = time.perf_counter()
@@ -149,6 +155,25 @@ def main() -> None:
               quantization=args.quantization, trust_remote_code=args.trust_remote_code,
               seed=args.seed)
     load_s = time.perf_counter() - t0
+    for i, (items, tag) in enumerate(jobs):
+        summary = run_shard(llm, args, style, items, tag, out_dir, load_s if i == 0 else 0.0)
+        if args.validate and i == 0:
+            n_rows = sum(summary["status_counts"].values())
+            bad_end = summary["status_counts"].get("no_think_end", 0) / n_rows
+            unparsed = max(b["frac_unparsed"] for b in summary["by_budget"])
+            if bad_end > 0.05 or unparsed > 0.03:
+                msg = f"no_think_end {bad_end:.1%}, unparsed {unparsed:.1%} in {tag}"
+                (out_dir / "FAILED_VALIDATION").write_text(msg + "\n")
+                print("VALIDATION FAILED:", msg)
+                raise SystemExit(3)
+
+
+def run_shard(llm, args, style: dict, items: pd.DataFrame, tag: str, out_dir: Path, load_s: float) -> dict:
+    from vllm import SamplingParams
+    from vllm.inputs import TokensPrompt
+    import vllm
+
+    done_flag = out_dir / f"summary_{tag}.json"
     tok = llm.get_tokenizer()
     tkw = json.loads(args.template_kwargs)
     force_ids = tok.encode(style["force"], add_special_tokens=False)
@@ -164,7 +189,7 @@ def main() -> None:
             params.append(SamplingParams(
                 n=args.samples, temperature=args.temperature, top_p=args.top_p,
                 top_k=args.top_k, max_tokens=b, skip_special_tokens=False,
-                seed=args.seed + len(meta)))
+                seed=args.seed + zlib.crc32(f"{it.item_id}|{b}".encode()) % 1_000_000))  # same seed whatever the sharding
             meta.append({"item_id": it.item_id, "stratum": it.stratum, "gold": str(it.answer),
                          "budget": b, "prompt_ids": ids})
     t1 = time.perf_counter()
@@ -238,6 +263,7 @@ def main() -> None:
     print(json.dumps({k: summary[k] for k in
                       ("model", "load_s", "phase1_s", "phase2_s", "phase1_tok_per_s",
                        "status_counts")}, indent=2))
+    return summary
 
 
 if __name__ == "__main__":

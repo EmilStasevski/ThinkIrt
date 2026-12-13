@@ -1,0 +1,67 @@
+{
+  "model": "Qwen/Qwen3-14B",
+  "tag": "shard01of05",
+  "n_items": 99,
+  "samples": 4,
+  "budgets": [
+    2048,
+    16384
+  ],
+  "load_s": 0.0,
+  "phase1_s": 4932.9,
+  "phase2_s": 356.7,
+  "phase1_tokens": 3050354,
+  "phase2_tokens": 15239,
+  "phase1_tok_per_s": 618.4,
+  "phase2_requests": 340,
+  "status_counts": {
+    "natural": 452,
+    "forced": 298,
+    "answer_cut": 42
+  },
+  "by_budget": [
+    {
+      "budget": 2048,
+      "mean_think": 1858.6035,
+      "frac_capped": 0.7071,
+      "accuracy": 0.7475,
+      "frac_unparsed": 0.0
+    },
+    {
+      "budget": 16384,
+      "mean_think": 5033.1566,
+      "frac_capped": 0.0455,
+      "accuracy": 0.947,
+      "frac_unparsed": 0.0
+    }
+  ],
+  "settings": {
+    "model": "Qwen/Qwen3-14B",
+    "smoke": null,
+    "shard": "all/5",
+    "budgets": [
+      2048,
+      16384
+    ],
+    "samples": 4,
+    "style": "think",
+    "template_kwargs": "{\"enable_thinking\": true}",
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20,
+    "max_num_seqs": 256,
+    "gpu_mem": 0.92,
+    "kv_cache_dtype": "fp8",
+    "quantization": null,
+    "trust_remote_code": false,
+    "seed": 2027,
+    "validate": true
+  },
+  "versions": {
+    "vllm": "0.35.0",
+    "python": "3.12.14"
+  },
+  "gpu": {
+    "nvidia_smi": "NVIDIA RTX 6000 Ada Generation, 595.71.05, 49140 MiB, 45136 MiB"
+  }
+}

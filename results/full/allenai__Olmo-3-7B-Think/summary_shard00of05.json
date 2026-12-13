@@ -1,0 +1,67 @@
+{
+  "model": "allenai/Olmo-3-7B-Think",
+  "tag": "shard00of05",
+  "n_items": 99,
+  "samples": 4,
+  "budgets": [
+    2048,
+    16384
+  ],
+  "load_s": 40.4,
+  "phase1_s": 4648.9,
+  "phase2_s": 224.7,
+  "phase1_tokens": 3189170,
+  "phase2_tokens": 21957,
+  "phase1_tok_per_s": 686.0,
+  "phase2_requests": 388,
+  "status_counts": {
+    "natural": 404,
+    "forced": 348,
+    "answer_cut": 40
+  },
+  "by_budget": [
+    {
+      "budget": 2048,
+      "mean_think": 1958.4444,
+      "frac_capped": 0.7854,
+      "accuracy": 0.6753,
+      "frac_unparsed": 0.0278
+    },
+    {
+      "budget": 16384,
+      "mean_think": 5619.1641,
+      "frac_capped": 0.0934,
+      "accuracy": 0.9293,
+      "frac_unparsed": 0.0
+    }
+  ],
+  "settings": {
+    "model": "allenai/Olmo-3-7B-Think",
+    "smoke": null,
+    "shard": "all/5",
+    "budgets": [
+      2048,
+      16384
+    ],
+    "samples": 4,
+    "style": "think",
+    "template_kwargs": "{}",
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 0,
+    "max_num_seqs": 256,
+    "gpu_mem": 0.92,
+    "kv_cache_dtype": "fp8",
+    "quantization": null,
+    "trust_remote_code": false,
+    "seed": 2027,
+    "validate": true
+  },
+  "versions": {
+    "vllm": "0.35.0",
+    "python": "3.12.14"
+  },
+  "gpu": {
+    "nvidia_smi": "NVIDIA RTX 6000 Ada Generation, 595.71.05, 49140 MiB, 45338 MiB"
+  }
+}

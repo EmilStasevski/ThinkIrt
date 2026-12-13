@@ -11,9 +11,42 @@ priors and no defaults.
 
 ---
 
-## Status (9 Dec 2026): smoke test done, full run not started
+## Status (13 Dec 2026): data generation finished for 8 models
 
-The smoke test measures what generating all the data really costs on our GPU (RTX 6000 Ada 48 GB) before we commit to a design.
+All **31,552 traces** (8 models × 493 items × 2 budgets × 4 samples) were generated on 11–13 Dec 2026 on one RTX 6000 Ada 48 GB
+in **29.8 GPU-hours** of generation (forecast: 40–50), with no gaps or duplicates.
+Next: hand check of the grading, then the brms models. Apertus 1.5 8B is planned as a ninth model.
+
+| Model | KV cache | GPU-h | Accuracy, 2k → 16k budget | AIME only, 2k → 16k | AIME traces capped at 16k |
+|---|---|---|---|---|---|
+| Qwen3-1.7B | FP8 | 1.8 | 66.5 % → 80.8 % | 8.1 % → 35.3 % | 51.7 % |
+| Qwen3-4B | FP8 | 2.8 | 70.2 % → 89.0 % | 11.4 % → 61.9 % | 40.8 % |
+| Qwen3-8B | FP8 | 4.0 | 70.7 % → 90.0 % | 10.6 % → 65.0 % | 38.6 % |
+| Qwen3-14B | FP8 | 7.5 | 72.4 % → 91.4 % | 14.2 % → 68.1 % | 33.3 % |
+| DeepSeek-R1-Distill-Qwen-7B | **default** | 2.5 | 68.6 % → 84.6 % | 12.2 % → 43.6 % | 35.0 % |
+| Olmo-3-7B-Think | FP8 | 7.9 | 63.7 % → 89.7 % | 9.7 % → 59.4 % | 51.1 % |
+| gpt-oss-20b | FP8 | 1.2 | 74.2 % → 90.2 % | 20.0 % → 65.8 % | 64.2 % |
+| NVIDIA-Nemotron-3-Nano-30B-A3B-FP8 | FP8 | 2.0 | 73.4 % → 90.1 % | 14.4 % → 61.9 % | 56.7 % |
+
+Automatic grading (Math-Verify), **not yet hand-checked**; unparsed answers count as wrong (at most 0.2 %, except OLMo at 2k: 1.9 %).
+By difficulty level: [`results/full/accuracy.csv`](results/full/accuracy.csv).
+
+- **Extra thinking pays off mostly on hard items:** over all models, AIME goes from 13 % to 58 %, MATH level 1 from 95 % to 98 %.
+- **Ceiling effect:** at 16k, every sample of every model is correct on 334 of the 493 items, so those items say little about model differences.
+- **The 16k cap still bites on AIME** (last column), so modelling thinking length as right-censored matters.
+- **No clear contamination signal:** accuracy at 16k is about the same on AIME 2026 and AIME 2024/25. With 30 new items this is weak evidence.
+
+**Known limitations**
+- **DeepSeek-R1-Distill ran with the default KV cache, the other seven with FP8.** With FP8 its first shard was garbage (0.5 % correct at
+  16k, 44 % unparsed); the validation step stopped it, and the rerun with the default cache was normal. FP8 is the likely cause.
+- **FP8 could cost some accuracy elsewhere.** On the 42 smoke-test items, Qwen3-8B and gpt-oss show no difference beyond noise, but
+  Qwen3-1.7B scored 3.6 points lower at 2k (SE 1.6). The 4B, 14B, OLMo and Nemotron have no such comparison yet.
+
+---
+
+## Smoke test (9 Dec 2026)
+
+The smoke test measured what generating all the data would cost on our GPU (RTX 6000 Ada 48 GB) before we committed to a design.
 42 items (6 per stratum) × 2 budgets × 4 samples = 336 traces per model, run with the same `gen/gen.py` as the full run.
 Full report: [`docs/smoke_report.md`](docs/smoke_report.md). Raw summaries: [`results/`](results/).
 
@@ -30,11 +63,11 @@ Full report: [`docs/smoke_report.md`](docs/smoke_report.md). Raw summaries: [`re
   Every model had 0 % unparsed answers and 0 % missing end-of-thinking markers.
 - **Decoding is limited by the KV cache, not by model size.** At 18k tokens per sequence only ~10 sequences fit for the 8B, so
   throughput ≈ 960 GB/s ÷ 16 GB × ~10 ≈ 600 tok/s, as measured. An **FP8 KV cache** doubles concurrency (+67 % throughput,
-  accuracy unchanged within noise). We will use it for every model.
+  accuracy unchanged within noise for the 8B). The full run used it for every model except R1-Distill (see above).
 - **Sharing the GPU** with another group's job cost ~40 % of throughput (1.7B: 719 vs 1,167 tok/s). The full run needs the whole card.
 - **The 16k cap is tight on hard items:** 46–54 % of AIME traces are capped for Qwen3-1.7B and gpt-oss (the plan's threshold is 30 %).
 
-### Estimated full run (493 items × 2 budgets × 4 samples ≈ 40,000 traces)
+### Forecast made from the smoke test (493 items × 2 budgets × 4 samples = 3,944 traces per model)
 
 | Panel | Default KV | FP8 KV |
 |---|---|---|
@@ -49,7 +82,6 @@ Three models are measured; the other five are extrapolated from their KV size pe
 - **GPU:** the whole 48 GB card (≥ 44 GB free). 14B (BF16), Nemotron-30B and 32B do not load beside another 20 GB job.
 - **Disk:** ~135 GB of weights for the core panel (+33 GB for 32B, +65 GB for reserves); outputs ~2 GB.
   Downloading, running and deleting one model at a time needs ~45 GB at peak.
-- **Open blocker:** the server disk is full. The remaining smoke tests and the full run wait for more disk space.
 
 ---
 
@@ -106,7 +138,7 @@ Headline outputs:
 | Date | Milestone |
 |---|---|
 | 16 Dec 2026 | Q&A / approval, with the smoke-test numbers |
-| 18 Dec 2026 | Design freeze; full run starts |
+| 11–13 Dec 2026 | Full run of the 8 core models (done, planned for 18 Dec) |
 | 3 Jan 2027 | Data freeze (`acc.parquet`, `len.parquet`) |
 | 10 Jan 2027 | Binding registration |
 | 31 Jan 2027 | Slides due |
@@ -122,10 +154,14 @@ gen/make_items.py      build the frozen item file from MATH-500 and AIME
 gen/gen.py             generation with budget forcing, quick grading and timing (smoke test and full run)
 gen/extrapolate.py     smoke-test measurements → GPU-hour forecast with a bootstrap interval
 gen/run_smoke.sh       runs one model's smoke test (logs GPU state); run_s2_kvfp8.sh = the FP8-KV variant
+gen/full_run.sh        full run: every model in configs/full_queue.txt, resumable by shard, stops a model that fails validation
+gen/grab_gpu.sh        waits for the shared GPU to be free, then starts full_run.sh
+gen/summarize_full.py  raw traces → results/full/ tables
+configs/full_queue.txt models and their sampling settings
 gen/gpu_watch.sh       watches the shared GPU and logs/notifies when it becomes free or busy
 docs/smoke_report.md   full timing report
 docs/vllm-lock.txt     pinned Python environment (vLLM 0.35.0, torch 2.14.0+cu132)
-results/               smoke-test summary JSONs (smoke = free GPU, s2_kvfp8 = FP8 KV, smoke_shared = shared GPU)
+results/               full = full-run table and shard summaries; smoke-test summary JSONs (smoke = free GPU, s2_kvfp8 = FP8 KV, smoke_shared = shared GPU)
 ```
 
 Reproduce the smoke test and the forecast:
