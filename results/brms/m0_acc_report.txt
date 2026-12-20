@@ -1,0 +1,83 @@
+Model m0_acc | ability and budget gain (logit scale); implied P(correct) on an average MATH level-3 and AIME-level item
+
+             llm ability ability_q5 ability_q95 gain_logit gain_q5 gain_q95
+     gpt-oss-20b    7.44       7.02        7.88       3.73    3.45     4.01
+       Qwen3-14B    7.41       6.97        7.87       4.32    4.03     4.61
+ Nemotron-3-Nano    7.33       6.89        7.78       3.81    3.54     4.08
+        Qwen3-8B    7.03       6.59        7.47       4.19    3.92     4.46
+        Qwen3-4B    6.88       6.44        7.32       4.13    3.86     4.40
+       OLMo-3-7B    6.44       6.01        6.88       4.93    4.65     5.21
+   R1-Distill-7B    6.16       5.73        6.59       3.26    3.00     3.52
+      Qwen3-1.7B    5.59       5.16        6.03       2.80    2.55     3.04
+ L3_2k L3_16k AIME_2k AIME_16k p_gain_le_0
+ 0.912  0.987   0.370    0.717           0
+ 0.899  0.989   0.341    0.739           0
+ 0.906  0.987   0.356    0.712           0
+ 0.884  0.986   0.312    0.702           0
+ 0.879  0.984   0.302    0.686           0
+ 0.833  0.984   0.235    0.683           0
+ 0.864  0.970   0.278    0.581           0
+ 0.846  0.954   0.252    0.504           0
+
+P(row model abler than column model):
+                gpt-oss-20b Qwen3-14B Nemotron-3-Nano Qwen3-8B Qwen3-4B
+gpt-oss-20b            0.00      0.59            0.82     1.00     1.00
+Qwen3-14B              0.41      0.00            0.76     1.00     1.00
+Nemotron-3-Nano        0.18      0.24            0.00     1.00     1.00
+Qwen3-8B               0.00      0.00            0.00     0.00     0.91
+Qwen3-4B               0.00      0.00            0.00     0.09     0.00
+OLMo-3-7B              0.00      0.00            0.00     0.00     0.00
+R1-Distill-7B          0.00      0.00            0.00     0.00     0.00
+Qwen3-1.7B             0.00      0.00            0.00     0.00     0.00
+                OLMo-3-7B R1-Distill-7B Qwen3-1.7B
+gpt-oss-20b          1.00          1.00          1
+Qwen3-14B            1.00          1.00          1
+Nemotron-3-Nano      1.00          1.00          1
+Qwen3-8B             1.00          1.00          1
+Qwen3-4B             1.00          1.00          1
+OLMo-3-7B            0.00          0.99          1
+R1-Distill-7B        0.01          0.00          1
+Qwen3-1.7B           0.00          0.00          0
+
+Variance components and correlations:
+$item
+$item$sd
+          Estimate Est.Error     Q2.5    Q97.5
+Intercept 3.699685 0.1815048 3.376414 4.098894
+
+
+$llm
+$llm$sd
+           Estimate Est.Error      Q2.5    Q97.5
+Intercept 0.8719247 0.3255435 0.4631940 1.703896
+hi_c      0.9159745 0.3650788 0.4701706 1.910684
+
+$llm$cor
+, , Intercept
+
+           Estimate Est.Error       Q2.5     Q97.5
+Intercept 1.0000000 0.0000000  1.0000000 1.0000000
+hi_c      0.3175418 0.3072774 -0.3572082 0.8110592
+
+, , hi_c
+
+           Estimate Est.Error       Q2.5     Q97.5
+Intercept 0.3175418 0.3072774 -0.3572082 0.8110592
+hi_c      1.0000000 0.0000000  1.0000000 1.0000000
+
+
+$llm$cov
+, , Intercept
+
+           Estimate Est.Error       Q2.5    Q97.5
+Intercept 0.8662048 0.7938535  0.2145487 2.903265
+hi_c      0.2933945 0.4256664 -0.2740488 1.367703
+
+, , hi_c
+
+           Estimate Est.Error       Q2.5    Q97.5
+Intercept 0.2933945 0.4256664 -0.2740488 1.367703
+hi_c      0.9722586 0.9409843  0.2210604 3.650713
+
+
+

@@ -1,0 +1,33 @@
+Model m0_acc | rows: 7888 | minutes: 0 | brms 2.24.1 
+
+ Family: binomial 
+  Links: mu = logit 
+Formula: k | trials(n) ~ 1 + hi_c + level_c + log_params_c + (1 + hi_c | llm) + (1 | item) 
+   Data: structure(list(llm = c("Nemotron-3-Nano", "Nemotro (Number of observations: 7888) 
+  Draws: 4 chains, each with iter = 2000; warmup = 1000; thin = 1;
+         total post-warmup draws = 4000
+
+Multilevel Hyperparameters:
+~item (Number of levels: 493) 
+              Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS Tail_ESS
+sd(Intercept)     3.70      0.18     3.38     4.10 1.02      341      771
+
+~llm (Number of levels: 8) 
+                    Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS Tail_ESS
+sd(Intercept)           0.87      0.33     0.46     1.70 1.00     1235     1566
+sd(hi_c)                0.92      0.37     0.47     1.91 1.00     1130     1583
+cor(Intercept,hi_c)     0.32      0.31    -0.36     0.81 1.00     1296     2113
+
+Regression Coefficients:
+             Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS Tail_ESS
+Intercept        6.45      0.45     5.45     7.26 1.00      725     1127
+hi_c             3.45      0.43     2.34     4.09 1.01      918     1192
+level_c         -4.63      0.27    -5.16    -4.11 1.03      190      284
+log_params_c     0.24      0.73    -1.16     1.69 1.00     1782     2163
+
+Draws were sampled using sample(hmc). For each parameter, Bulk_ESS
+and Tail_ESS are effective sample size measures, and Rhat is the potential
+scale reduction factor on split chains (at convergence, Rhat = 1).
+
+DIAGNOSTICS: divergences 0 | max R-hat 1.0259 | min ESS ratio 0.047 
+parameters with R-hat > 1.01: 71 | ESS bulk < 400: 60 | ESS tail < 400: 1 

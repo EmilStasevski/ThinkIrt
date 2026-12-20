@@ -1,0 +1,112 @@
+Model m1 | ability and budget gain (logit scale); implied accuracy over all MATH level-3 and all AIME-level items
+
+             llm ability ability_q5 ability_q95 gain_logit gain_q5 gain_q95
+     gpt-oss-20b    8.51       7.88        9.18       4.23    3.77     4.70
+ Nemotron-3-Nano    8.38       7.78        9.05       4.29    3.85     4.76
+       Qwen3-14B    8.36       7.75        9.02       5.04    4.54     5.57
+        Qwen3-8B    8.04       7.44        8.70       5.01    4.54     5.51
+        Qwen3-4B    7.78       7.20        8.41       4.98    4.52     5.49
+       OLMo-3-7B    7.30       6.72        7.93       5.70    5.20     6.20
+   R1-Distill-7B    7.03       6.47        7.64       3.87    3.44     4.31
+      Qwen3-1.7B    6.50       5.96        7.09       3.35    2.99     3.73
+ L3_2k L3_16k AIME_2k AIME_16k p_gain_le_0
+ 0.917  0.987   0.376    0.729           0
+ 0.912  0.987   0.363    0.722           0
+ 0.897  0.989   0.330    0.747           0
+ 0.885  0.987   0.307    0.722           0
+ 0.875  0.985   0.289    0.703           0
+ 0.834  0.984   0.231    0.692           0
+ 0.866  0.972   0.275    0.596           0
+ 0.853  0.961   0.256    0.529           0
+
+P(row model abler than column model):
+                gpt-oss-20b Nemotron-3-Nano Qwen3-14B Qwen3-8B Qwen3-4B
+gpt-oss-20b            0.00            0.87       0.9     1.00     1.00
+Nemotron-3-Nano        0.13            0.00       0.6     1.00     1.00
+Qwen3-14B              0.10            0.40       0.0     1.00     1.00
+Qwen3-8B               0.00            0.00       0.0     0.00     0.99
+Qwen3-4B               0.00            0.00       0.0     0.01     0.00
+OLMo-3-7B              0.00            0.00       0.0     0.00     0.00
+R1-Distill-7B          0.00            0.00       0.0     0.00     0.00
+Qwen3-1.7B             0.00            0.00       0.0     0.00     0.00
+                OLMo-3-7B R1-Distill-7B Qwen3-1.7B
+gpt-oss-20b          1.00          1.00          1
+Nemotron-3-Nano      1.00          1.00          1
+Qwen3-14B            1.00          1.00          1
+Qwen3-8B             1.00          1.00          1
+Qwen3-4B             1.00          1.00          1
+OLMo-3-7B            0.00          0.99          1
+R1-Distill-7B        0.01          0.00          1
+Qwen3-1.7B           0.00          0.00          0
+
+Variance components and correlations:
+$item
+$item$sd
+                    Estimate  Est.Error      Q2.5     Q97.5
+eta_Intercept      4.0483929 0.23570005 3.5988023 4.5294747
+logalpha_Intercept 0.5810893 0.04095791 0.5018431 0.6649337
+
+$item$cor
+, , eta_Intercept
+
+                     Estimate  Est.Error       Q2.5      Q97.5
+eta_Intercept       1.0000000 0.00000000  1.0000000 1.00000000
+logalpha_Intercept -0.1056292 0.09112246 -0.2822464 0.07461022
+
+, , logalpha_Intercept
+
+                     Estimate  Est.Error       Q2.5      Q97.5
+eta_Intercept      -0.1056292 0.09112246 -0.2822464 0.07461022
+logalpha_Intercept  1.0000000 0.00000000  1.0000000 1.00000000
+
+
+$item$cov
+, , eta_Intercept
+
+                     Estimate Est.Error       Q2.5      Q97.5
+eta_Intercept      16.4450257 1.9154315 12.9513782 20.5161410
+logalpha_Intercept -0.2526915 0.2219019 -0.7065389  0.1727129
+
+, , logalpha_Intercept
+
+                     Estimate  Est.Error       Q2.5     Q97.5
+eta_Intercept      -0.2526915 0.22190194 -0.7065389 0.1727129
+logalpha_Intercept  0.3393419 0.04789405  0.2518465 0.4421369
+
+
+
+$llm
+$llm$sd
+              Estimate Est.Error      Q2.5    Q97.5
+eta_Intercept 1.456558 0.8786939 0.5410477 3.872951
+eta_hi_c      1.486273 0.7510391 0.5824752 3.389514
+
+$llm$cor
+, , eta_Intercept
+
+               Estimate Est.Error       Q2.5     Q97.5
+eta_Intercept 1.0000000 0.0000000  1.0000000 1.0000000
+eta_hi_c      0.4760147 0.3322419 -0.2961006 0.9415586
+
+, , eta_hi_c
+
+               Estimate Est.Error       Q2.5     Q97.5
+eta_Intercept 0.4760147 0.3322419 -0.2961006 0.9415586
+eta_hi_c      1.0000000 0.0000000  1.0000000 1.0000000
+
+
+$llm$cov
+, , eta_Intercept
+
+              Estimate Est.Error       Q2.5     Q97.5
+eta_Intercept 2.893470  3.993511  0.2927327 14.999752
+eta_hi_c      1.601629  2.474079 -0.2917431  9.393372
+
+, , eta_hi_c
+
+              Estimate Est.Error       Q2.5     Q97.5
+eta_Intercept 1.601629  2.474079 -0.2917431  9.393372
+eta_hi_c      2.772927  3.103299  0.3392773 11.488806
+
+
+

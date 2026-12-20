@@ -7,7 +7,7 @@ prior_only <- length(a) > 3 && a[4] == "prior"
 dat <- if (frac < 1) subset_items(frac) else list(acc = acc, len = len)
 s <- spec(name, dat$acc, dat$len)
 tag <- paste0(name, if (frac < 1) paste0("_sub", frac * 100) else "", if (algo != "sampling") paste0("_", algo) else "",
-              if (prior_only) "_prior" else "")
+              if (prior_only) "_prior" else "", if (len_samples < 4 && name != "m0_acc" && name != "m1") paste0("_len", len_samples) else "")
 validate_prior(s$prior, s$f, data = s$data, family = s$family)        # errors if a prior names a parameter that does not exist
 t0 <- Sys.time()
 args <- list(formula = s$f, data = s$data, prior = s$prior, init = 0, seed = 2027, file = file.path("fits", tag),

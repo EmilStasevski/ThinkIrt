@@ -1,0 +1,28 @@
+Model m0_acc_sub20_pathfinder | rows: 1584 | minutes: 0.4 | brms 2.24.1 
+
+ Family: binomial 
+  Links: mu = logit 
+Formula: k | trials(n) ~ 1 + hi_c + level_c + log_params_c + (1 + hi_c | llm) + (1 | item) 
+   Data: structure(list(llm = c("Nemotron-3-Nano", "Nemotro (Number of observations: 1584) 
+  Draws: 1 chains, each with iter = 1000; warmup = 0; thin = 1;
+         total post-warmup draws = 1000
+
+Multilevel Hyperparameters:
+~item (Number of levels: 99) 
+              Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS Tail_ESS
+sd(Intercept)     8.96      0.07     8.64     8.97 1.06       47       10
+
+~llm (Number of levels: 8) 
+                    Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS Tail_ESS
+sd(Intercept)           1.88      0.03     1.80     1.89 1.08        7        7
+sd(hi_c)                2.60      0.04     2.59     2.68 1.07       43        9
+cor(Intercept,hi_c)     0.37      0.02     0.29     0.37 1.07       41        9
+
+Regression Coefficients:
+             Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS Tail_ESS
+hi_c             3.37      0.03     3.37     3.47 1.07       18        9
+level_c         -4.38      0.02    -4.39    -4.37 1.07       20        9
+Intercept        4.53      0.03     4.52     4.62 1.07        9        8
+log_params_c     0.07      0.01     0.07     0.08 1.06       46       11
+
+Draws were sampled using pathfinder(). 

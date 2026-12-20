@@ -6,6 +6,10 @@ dir.create("results/brms", showWarnings = FALSE, recursive = TRUE)
 
 acc <- read.csv("analysis/data/acc.csv")
 len <- read.csv("analysis/data/len.csv")
+# Plan §12 fallback when length fits are too slow: keep only the first LEN_SAMPLES of the 4 traces per model x item x budget.
+# On the 16-core laptop the full table (31,552 traces) needed ~5 h for m0_len alone.
+len_samples <- as.integer(Sys.getenv("LEN_SAMPLES", "4"))
+len <- filter(len, sample < len_samples)
 
 # ---- priors and formulas, exactly as in the plan unless marked ----
 pri_rasch <- c(prior(normal(0, 1.5), class = Intercept),
