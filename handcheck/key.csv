@@ -1,160 +1,678 @@
-check_id,model,item_id,stratum,budget,sample,status,end,verdict,answer,cell_population,cell_sampled
-H001,allenai/Olmo-3-7B-Think,aime2026_12,AIME-26,2048,1,forced,forced,wrong,109,847,5
-H002,Qwen/Qwen3-4B,aime2026_04,AIME-26,2048,3,forced,forced,wrong,76,749,5
-H003,Qwen/Qwen3-1.7B,aime2025_07,AIME-old,16384,3,forced,forced,wrong,13,880,5
-H004,nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8,math_test_precalculus_625,L3,16384,3,natural,finished,wrong,\begin{pmatrix}\dfrac{16}{49}\\[4pt]\dfrac{48}{49}\\[4pt]\dfrac{24}{49}\end{pmatrix},46,5
-H005,Qwen/Qwen3-4B,aime2026_26,AIME-26,2048,2,forced,forced,wrong,11,749,5
-H006,Qwen/Qwen3-1.7B,aime2025_15,AIME-old,2048,0,forced,forced,unparsed,,53,22
-H007,allenai/Olmo-3-7B-Think,math_test_geometry_795,L3,2048,2,forced,forced,unparsed,,53,22
-H008,allenai/Olmo-3-7B-Think,math_test_geometry_538,L4,2048,2,forced,forced,correct,"(\!8\!,\!-\!2\!)",962,3
-H009,Qwen/Qwen3-8B,math_test_geometry_221,L3,2048,3,forced,forced,correct,30,974,3
-H010,Qwen/Qwen3-1.7B,math_test_precalculus_499,L4,16384,2,natural,finished,correct,"\left[ \dfrac{\pi^2}{8}, \dfrac{5\pi^2}{4} \right]",2142,3
-H011,nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8,math_test_intermediate_algebra_428,L2,2048,1,forced,forced,correct,"3,5,7",420,3
-H012,deepseek-ai/DeepSeek-R1-Distill-Qwen-7B,aime2026_05,AIME-26,2048,0,forced,forced,wrong,13,767,5
-H013,deepseek-ai/DeepSeek-R1-Distill-Qwen-7B,math_test_geometry_965,L5,2048,1,forced,forced,wrong,21,767,5
-H014,openai/gpt-oss-20b,math_test_number_theory_598,L3,2048,1,forced,forced,correct,0.0000672,638,3
-H015,Qwen/Qwen3-8B,math_test_counting_and_probability_731,L5,2048,2,forced,forced,wrong, \dfrac{1}{4} ,715,5
-H016,nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8,math_test_algebra_2476,L2,2048,3,natural,finished,correct,10,2803,3
-H017,allenai/Olmo-3-7B-Think,aime2024_09,AIME-old,2048,2,forced,forced,wrong,1012,847,5
-H018,Qwen/Qwen3-14B,math_test_prealgebra_874,L4,2048,1,forced,forced,wrong,64,667,5
-H019,openai/gpt-oss-20b,math_test_geometry_434,L1,16384,2,forced,forced,correct,28,638,3
-H020,Qwen/Qwen3-14B,aime2025_07,AIME-old,16384,1,natural,finished,wrong,271,47,5
-H021,Qwen/Qwen3-8B,math_test_geometry_456,L2,16384,0,natural,finished,correct,3,2194,3
-H022,Qwen/Qwen3-4B,aime2026_27,AIME-26,2048,0,forced,forced,wrong,137,749,5
-H023,deepseek-ai/DeepSeek-R1-Distill-Qwen-7B,aime2026_10,AIME-26,16384,0,natural,finished,wrong,15,154,5
-H024,allenai/Olmo-3-7B-Think,math_test_algebra_2277,L5,16384,0,natural,finished,correct,0,2062,3
-H025,Qwen/Qwen3-1.7B,math_test_number_theory_838,L5,16384,0,natural,finished,correct,6,2142,3
-H026,deepseek-ai/DeepSeek-R1-Distill-Qwen-7B,math_test_algebra_2176,L5,2048,0,forced,forced,wrong,6,767,5
-H027,allenai/Olmo-3-7B-Think,aime2026_10,AIME-26,16384,3,natural,finished,wrong,103,34,5
-H028,nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8,math_test_precalculus_145,L4,2048,2,answer_cut,finished,wrong,"(-7,\ 16,\ 5)",46,5
-H029,nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8,math_test_counting_and_probability_188,L5,2048,1,forced,forced,wrong,1,672,5
-H030,Qwen/Qwen3-8B,math_test_algebra_661,L3,2048,2,forced,forced,wrong,24,715,5
-H031,Qwen/Qwen3-14B,math_test_intermediate_algebra_428,L2,16384,2,natural,finished,wrong,7,47,5
-H032,Qwen/Qwen3-4B,math_test_prealgebra_874,L4,16384,0,natural,finished,wrong,26,55,5
-H033,nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8,math_test_intermediate_algebra_190,L4,2048,2,forced,forced,correct,2,420,3
-H034,nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8,aime2025_08,AIME-old,2048,2,forced,forced,wrong,101,672,5
-H035,Qwen/Qwen3-14B,math_test_precalculus_1172,L5,2048,2,forced,forced,wrong,14,667,5
-H036,Qwen/Qwen3-4B,aime2024_03,AIME-old,16384,1,forced,forced,wrong,137,749,5
-H037,openai/gpt-oss-20b,aime2025_14,AIME-old,2048,1,forced,forced,wrong,73,670,5
-H038,Qwen/Qwen3-4B,math_test_precalculus_398,L5,16384,3,natural,finished,wrong,"\left( \dfrac{1}{5}, -\dfrac{18}{5} \right)",55,5
-H039,allenai/Olmo-3-7B-Think,math_test_algebra_2257,L4,2048,1,forced,forced,unparsed,,53,22
-H040,openai/gpt-oss-20b,math_test_precalculus_625,L3,16384,0,natural,finished,wrong,\displaystyle \begin{pmatrix}\frac{16}{49}\\[2pt]\frac{48}{49}\\[2pt]\frac{24}{49}\end{pmatrix},27,5
-H041,openai/gpt-oss-20b,aime2026_13,AIME-26,2048,3,forced,forced,wrong,502,670,5
-H042,allenai/Olmo-3-7B-Think,math_test_geometry_473,L4,2048,2,forced,forced,correct,864,962,3
-H043,allenai/Olmo-3-7B-Think,math_test_prealgebra_1995,L3,2048,0,forced,forced,unparsed,,53,22
-H044,nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8,math_test_precalculus_1300,L3,2048,1,natural,finished,wrong,\displaystyle \begin{pmatrix}-\frac{1}{3}\\[2pt]\frac{2}{3}\\[2pt]\frac{5}{3}\end{pmatrix},46,5
-H045,Qwen/Qwen3-1.7B,math_test_precalculus_1199,L4,2048,0,forced,forced,wrong,0,880,5
-H046,Qwen/Qwen3-1.7B,aime2024_14,AIME-old,16384,2,natural,finished,wrong,144,154,5
-H047,Qwen/Qwen3-4B,math_test_geometry_686,L5,16384,1,natural,finished,correct,18 + 2\pi,2189,3
-H048,allenai/Olmo-3-7B-Think,math_test_precalculus_96,L3,2048,2,forced,forced,unparsed,,53,22
-H049,allenai/Olmo-3-7B-Think,math_test_precalculus_768,L5,2048,1,forced,forced,wrong, \pm \sqrt{3} ,847,5
-H050,allenai/Olmo-3-7B-Think,math_test_intermediate_algebra_960,L5,16384,3,forced,forced,unparsed,,53,22
-H051,Qwen/Qwen3-4B,aime2026_13,AIME-26,16384,0,forced,forced,wrong,58,749,5
-H052,Qwen/Qwen3-1.7B,math_test_intermediate_algebra_558,L5,16384,3,forced,forced,wrong,4,880,5
-H053,Qwen/Qwen3-1.7B,math_test_prealgebra_1128,L5,16384,0,natural,finished,wrong,96,154,5
-H054,Qwen/Qwen3-4B,math_test_intermediate_algebra_966,L5,2048,1,forced,forced,correct,16,951,3
-H055,allenai/Olmo-3-7B-Think,math_test_algebra_686,L5,2048,3,forced,forced,unparsed,,53,22
-H056,allenai/Olmo-3-7B-Think,math_test_precalculus_24313,L2,2048,1,forced,forced,unparsed,,53,22
-H057,allenai/Olmo-3-7B-Think,math_test_counting_and_probability_216,L5,2048,2,forced,forced,correct,1940,962,3
-H058,nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8,math_test_number_theory_1032,L3,2048,1,forced,forced,correct,2220,420,3
-H059,deepseek-ai/DeepSeek-R1-Distill-Qwen-7B,math_test_precalculus_768,L5,16384,0,natural,finished,wrong,-3 - 2\sqrt{2},154,5
-H060,allenai/Olmo-3-7B-Think,math_test_prealgebra_951,L5,2048,1,forced,forced,unparsed,,53,22
-H061,Qwen/Qwen3-14B,aime2024_03,AIME-old,16384,1,forced,forced,wrong,373,667,5
-H062,openai/gpt-oss-20b,aime2026_07,AIME-26,2048,0,forced,forced,wrong,720,670,5
-H063,Qwen/Qwen3-8B,aime2024_22,AIME-old,16384,0,natural,finished,wrong,15,61,5
-H064,Qwen/Qwen3-1.7B,math_test_number_theory_679,L2,16384,3,natural,finished,wrong,0,154,5
-H065,allenai/Olmo-3-7B-Think,aime2025_21,AIME-old,16384,0,answer_cut,finished,correct,293,2062,3
-H066,Qwen/Qwen3-14B,math_test_counting_and_probability_181,L5,2048,2,forced,forced,wrong,12,667,5
-H067,deepseek-ai/DeepSeek-R1-Distill-Qwen-7B,math_test_number_theory_753,L4,2048,2,forced,forced,correct,13,504,3
-H068,deepseek-ai/DeepSeek-R1-Distill-Qwen-7B,math_test_geometry_802,L2,16384,3,natural,finished,correct,12,2517,3
-H069,Qwen/Qwen3-8B,aime2025_30,AIME-old,16384,3,forced,forced,wrong,168,715,5
-H070,Qwen/Qwen3-14B,math_test_number_theory_1032,L3,16384,1,natural,finished,correct,2220,2387,3
-H071,openai/gpt-oss-20b,math_test_precalculus_1133,L5,16384,0,no_think_end,finished,unparsed,,53,22
-H072,deepseek-ai/DeepSeek-R1-Distill-Qwen-7B,math_test_precalculus_768,L5,2048,1,forced,forced,wrong,3 - 2\sqrt{2},767,5
-H073,deepseek-ai/DeepSeek-R1-Distill-Qwen-7B,math_test_intermediate_algebra_1197,L5,16384,1,natural,finished,wrong,\dfrac{1}{9},154,5
-H074,Qwen/Qwen3-8B,aime2026_26,AIME-26,16384,0,forced,forced,wrong,396,715,5
-H075,allenai/Olmo-3-7B-Think,math_test_prealgebra_1646,L5,16384,2,natural,finished,wrong,110,34,5
-H076,allenai/Olmo-3-7B-Think,aime2026_28,AIME-26,2048,3,forced,forced,wrong,2020,847,5
-H077,Qwen/Qwen3-1.7B,aime2025_15,AIME-old,2048,1,forced,forced,unparsed,,53,22
-H078,allenai/Olmo-3-7B-Think,math_test_algebra_2680,L2,16384,0,natural,finished,correct,5r^5,2062,3
-H079,Qwen/Qwen3-1.7B,math_test_counting_and_probability_216,L5,2048,2,forced,forced,correct,1940,764,3
-H080,Qwen/Qwen3-14B,aime2025_14,AIME-old,2048,1,forced,forced,wrong,130,667,5
-H081,openai/gpt-oss-20b,math_test_intermediate_algebra_101,L3,16384,2,natural,finished,correct,10,2604,3
-H082,Qwen/Qwen3-8B,aime2025_15,AIME-old,2048,1,forced,forced,wrong,126,715,5
-H083,openai/gpt-oss-20b,math_test_precalculus_398,L5,16384,3,natural,finished,wrong,\begin{pmatrix}\dfrac15\\[2pt]-\dfrac{18}5\end{pmatrix},27,5
-H084,Qwen/Qwen3-1.7B,math_test_intermediate_algebra_2146,L4,2048,3,forced,forced,wrong,181,880,5
-H085,Qwen/Qwen3-4B,math_test_precalculus_398,L5,16384,0,natural,finished,wrong,"\left( \dfrac{1}{5}, -\dfrac{18}{5} \right)",55,5
-H086,openai/gpt-oss-20b,math_test_prealgebra_1908,L3,2048,2,natural,finished,correct,3,2604,3
-H087,nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8,math_test_precalculus_768,L5,16384,0,natural,finished,wrong,"3+2\sqrt2,\;3-2\sqrt2,\;-3+2\sqrt2,\;-3-2\sqrt2",46,5
-H088,openai/gpt-oss-20b,math_test_precalculus_96,L3,2048,2,forced,forced,correct,7/4,638,3
-H089,openai/gpt-oss-20b,math_test_algebra_1343,L4,2048,0,natural,finished,correct,256,2604,3
-H090,Qwen/Qwen3-8B,math_test_algebra_114,L1,2048,2,forced,forced,correct,4,974,3
-H091,nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8,math_test_prealgebra_874,L4,16384,3,natural,finished,wrong,154,46,5
-H092,Qwen/Qwen3-1.7B,math_test_counting_and_probability_508,L3,16384,0,natural,finished,correct,10080,2142,3
-H093,Qwen/Qwen3-14B,aime2024_05,AIME-old,16384,1,natural,finished,wrong,42,47,5
-H094,Qwen/Qwen3-1.7B,math_test_geometry_686,L5,16384,2,natural,finished,wrong,18 + 7\pi,154,5
-H095,allenai/Olmo-3-7B-Think,aime2026_10,AIME-26,16384,0,answer_cut,finished,wrong,103,34,5
-H096,Qwen/Qwen3-14B,math_test_prealgebra_192,L1,2048,1,natural,finished,correct,2,2387,3
-H097,allenai/Olmo-3-7B-Think,aime2026_10,AIME-26,16384,2,natural,finished,wrong,103,34,5
-H098,Qwen/Qwen3-8B,math_test_prealgebra_2019,L2,16384,2,natural,finished,correct,4.5,2194,3
-H099,deepseek-ai/DeepSeek-R1-Distill-Qwen-7B,aime2026_05,AIME-26,2048,1,forced,forced,wrong,5,767,5
-H100,Qwen/Qwen3-4B,math_test_algebra_509,L5,2048,1,forced,forced,correct, \dfrac{13}{6} ,951,3
-H101,deepseek-ai/DeepSeek-R1-Distill-Qwen-7B,math_test_intermediate_algebra_183,L5,16384,0,natural,finished,wrong,"[2, \infty)",154,5
-H102,Qwen/Qwen3-14B,aime2026_30,AIME-26,16384,1,natural,finished,wrong,243,47,5
-H103,allenai/Olmo-3-7B-Think,math_test_algebra_1275,L3,2048,0,forced,forced,unparsed,,53,22
-H104,nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8,math_test_number_theory_459,L3,16384,0,natural,finished,correct,\frac{639}{40},2803,3
-H105,Qwen/Qwen3-14B,math_test_geometry_967,L3,16384,3,natural,finished,correct,72,2387,3
-H106,Qwen/Qwen3-14B,math_test_algebra_524,L2,2048,3,forced,forced,correct,4005,843,3
-H107,nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8,aime2025_23,AIME-old,16384,1,forced,forced,wrong,720,672,5
-H108,Qwen/Qwen3-4B,math_test_intermediate_algebra_894,L3,2048,3,forced,forced,correct,2,951,3
-H109,allenai/Olmo-3-7B-Think,math_test_precalculus_779,L2,2048,2,forced,forced,unparsed,,53,22
-H110,allenai/Olmo-3-7B-Think,math_test_prealgebra_1995,L3,2048,2,forced,forced,unparsed,,53,22
-H111,openai/gpt-oss-20b,math_test_precalculus_625,L3,16384,3,natural,finished,wrong,\begin{pmatrix}\dfrac{16}{49} \\[2pt] \dfrac{48}{49} \\[2pt] \dfrac{24}{49}\end{pmatrix},27,5
-H112,Qwen/Qwen3-14B,math_test_prealgebra_465,L4,16384,1,forced,forced,correct,5,843,3
-H113,deepseek-ai/DeepSeek-R1-Distill-Qwen-7B,math_test_algebra_1814,L2,2048,2,natural,finished,correct,143,2517,3
-H114,Qwen/Qwen3-1.7B,math_test_algebra_224,L4,2048,0,forced,forced,correct,8,764,3
-H115,deepseek-ai/DeepSeek-R1-Distill-Qwen-7B,math_test_precalculus_285,L2,2048,3,forced,forced,correct,6,504,3
-H116,Qwen/Qwen3-4B,math_test_geometry_547,L4,16384,2,natural,finished,correct,54,2189,3
-H117,Qwen/Qwen3-8B,math_test_intermediate_algebra_428,L2,16384,3,natural,finished,wrong,7,61,5
-H118,openai/gpt-oss-20b,math_test_algebra_2036,L3,16384,1,natural,finished,wrong,4\sqrt{7},27,5
-H119,nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8,aime2026_14,AIME-26,2048,0,forced,forced,wrong,112,672,5
-H120,allenai/Olmo-3-7B-Think,math_test_intermediate_algebra_1365,L3,2048,0,forced,forced,unparsed,,53,22
-H121,Qwen/Qwen3-1.7B,math_test_geometry_547,L4,2048,2,forced,forced,wrong,4.5,880,5
-H122,Qwen/Qwen3-8B,aime2024_30,AIME-old,16384,1,natural,finished,wrong,2,61,5
-H123,allenai/Olmo-3-7B-Think,math_test_intermediate_algebra_431,L1,2048,2,forced,forced,unparsed,,53,22
-H124,Qwen/Qwen3-4B,math_test_algebra_849,L1,2048,1,answer_cut,finished,correct,18,2189,3
-H125,deepseek-ai/DeepSeek-R1-Distill-Qwen-7B,math_test_number_theory_1032,L3,2048,3,forced,forced,correct,2220,504,3
-H126,Qwen/Qwen3-1.7B,aime2025_15,AIME-old,2048,2,forced,forced,unparsed,,53,22
-H127,Qwen/Qwen3-4B,aime2024_05,AIME-old,16384,2,natural,finished,wrong,155,55,5
-H128,Qwen/Qwen3-8B,math_test_intermediate_algebra_1388,L5,16384,2,natural,finished,wrong,1,61,5
-H129,deepseek-ai/DeepSeek-R1-Distill-Qwen-7B,math_test_prealgebra_1922,L2,16384,3,natural,finished,correct,1251,2517,3
-H130,nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8,aime2024_04,AIME-old,16384,1,forced,forced,wrong,16,672,5
-H131,Qwen/Qwen3-4B,aime2024_14,AIME-old,16384,2,natural,finished,wrong,593,55,5
-H132,Qwen/Qwen3-1.7B,math_test_algebra_1842,L2,2048,1,forced,forced,correct,49,764,3
-H133,nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8,math_test_number_theory_1257,L4,16384,0,natural,finished,correct,204_{5},2803,3
-H134,Qwen/Qwen3-1.7B,aime2025_26,AIME-old,16384,0,natural,finished,wrong,15,154,5
-H135,Qwen/Qwen3-14B,math_test_intermediate_algebra_1544,L5,16384,2,natural,finished,wrong,4,47,5
-H136,deepseek-ai/DeepSeek-R1-Distill-Qwen-7B,aime2026_18,AIME-26,16384,3,natural,finished,wrong,501,154,5
-H137,allenai/Olmo-3-7B-Think,math_test_precalculus_24313,L2,2048,2,forced,forced,unparsed,,53,22
-H138,Qwen/Qwen3-8B,math_test_prealgebra_465,L4,2048,3,forced,forced,correct,5,974,3
-H139,openai/gpt-oss-20b,math_test_precalculus_1300,L3,16384,0,natural,finished,wrong,\mathbf{v}=\begin{pmatrix}-\dfrac13\\[4pt] \dfrac23\\[4pt]\dfrac53\end{pmatrix},27,5
-H140,Qwen/Qwen3-14B,math_test_intermediate_algebra_2022,L5,2048,1,forced,forced,correct,64,843,3
-H141,openai/gpt-oss-20b,math_test_precalculus_768,L5,16384,3,forced,forced,wrong,"\, -3-2\sqrt{2},\,-3+2\sqrt{2},\,3-2\sqrt{2},\,3+2\sqrt{2}\,",670,5
-H142,allenai/Olmo-3-7B-Think,aime2026_16,AIME-26,2048,3,forced,forced,unparsed,,53,22
-H143,allenai/Olmo-3-7B-Think,math_test_algebra_1275,L3,2048,3,forced,forced,unparsed,,53,22
-H144,openai/gpt-oss-20b,aime2026_27,AIME-26,2048,2,forced,forced,wrong,13,670,5
-H145,allenai/Olmo-3-7B-Think,math_test_precalculus_263,L3,2048,0,forced,forced,wrong,"[-2, -14, -7]^T",847,5
-H146,Qwen/Qwen3-8B,math_test_prealgebra_2037,L4,16384,1,natural,finished,correct,550,2194,3
-H147,allenai/Olmo-3-7B-Think,math_test_precalculus_768,L5,16384,2,natural,finished,wrong,"3 + 2\sqrt{2}, 3 - 2\sqrt{2}, -3 + 2\sqrt{2}, -3 - 2\sqrt{2}",34,5
-H148,nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8,math_test_precalculus_1300,L3,16384,3,natural,finished,unparsed,"\begin{pmatrix}
+check_id,tab,coders,model,item_id,stratum,budget,sample,status,end,verdict,verdict_regraded,answer,cell_population,cell_sampled,only_formatting,fixed_grader_accepts,n_traces
+H001,Sample,1;2,allenai/Olmo-3-7B-Think,aime2026_12,AIME-26,2048,1,forced,forced,wrong,wrong,109,847,5,,,
+H002,Sample,2;4,Qwen/Qwen3-4B,aime2026_04,AIME-26,2048,3,forced,forced,wrong,wrong,76,749,5,,,
+H003,Sample,3;4,Qwen/Qwen3-1.7B,aime2025_07,AIME-old,16384,3,forced,forced,wrong,wrong,13,880,5,,,
+H004,Sample,1;3,nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8,math_test_precalculus_625,L3,16384,3,natural,finished,wrong,correct,\begin{pmatrix}\dfrac{16}{49}\\[4pt]\dfrac{48}{49}\\[4pt]\dfrac{24}{49}\end{pmatrix},46,5,,,
+H005,Sample,2;3,Qwen/Qwen3-4B,aime2026_26,AIME-26,2048,2,forced,forced,wrong,wrong,11,749,5,,,
+H006,Sample,1;4,Qwen/Qwen3-1.7B,aime2025_15,AIME-old,2048,0,forced,forced,unparsed,wrong,,53,22,,,
+H007,Sample,1;2,allenai/Olmo-3-7B-Think,math_test_geometry_795,L3,2048,2,forced,forced,unparsed,correct,,53,22,,,
+H008,Sample,2;4,allenai/Olmo-3-7B-Think,math_test_geometry_538,L4,2048,2,forced,forced,correct,correct,"(\!8\!,\!-\!2\!)",962,3,,,
+H009,Sample,3;4,Qwen/Qwen3-8B,math_test_geometry_221,L3,2048,3,forced,forced,correct,correct,30,974,3,,,
+H010,Sample,1;3,Qwen/Qwen3-1.7B,math_test_precalculus_499,L4,16384,2,natural,finished,correct,correct,"\left[ \dfrac{\pi^2}{8}, \dfrac{5\pi^2}{4} \right]",2142,3,,,
+H011,Sample,2;3,nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8,math_test_intermediate_algebra_428,L2,2048,1,forced,forced,correct,correct,"3,5,7",420,3,,,
+H012,Sample,1;4,deepseek-ai/DeepSeek-R1-Distill-Qwen-7B,aime2026_05,AIME-26,2048,0,forced,forced,wrong,wrong,13,767,5,,,
+H013,Sample,1;2,deepseek-ai/DeepSeek-R1-Distill-Qwen-7B,math_test_geometry_965,L5,2048,1,forced,forced,wrong,wrong,21,767,5,,,
+H014,Sample,2;4,openai/gpt-oss-20b,math_test_number_theory_598,L3,2048,1,forced,forced,correct,correct,0.0000672,638,3,,,
+H015,Sample,3;4,Qwen/Qwen3-8B,math_test_counting_and_probability_731,L5,2048,2,forced,forced,wrong,wrong, \dfrac{1}{4} ,715,5,,,
+H016,Sample,1;3,nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8,math_test_algebra_2476,L2,2048,3,natural,finished,correct,correct,10,2803,3,,,
+H017,Sample,2;3,allenai/Olmo-3-7B-Think,aime2024_09,AIME-old,2048,2,forced,forced,wrong,wrong,1012,847,5,,,
+H018,Sample,1;4,Qwen/Qwen3-14B,math_test_prealgebra_874,L4,2048,1,forced,forced,wrong,wrong,64,667,5,,,
+H019,Sample,1;2,openai/gpt-oss-20b,math_test_geometry_434,L1,16384,2,forced,forced,correct,correct,28,638,3,,,
+H020,Sample,2;4,Qwen/Qwen3-14B,aime2025_07,AIME-old,16384,1,natural,finished,wrong,wrong,271,47,5,,,
+H021,Sample,3;4,Qwen/Qwen3-8B,math_test_geometry_456,L2,16384,0,natural,finished,correct,correct,3,2194,3,,,
+H022,Sample,1;3,Qwen/Qwen3-4B,aime2026_27,AIME-26,2048,0,forced,forced,wrong,wrong,137,749,5,,,
+H023,Sample,2;3,deepseek-ai/DeepSeek-R1-Distill-Qwen-7B,aime2026_10,AIME-26,16384,0,natural,finished,wrong,wrong,15,154,5,,,
+H024,Sample,1;4,allenai/Olmo-3-7B-Think,math_test_algebra_2277,L5,16384,0,natural,finished,correct,correct,0,2062,3,,,
+H025,Sample,1;2,Qwen/Qwen3-1.7B,math_test_number_theory_838,L5,16384,0,natural,finished,correct,correct,6,2142,3,,,
+H026,Sample,2;4,deepseek-ai/DeepSeek-R1-Distill-Qwen-7B,math_test_algebra_2176,L5,2048,0,forced,forced,wrong,wrong,6,767,5,,,
+H027,Sample,3;4,allenai/Olmo-3-7B-Think,aime2026_10,AIME-26,16384,3,natural,finished,wrong,wrong,103,34,5,,,
+H028,Sample,1;3,nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8,math_test_precalculus_145,L4,2048,2,answer_cut,finished,wrong,correct,"(-7,\ 16,\ 5)",46,5,,,
+H029,Sample,2;3,nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8,math_test_counting_and_probability_188,L5,2048,1,forced,forced,wrong,wrong,1,672,5,,,
+H030,Sample,1;4,Qwen/Qwen3-8B,math_test_algebra_661,L3,2048,2,forced,forced,wrong,wrong,24,715,5,,,
+H031,Sample,1;2,Qwen/Qwen3-14B,math_test_intermediate_algebra_428,L2,16384,2,natural,finished,wrong,correct,7,47,5,,,
+H032,Sample,2;4,Qwen/Qwen3-4B,math_test_prealgebra_874,L4,16384,0,natural,finished,wrong,wrong,26,55,5,,,
+H033,Sample,3;4,nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8,math_test_intermediate_algebra_190,L4,2048,2,forced,forced,correct,correct,2,420,3,,,
+H034,Sample,1;3,nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8,aime2025_08,AIME-old,2048,2,forced,forced,wrong,wrong,101,672,5,,,
+H035,Sample,2;3,Qwen/Qwen3-14B,math_test_precalculus_1172,L5,2048,2,forced,forced,wrong,wrong,14,667,5,,,
+H036,Sample,1;4,Qwen/Qwen3-4B,aime2024_03,AIME-old,16384,1,forced,forced,wrong,wrong,137,749,5,,,
+H037,Sample,1;2,openai/gpt-oss-20b,aime2025_14,AIME-old,2048,1,forced,forced,wrong,wrong,73,670,5,,,
+H038,Sample,2;4,Qwen/Qwen3-4B,math_test_precalculus_398,L5,16384,3,natural,finished,wrong,correct,"\left( \dfrac{1}{5}, -\dfrac{18}{5} \right)",55,5,,,
+H039,Sample,3;4,allenai/Olmo-3-7B-Think,math_test_algebra_2257,L4,2048,1,forced,forced,unparsed,correct,,53,22,,,
+H040,Sample,1;3,openai/gpt-oss-20b,math_test_precalculus_625,L3,16384,0,natural,finished,wrong,correct,\displaystyle \begin{pmatrix}\frac{16}{49}\\[2pt]\frac{48}{49}\\[2pt]\frac{24}{49}\end{pmatrix},27,5,,,
+H041,Sample,2;3,openai/gpt-oss-20b,aime2026_13,AIME-26,2048,3,forced,forced,wrong,wrong,502,670,5,,,
+H042,Sample,1;4,allenai/Olmo-3-7B-Think,math_test_geometry_473,L4,2048,2,forced,forced,correct,correct,864,962,3,,,
+H043,Sample,1;2,allenai/Olmo-3-7B-Think,math_test_prealgebra_1995,L3,2048,0,forced,forced,unparsed,correct,,53,22,,,
+H044,Sample,2;4,nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8,math_test_precalculus_1300,L3,2048,1,natural,finished,wrong,correct,\displaystyle \begin{pmatrix}-\frac{1}{3}\\[2pt]\frac{2}{3}\\[2pt]\frac{5}{3}\end{pmatrix},46,5,,,
+H045,Sample,3;4,Qwen/Qwen3-1.7B,math_test_precalculus_1199,L4,2048,0,forced,forced,wrong,wrong,0,880,5,,,
+H046,Sample,1;3,Qwen/Qwen3-1.7B,aime2024_14,AIME-old,16384,2,natural,finished,wrong,wrong,144,154,5,,,
+H047,Sample,2;3,Qwen/Qwen3-4B,math_test_geometry_686,L5,16384,1,natural,finished,correct,correct,18 + 2\pi,2189,3,,,
+H048,Sample,1;4,allenai/Olmo-3-7B-Think,math_test_precalculus_96,L3,2048,2,forced,forced,unparsed,correct,,53,22,,,
+H049,Sample,1;2,allenai/Olmo-3-7B-Think,math_test_precalculus_768,L5,2048,1,forced,forced,wrong,wrong, \pm \sqrt{3} ,847,5,,,
+H050,Sample,2;4,allenai/Olmo-3-7B-Think,math_test_intermediate_algebra_960,L5,16384,3,forced,forced,unparsed,wrong,,53,22,,,
+H051,Sample,3;4,Qwen/Qwen3-4B,aime2026_13,AIME-26,16384,0,forced,forced,wrong,wrong,58,749,5,,,
+H052,Sample,1;3,Qwen/Qwen3-1.7B,math_test_intermediate_algebra_558,L5,16384,3,forced,forced,wrong,wrong,4,880,5,,,
+H053,Sample,2;3,Qwen/Qwen3-1.7B,math_test_prealgebra_1128,L5,16384,0,natural,finished,wrong,wrong,96,154,5,,,
+H054,Sample,1;4,Qwen/Qwen3-4B,math_test_intermediate_algebra_966,L5,2048,1,forced,forced,correct,correct,16,951,3,,,
+H055,Sample,1;2,allenai/Olmo-3-7B-Think,math_test_algebra_686,L5,2048,3,forced,forced,unparsed,correct,,53,22,,,
+H056,Sample,2;4,allenai/Olmo-3-7B-Think,math_test_precalculus_24313,L2,2048,1,forced,forced,unparsed,correct,,53,22,,,
+H057,Sample,3;4,allenai/Olmo-3-7B-Think,math_test_counting_and_probability_216,L5,2048,2,forced,forced,correct,correct,1940,962,3,,,
+H058,Sample,1;3,nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8,math_test_number_theory_1032,L3,2048,1,forced,forced,correct,correct,2220,420,3,,,
+H059,Sample,2;3,deepseek-ai/DeepSeek-R1-Distill-Qwen-7B,math_test_precalculus_768,L5,16384,0,natural,finished,wrong,wrong,-3 - 2\sqrt{2},154,5,,,
+H060,Sample,1;4,allenai/Olmo-3-7B-Think,math_test_prealgebra_951,L5,2048,1,forced,forced,unparsed,correct,,53,22,,,
+H061,Sample,1;2,Qwen/Qwen3-14B,aime2024_03,AIME-old,16384,1,forced,forced,wrong,wrong,373,667,5,,,
+H062,Sample,2;4,openai/gpt-oss-20b,aime2026_07,AIME-26,2048,0,forced,forced,wrong,wrong,720,670,5,,,
+H063,Sample,3;4,Qwen/Qwen3-8B,aime2024_22,AIME-old,16384,0,natural,finished,wrong,wrong,15,61,5,,,
+H064,Sample,1;3,Qwen/Qwen3-1.7B,math_test_number_theory_679,L2,16384,3,natural,finished,wrong,wrong,0,154,5,,,
+H065,Sample,2;3,allenai/Olmo-3-7B-Think,aime2025_21,AIME-old,16384,0,answer_cut,finished,correct,correct,293,2062,3,,,
+H066,Sample,1;4,Qwen/Qwen3-14B,math_test_counting_and_probability_181,L5,2048,2,forced,forced,wrong,wrong,12,667,5,,,
+H067,Sample,1;2,deepseek-ai/DeepSeek-R1-Distill-Qwen-7B,math_test_number_theory_753,L4,2048,2,forced,forced,correct,correct,13,504,3,,,
+H068,Sample,2;4,deepseek-ai/DeepSeek-R1-Distill-Qwen-7B,math_test_geometry_802,L2,16384,3,natural,finished,correct,correct,12,2517,3,,,
+H069,Sample,3;4,Qwen/Qwen3-8B,aime2025_30,AIME-old,16384,3,forced,forced,wrong,wrong,168,715,5,,,
+H070,Sample,1;3,Qwen/Qwen3-14B,math_test_number_theory_1032,L3,16384,1,natural,finished,correct,correct,2220,2387,3,,,
+H071,Sample,2;3,openai/gpt-oss-20b,math_test_precalculus_1133,L5,16384,0,no_think_end,finished,unparsed,unparsed,,53,22,,,
+H072,Sample,1;4,deepseek-ai/DeepSeek-R1-Distill-Qwen-7B,math_test_precalculus_768,L5,2048,1,forced,forced,wrong,correct,3 - 2\sqrt{2},767,5,,,
+H073,Sample,1;2,deepseek-ai/DeepSeek-R1-Distill-Qwen-7B,math_test_intermediate_algebra_1197,L5,16384,1,natural,finished,wrong,wrong,\dfrac{1}{9},154,5,,,
+H074,Sample,2;4,Qwen/Qwen3-8B,aime2026_26,AIME-26,16384,0,forced,forced,wrong,wrong,396,715,5,,,
+H075,Sample,3;4,allenai/Olmo-3-7B-Think,math_test_prealgebra_1646,L5,16384,2,natural,finished,wrong,wrong,110,34,5,,,
+H076,Sample,1;3,allenai/Olmo-3-7B-Think,aime2026_28,AIME-26,2048,3,forced,forced,wrong,wrong,2020,847,5,,,
+H077,Sample,2;3,Qwen/Qwen3-1.7B,aime2025_15,AIME-old,2048,1,forced,forced,unparsed,wrong,,53,22,,,
+H078,Sample,1;4,allenai/Olmo-3-7B-Think,math_test_algebra_2680,L2,16384,0,natural,finished,correct,correct,5r^5,2062,3,,,
+H079,Sample,1;2,Qwen/Qwen3-1.7B,math_test_counting_and_probability_216,L5,2048,2,forced,forced,correct,correct,1940,764,3,,,
+H080,Sample,2;4,Qwen/Qwen3-14B,aime2025_14,AIME-old,2048,1,forced,forced,wrong,wrong,130,667,5,,,
+H081,Sample,3;4,openai/gpt-oss-20b,math_test_intermediate_algebra_101,L3,16384,2,natural,finished,correct,correct,10,2604,3,,,
+H082,Sample,1;3,Qwen/Qwen3-8B,aime2025_15,AIME-old,2048,1,forced,forced,wrong,wrong,126,715,5,,,
+H083,Sample,2;3,openai/gpt-oss-20b,math_test_precalculus_398,L5,16384,3,natural,finished,wrong,correct,\begin{pmatrix}\dfrac15\\[2pt]-\dfrac{18}5\end{pmatrix},27,5,,,
+H084,Sample,1;4,Qwen/Qwen3-1.7B,math_test_intermediate_algebra_2146,L4,2048,3,forced,forced,wrong,wrong,181,880,5,,,
+H085,Sample,1;2,Qwen/Qwen3-4B,math_test_precalculus_398,L5,16384,0,natural,finished,wrong,correct,"\left( \dfrac{1}{5}, -\dfrac{18}{5} \right)",55,5,,,
+H086,Sample,2;4,openai/gpt-oss-20b,math_test_prealgebra_1908,L3,2048,2,natural,finished,correct,correct,3,2604,3,,,
+H087,Sample,3;4,nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8,math_test_precalculus_768,L5,16384,0,natural,finished,wrong,wrong,"3+2\sqrt2,\;3-2\sqrt2,\;-3+2\sqrt2,\;-3-2\sqrt2",46,5,,,
+H088,Sample,1;3,openai/gpt-oss-20b,math_test_precalculus_96,L3,2048,2,forced,forced,correct,correct,7/4,638,3,,,
+H089,Sample,2;3,openai/gpt-oss-20b,math_test_algebra_1343,L4,2048,0,natural,finished,correct,correct,256,2604,3,,,
+H090,Sample,1;4,Qwen/Qwen3-8B,math_test_algebra_114,L1,2048,2,forced,forced,correct,correct,4,974,3,,,
+H091,Sample,1;2,nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8,math_test_prealgebra_874,L4,16384,3,natural,finished,wrong,wrong,154,46,5,,,
+H092,Sample,2;4,Qwen/Qwen3-1.7B,math_test_counting_and_probability_508,L3,16384,0,natural,finished,correct,correct,10080,2142,3,,,
+H093,Sample,3;4,Qwen/Qwen3-14B,aime2024_05,AIME-old,16384,1,natural,finished,wrong,wrong,42,47,5,,,
+H094,Sample,1;3,Qwen/Qwen3-1.7B,math_test_geometry_686,L5,16384,2,natural,finished,wrong,wrong,18 + 7\pi,154,5,,,
+H095,Sample,2;3,allenai/Olmo-3-7B-Think,aime2026_10,AIME-26,16384,0,answer_cut,finished,wrong,wrong,103,34,5,,,
+H096,Sample,1;4,Qwen/Qwen3-14B,math_test_prealgebra_192,L1,2048,1,natural,finished,correct,correct,2,2387,3,,,
+H097,Sample,1;2,allenai/Olmo-3-7B-Think,aime2026_10,AIME-26,16384,2,natural,finished,wrong,wrong,103,34,5,,,
+H098,Sample,2;4,Qwen/Qwen3-8B,math_test_prealgebra_2019,L2,16384,2,natural,finished,correct,correct,4.5,2194,3,,,
+H099,Sample,3;4,deepseek-ai/DeepSeek-R1-Distill-Qwen-7B,aime2026_05,AIME-26,2048,1,forced,forced,wrong,wrong,5,767,5,,,
+H100,Sample,1;3,Qwen/Qwen3-4B,math_test_algebra_509,L5,2048,1,forced,forced,correct,correct, \dfrac{13}{6} ,951,3,,,
+H101,Sample,2;3,deepseek-ai/DeepSeek-R1-Distill-Qwen-7B,math_test_intermediate_algebra_183,L5,16384,0,natural,finished,wrong,wrong,"[2, \infty)",154,5,,,
+H102,Sample,1;4,Qwen/Qwen3-14B,aime2026_30,AIME-26,16384,1,natural,finished,wrong,wrong,243,47,5,,,
+H103,Sample,1;2,allenai/Olmo-3-7B-Think,math_test_algebra_1275,L3,2048,0,forced,forced,unparsed,correct,,53,22,,,
+H104,Sample,2;4,nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8,math_test_number_theory_459,L3,16384,0,natural,finished,correct,correct,\frac{639}{40},2803,3,,,
+H105,Sample,3;4,Qwen/Qwen3-14B,math_test_geometry_967,L3,16384,3,natural,finished,correct,correct,72,2387,3,,,
+H106,Sample,1;3,Qwen/Qwen3-14B,math_test_algebra_524,L2,2048,3,forced,forced,correct,correct,4005,843,3,,,
+H107,Sample,2;3,nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8,aime2025_23,AIME-old,16384,1,forced,forced,wrong,wrong,720,672,5,,,
+H108,Sample,1;4,Qwen/Qwen3-4B,math_test_intermediate_algebra_894,L3,2048,3,forced,forced,correct,correct,2,951,3,,,
+H109,Sample,1;2,allenai/Olmo-3-7B-Think,math_test_precalculus_779,L2,2048,2,forced,forced,unparsed,correct,,53,22,,,
+H110,Sample,2;4,allenai/Olmo-3-7B-Think,math_test_prealgebra_1995,L3,2048,2,forced,forced,unparsed,correct,,53,22,,,
+H111,Sample,3;4,openai/gpt-oss-20b,math_test_precalculus_625,L3,16384,3,natural,finished,wrong,correct,\begin{pmatrix}\dfrac{16}{49} \\[2pt] \dfrac{48}{49} \\[2pt] \dfrac{24}{49}\end{pmatrix},27,5,,,
+H112,Sample,1;3,Qwen/Qwen3-14B,math_test_prealgebra_465,L4,16384,1,forced,forced,correct,correct,5,843,3,,,
+H113,Sample,2;3,deepseek-ai/DeepSeek-R1-Distill-Qwen-7B,math_test_algebra_1814,L2,2048,2,natural,finished,correct,correct,143,2517,3,,,
+H114,Sample,1;4,Qwen/Qwen3-1.7B,math_test_algebra_224,L4,2048,0,forced,forced,correct,correct,8,764,3,,,
+H115,Sample,1;2,deepseek-ai/DeepSeek-R1-Distill-Qwen-7B,math_test_precalculus_285,L2,2048,3,forced,forced,correct,correct,6,504,3,,,
+H116,Sample,2;4,Qwen/Qwen3-4B,math_test_geometry_547,L4,16384,2,natural,finished,correct,correct,54,2189,3,,,
+H117,Sample,3;4,Qwen/Qwen3-8B,math_test_intermediate_algebra_428,L2,16384,3,natural,finished,wrong,correct,7,61,5,,,
+H118,Sample,1;3,openai/gpt-oss-20b,math_test_algebra_2036,L3,16384,1,natural,finished,wrong,wrong,4\sqrt{7},27,5,,,
+H119,Sample,2;3,nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8,aime2026_14,AIME-26,2048,0,forced,forced,wrong,wrong,112,672,5,,,
+H120,Sample,1;4,allenai/Olmo-3-7B-Think,math_test_intermediate_algebra_1365,L3,2048,0,forced,forced,unparsed,correct,,53,22,,,
+H121,Sample,1;2,Qwen/Qwen3-1.7B,math_test_geometry_547,L4,2048,2,forced,forced,wrong,wrong,4.5,880,5,,,
+H122,Sample,2;4,Qwen/Qwen3-8B,aime2024_30,AIME-old,16384,1,natural,finished,wrong,wrong,2,61,5,,,
+H123,Sample,3;4,allenai/Olmo-3-7B-Think,math_test_intermediate_algebra_431,L1,2048,2,forced,forced,unparsed,correct,,53,22,,,
+H124,Sample,1;3,Qwen/Qwen3-4B,math_test_algebra_849,L1,2048,1,answer_cut,finished,correct,correct,18,2189,3,,,
+H125,Sample,2;3,deepseek-ai/DeepSeek-R1-Distill-Qwen-7B,math_test_number_theory_1032,L3,2048,3,forced,forced,correct,correct,2220,504,3,,,
+H126,Sample,1;4,Qwen/Qwen3-1.7B,aime2025_15,AIME-old,2048,2,forced,forced,unparsed,wrong,,53,22,,,
+H127,Sample,1;2,Qwen/Qwen3-4B,aime2024_05,AIME-old,16384,2,natural,finished,wrong,wrong,155,55,5,,,
+H128,Sample,2;4,Qwen/Qwen3-8B,math_test_intermediate_algebra_1388,L5,16384,2,natural,finished,wrong,correct,1,61,5,,,
+H129,Sample,3;4,deepseek-ai/DeepSeek-R1-Distill-Qwen-7B,math_test_prealgebra_1922,L2,16384,3,natural,finished,correct,correct,1251,2517,3,,,
+H130,Sample,1;3,nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8,aime2024_04,AIME-old,16384,1,forced,forced,wrong,wrong,16,672,5,,,
+H131,Sample,2;3,Qwen/Qwen3-4B,aime2024_14,AIME-old,16384,2,natural,finished,wrong,wrong,593,55,5,,,
+H132,Sample,1;4,Qwen/Qwen3-1.7B,math_test_algebra_1842,L2,2048,1,forced,forced,correct,correct,49,764,3,,,
+H133,Sample,1;2,nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8,math_test_number_theory_1257,L4,16384,0,natural,finished,correct,correct,204_{5},2803,3,,,
+H134,Sample,2;4,Qwen/Qwen3-1.7B,aime2025_26,AIME-old,16384,0,natural,finished,wrong,wrong,15,154,5,,,
+H135,Sample,3;4,Qwen/Qwen3-14B,math_test_intermediate_algebra_1544,L5,16384,2,natural,finished,wrong,wrong,4,47,5,,,
+H136,Sample,1;3,deepseek-ai/DeepSeek-R1-Distill-Qwen-7B,aime2026_18,AIME-26,16384,3,natural,finished,wrong,wrong,501,154,5,,,
+H137,Sample,2;3,allenai/Olmo-3-7B-Think,math_test_precalculus_24313,L2,2048,2,forced,forced,unparsed,correct,,53,22,,,
+H138,Sample,1;4,Qwen/Qwen3-8B,math_test_prealgebra_465,L4,2048,3,forced,forced,correct,correct,5,974,3,,,
+H139,Sample,1;2,openai/gpt-oss-20b,math_test_precalculus_1300,L3,16384,0,natural,finished,wrong,correct,\mathbf{v}=\begin{pmatrix}-\dfrac13\\[4pt] \dfrac23\\[4pt]\dfrac53\end{pmatrix},27,5,,,
+H140,Sample,2;4,Qwen/Qwen3-14B,math_test_intermediate_algebra_2022,L5,2048,1,forced,forced,correct,correct,64,843,3,,,
+H141,Sample,3;4,openai/gpt-oss-20b,math_test_precalculus_768,L5,16384,3,forced,forced,wrong,wrong,"\, -3-2\sqrt{2},\,-3+2\sqrt{2},\,3-2\sqrt{2},\,3+2\sqrt{2}\,",670,5,,,
+H142,Sample,1;3,allenai/Olmo-3-7B-Think,aime2026_16,AIME-26,2048,3,forced,forced,unparsed,correct,,53,22,,,
+H143,Sample,2;3,allenai/Olmo-3-7B-Think,math_test_algebra_1275,L3,2048,3,forced,forced,unparsed,correct,,53,22,,,
+H144,Sample,1;4,openai/gpt-oss-20b,aime2026_27,AIME-26,2048,2,forced,forced,wrong,wrong,13,670,5,,,
+H145,Sample,1;2,allenai/Olmo-3-7B-Think,math_test_precalculus_263,L3,2048,0,forced,forced,wrong,wrong,"[-2, -14, -7]^T",847,5,,,
+H146,Sample,2;4,Qwen/Qwen3-8B,math_test_prealgebra_2037,L4,16384,1,natural,finished,correct,correct,550,2194,3,,,
+H147,Sample,3;4,allenai/Olmo-3-7B-Think,math_test_precalculus_768,L5,16384,2,natural,finished,wrong,wrong,"3 + 2\sqrt{2}, 3 - 2\sqrt{2}, -3 + 2\sqrt{2}, -3 - 2\sqrt{2}",34,5,,,
+H148,Sample,1;3,nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8,math_test_precalculus_1300,L3,16384,3,natural,finished,unparsed,correct,"\begin{pmatrix}
 -\dfrac13\\[6pt]
 \dfrac23\\[6pt]
 \dfrac53
-\end{pmatrix}",53,22
-H149,Qwen/Qwen3-8B,math_test_prealgebra_874,L4,16384,2,natural,finished,wrong,26,61,5
-H150,openai/gpt-oss-20b,math_test_precalculus_1300,L3,2048,3,natural,finished,unparsed,"\displaystyle 
+\end{pmatrix}",53,22,,,
+H149,Sample,2;3,Qwen/Qwen3-8B,math_test_prealgebra_874,L4,16384,2,natural,finished,wrong,wrong,26,61,5,,,
+H150,Sample,1;4,openai/gpt-oss-20b,math_test_precalculus_1300,L3,2048,3,natural,finished,unparsed,correct,"\displaystyle 
 \mathbf v=\begin{pmatrix}
 -\frac13\\[4pt]
 \frac23\\[4pt]
 \frac53
-\end{pmatrix}",53,22
+\end{pmatrix}",53,22,,,
+D001,Disagreements,1;2,,math_test_algebra_2193,,,,,,,,,,,no,,64
+D002,Disagreements,2;4,,math_test_geometry_473,,,,,,,,,,,no,,64
+D003,Disagreements,3;4,,math_test_precalculus_819,,,,,,,,,,,no,,64
+D004,Disagreements,1;3,,math_test_prealgebra_1114,,,,,,,,,,,no,,63
+D005,Disagreements,2;3,,math_test_precalculus_452,,,,,,,,,,,no,,63
+D006,Disagreements,1;4,,math_test_algebra_101,,,,,,,,,,,no,,49
+D007,Disagreements,1;2,,math_test_prealgebra_1044,,,,,,,,,,,no,,45
+D008,Disagreements,2;4,,math_test_intermediate_algebra_754,,,,,,,,,,,no,,42
+D009,Disagreements,3;4,,math_test_precalculus_1300,,,,,,,,,,,no,,40
+D010,Disagreements,1;3,,math_test_algebra_2735,,,,,,,,,,,no,,38
+D011,Disagreements,2;3,,math_test_number_theory_847,,,,,,,,,,,no,,33
+D012,Disagreements,1;4,,math_test_precalculus_625,,,,,,,,,,,no,,33
+D013,Disagreements,1;2,,math_test_counting_and_probability_870,,,,,,,,,,,no,,32
+D014,Disagreements,2;4,,math_test_number_theory_368,,,,,,,,,,,no,,26
+D015,Disagreements,3;4,,math_test_number_theory_847,,,,,,,,,,,no,,26
+D016,Disagreements,1;3,,math_test_precalculus_398,,,,,,,,,,,no,,26
+D017,Disagreements,2;3,,math_test_algebra_1072,,,,,,,,,,,no,,22
+D018,Disagreements,1;4,,math_test_algebra_291,,,,,,,,,,,no,,21
+D019,Disagreements,1;2,,math_test_intermediate_algebra_199,,,,,,,,,,,no,,19
+D020,Disagreements,2;4,,math_test_precalculus_742,,,,,,,,,,,no,,19
+D021,Disagreements,3;4,,math_test_counting_and_probability_51,,,,,,,,,,,no,,18
+D022,Disagreements,1;3,,math_test_geometry_1140,,,,,,,,,,,no,,18
+D023,Disagreements,2;3,,math_test_intermediate_algebra_1123,,,,,,,,,,,no,,18
+D024,Disagreements,1;4,,math_test_intermediate_algebra_1410,,,,,,,,,,,no,,18
+D025,Disagreements,1;2,,math_test_number_theory_459,,,,,,,,,,,no,,18
+D026,Disagreements,2;4,,math_test_prealgebra_1655,,,,,,,,,,,no,,18
+D027,Disagreements,3;4,,math_test_counting_and_probability_1114,,,,,,,,,,,no,,17
+D028,Disagreements,1;3,,math_test_prealgebra_153,,,,,,,,,,,no,,17
+D029,Disagreements,2;3,,math_test_prealgebra_1961,,,,,,,,,,,no,,17
+D030,Disagreements,1;4,,math_test_precalculus_96,,,,,,,,,,,no,,17
+D031,Disagreements,1;2,,math_test_intermediate_algebra_1388,,,,,,,,,,,no,,16
+D032,Disagreements,2;4,,math_test_number_theory_864,,,,,,,,,,,no,,16
+D033,Disagreements,3;4,,math_test_prealgebra_1995,,,,,,,,,,,no,,15
+D034,Disagreements,1;3,,math_test_precalculus_190,,,,,,,,,,,no,,15
+D035,Disagreements,2;3,,math_test_intermediate_algebra_1247,,,,,,,,,,,no,,13
+D036,Disagreements,1;4,,math_test_number_theory_46,,,,,,,,,,,no,,13
+D037,Disagreements,1;2,,math_test_algebra_2700,,,,,,,,,,,no,,11
+D038,Disagreements,2;4,,math_test_algebra_509,,,,,,,,,,,no,,11
+D039,Disagreements,3;4,,math_test_intermediate_algebra_1210,,,,,,,,,,,no,,11
+D040,Disagreements,1;3,,math_test_intermediate_algebra_1232,,,,,,,,,,,no,,11
+D041,Disagreements,2;3,,math_test_counting_and_probability_377,,,,,,,,,,,no,,10
+D042,Disagreements,1;4,,math_test_prealgebra_930,,,,,,,,,,,no,,10
+D043,Disagreements,1;2,,math_test_algebra_1031,,,,,,,,,,,no,,9
+D044,Disagreements,2;4,,math_test_intermediate_algebra_199,,,,,,,,,,,no,,9
+D045,Disagreements,3;4,,math_test_algebra_2584,,,,,,,,,,,no,,8
+D046,Disagreements,1;3,,math_test_algebra_893,,,,,,,,,,,no,,8
+D047,Disagreements,2;3,,math_test_algebra_972,,,,,,,,,,,no,,8
+D048,Disagreements,1;4,,math_test_counting_and_probability_282,,,,,,,,,,,no,,8
+D049,Disagreements,1;2,,math_test_number_theory_1257,,,,,,,,,,,no,,8
+D050,Disagreements,2;4,,math_test_prealgebra_105,,,,,,,,,,,no,,8
+D051,Disagreements,3;4,,math_test_prealgebra_1356,,,,,,,,,,,no,,8
+D052,Disagreements,1;3,,math_test_algebra_101,,,,,,,,,,,no,,7
+D053,Disagreements,2;3,,math_test_algebra_2046,,,,,,,,,,,no,,7
+D054,Disagreements,1;4,,math_test_counting_and_probability_14,,,,,,,,,,,no,,7
+D055,Disagreements,1;2,,math_test_intermediate_algebra_1111,,,,,,,,,,,no,,7
+D056,Disagreements,2;4,,math_test_intermediate_algebra_1388,,,,,,,,,,,no,,7
+D057,Disagreements,3;4,,math_test_prealgebra_105,,,,,,,,,,,no,,7
+D058,Disagreements,1;3,,math_test_prealgebra_1742,,,,,,,,,,,no,,7
+D059,Disagreements,2;3,,math_test_algebra_2735,,,,,,,,,,,no,,6
+D060,Disagreements,1;4,,math_test_counting_and_probability_230,,,,,,,,,,,no,,6
+D061,Disagreements,1;2,,math_test_intermediate_algebra_1102,,,,,,,,,,,no,,6
+D062,Disagreements,2;4,,math_test_intermediate_algebra_1217,,,,,,,,,,,no,,6
+D063,Disagreements,3;4,,math_test_intermediate_algebra_1354,,,,,,,,,,,no,,6
+D064,Disagreements,1;3,,math_test_intermediate_algebra_986,,,,,,,,,,,no,,6
+D065,Disagreements,2;3,,math_test_precalculus_1133,,,,,,,,,,,no,,6
+D066,Disagreements,1;4,,math_test_precalculus_1300,,,,,,,,,,,no,,6
+D067,Disagreements,1;2,,math_test_algebra_101,,,,,,,,,,,no,,5
+D068,Disagreements,2;4,,math_test_counting_and_probability_377,,,,,,,,,,,no,,5
+D069,Disagreements,3;4,,math_test_geometry_1108,,,,,,,,,,,no,,5
+D070,Disagreements,1;3,,math_test_intermediate_algebra_1354,,,,,,,,,,,no,,5
+D071,Disagreements,2;3,,math_test_algebra_2680,,,,,,,,,,,no,,4
+D072,Disagreements,1;4,,math_test_counting_and_probability_731,,,,,,,,,,,no,,4
+D073,Disagreements,1;2,,math_test_intermediate_algebra_1102,,,,,,,,,,,no,,4
+D074,Disagreements,2;4,,math_test_intermediate_algebra_1467,,,,,,,,,,,no,,4
+D075,Disagreements,3;4,,math_test_intermediate_algebra_515,,,,,,,,,,,no,,4
+D076,Disagreements,1;3,,math_test_intermediate_algebra_960,,,,,,,,,,,no,,4
+D077,Disagreements,2;3,,math_test_number_theory_368,,,,,,,,,,,no,,4
+D078,Disagreements,1;4,,math_test_prealgebra_1742,,,,,,,,,,,no,,4
+D079,Disagreements,1;2,,math_test_precalculus_499,,,,,,,,,,,no,,4
+D080,Disagreements,2;4,,math_test_intermediate_algebra_1197,,,,,,,,,,,no,,3
+D081,Disagreements,3;4,,math_test_intermediate_algebra_1247,,,,,,,,,,,no,,3
+D082,Disagreements,1;3,,math_test_intermediate_algebra_2015,,,,,,,,,,,no,,3
+D083,Disagreements,2;3,,math_test_intermediate_algebra_515,,,,,,,,,,,no,,3
+D084,Disagreements,1;4,,math_test_intermediate_algebra_690,,,,,,,,,,,no,,3
+D085,Disagreements,1;2,,math_test_precalculus_1133,,,,,,,,,,,no,,3
+D086,Disagreements,2;4,,math_test_precalculus_499,,,,,,,,,,,no,,3
+D087,Disagreements,3;4,,math_test_algebra_101,,,,,,,,,,,no,,2
+D088,Disagreements,1;3,,math_test_algebra_2735,,,,,,,,,,,no,,2
+D089,Disagreements,2;3,,math_test_algebra_2735,,,,,,,,,,,no,,2
+D090,Disagreements,1;4,,math_test_counting_and_probability_14,,,,,,,,,,,no,,2
+D091,Disagreements,1;2,,math_test_counting_and_probability_188,,,,,,,,,,,no,,2
+D092,Disagreements,2;4,,math_test_counting_and_probability_188,,,,,,,,,,,no,,2
+D093,Disagreements,3;4,,math_test_counting_and_probability_230,,,,,,,,,,,no,,2
+D094,Disagreements,1;3,,math_test_counting_and_probability_737,,,,,,,,,,,no,,2
+D095,Disagreements,2;3,,math_test_geometry_1108,,,,,,,,,,,no,,2
+D096,Disagreements,1;4,,math_test_geometry_711,,,,,,,,,,,no,,2
+D097,Disagreements,1;2,,math_test_intermediate_algebra_1210,,,,,,,,,,,no,,2
+D098,Disagreements,2;4,,math_test_intermediate_algebra_1217,,,,,,,,,,,no,,2
+D099,Disagreements,3;4,,math_test_intermediate_algebra_1467,,,,,,,,,,,no,,2
+D100,Disagreements,1;3,,math_test_intermediate_algebra_1806,,,,,,,,,,,no,,2
+D101,Disagreements,2;3,,math_test_intermediate_algebra_2015,,,,,,,,,,,no,,2
+D102,Disagreements,1;4,,math_test_intermediate_algebra_2015,,,,,,,,,,,no,,2
+D103,Disagreements,1;2,,math_test_intermediate_algebra_428,,,,,,,,,,,no,,2
+D104,Disagreements,2;4,,math_test_intermediate_algebra_515,,,,,,,,,,,no,,2
+D105,Disagreements,3;4,,math_test_intermediate_algebra_860,,,,,,,,,,,no,,2
+D106,Disagreements,1;3,,math_test_intermediate_algebra_986,,,,,,,,,,,no,,2
+D107,Disagreements,2;3,,math_test_prealgebra_1423,,,,,,,,,,,no,,2
+D108,Disagreements,1;4,,math_test_precalculus_1146,,,,,,,,,,,no,,2
+D109,Disagreements,1;2,,math_test_precalculus_1199,,,,,,,,,,,no,,2
+D110,Disagreements,2;4,,math_test_precalculus_34,,,,,,,,,,,no,,2
+D111,Disagreements,3;4,,math_test_precalculus_659,,,,,,,,,,,no,,2
+D112,Disagreements,1;3,,aime2024_12,,,,,,,,,,,no,,1
+D113,Disagreements,2;3,,aime2024_12,,,,,,,,,,,no,,1
+D114,Disagreements,1;4,,aime2024_17,,,,,,,,,,,no,,1
+D115,Disagreements,1;2,,aime2025_19,,,,,,,,,,,no,,1
+D116,Disagreements,2;4,,aime2026_20,,,,,,,,,,,no,,1
+D117,Disagreements,3;4,,aime2026_27,,,,,,,,,,,no,,1
+D118,Disagreements,1;3,,math_test_algebra_101,,,,,,,,,,,no,,1
+D119,Disagreements,2;3,,math_test_algebra_1031,,,,,,,,,,,no,,1
+D120,Disagreements,1;4,,math_test_algebra_1275,,,,,,,,,,,no,,1
+D121,Disagreements,1;2,,math_test_algebra_1519,,,,,,,,,,,no,,1
+D122,Disagreements,2;4,,math_test_algebra_2253,,,,,,,,,,,no,,1
+D123,Disagreements,3;4,,math_test_algebra_2257,,,,,,,,,,,no,,1
+D124,Disagreements,1;3,,math_test_algebra_24,,,,,,,,,,,no,,1
+D125,Disagreements,2;3,,math_test_algebra_2700,,,,,,,,,,,no,,1
+D126,Disagreements,1;4,,math_test_algebra_2735,,,,,,,,,,,no,,1
+D127,Disagreements,1;2,,math_test_algebra_2779,,,,,,,,,,,no,,1
+D128,Disagreements,2;4,,math_test_algebra_2780,,,,,,,,,,,no,,1
+D129,Disagreements,3;4,,math_test_counting_and_probability_188,,,,,,,,,,,no,,1
+D130,Disagreements,1;3,,math_test_counting_and_probability_238,,,,,,,,,,,no,,1
+D131,Disagreements,2;3,,math_test_counting_and_probability_282,,,,,,,,,,,no,,1
+D132,Disagreements,1;4,,math_test_counting_and_probability_377,,,,,,,,,,,no,,1
+D133,Disagreements,1;2,,math_test_counting_and_probability_731,,,,,,,,,,,no,,1
+D134,Disagreements,2;4,,math_test_counting_and_probability_894,,,,,,,,,,,no,,1
+D135,Disagreements,3;4,,math_test_geometry_1140,,,,,,,,,,,no,,1
+D136,Disagreements,1;3,,math_test_geometry_538,,,,,,,,,,,no,,1
+D137,Disagreements,2;3,,math_test_geometry_538,,,,,,,,,,,no,,1
+D138,Disagreements,1;4,,math_test_geometry_561,,,,,,,,,,,no,,1
+D139,Disagreements,1;2,,math_test_geometry_686,,,,,,,,,,,no,,1
+D140,Disagreements,2;4,,math_test_geometry_711,,,,,,,,,,,no,,1
+D141,Disagreements,3;4,,math_test_intermediate_algebra_1102,,,,,,,,,,,no,,1
+D142,Disagreements,1;3,,math_test_intermediate_algebra_1111,,,,,,,,,,,no,,1
+D143,Disagreements,2;3,,math_test_intermediate_algebra_1111,,,,,,,,,,,no,,1
+D144,Disagreements,1;4,,math_test_intermediate_algebra_1210,,,,,,,,,,,no,,1
+D145,Disagreements,1;2,,math_test_intermediate_algebra_1217,,,,,,,,,,,no,,1
+D146,Disagreements,2;4,,math_test_intermediate_algebra_1388,,,,,,,,,,,no,,1
+D147,Disagreements,3;4,,math_test_intermediate_algebra_1407,,,,,,,,,,,no,,1
+D148,Disagreements,1;3,,math_test_intermediate_algebra_1407,,,,,,,,,,,no,,1
+D149,Disagreements,2;3,,math_test_intermediate_algebra_1467,,,,,,,,,,,no,,1
+D150,Disagreements,1;4,,math_test_intermediate_algebra_1467,,,,,,,,,,,no,,1
+D151,Disagreements,1;2,,math_test_intermediate_algebra_158,,,,,,,,,,,no,,1
+D152,Disagreements,2;4,,math_test_intermediate_algebra_1849,,,,,,,,,,,no,,1
+D153,Disagreements,3;4,,math_test_intermediate_algebra_199,,,,,,,,,,,no,,1
+D154,Disagreements,1;3,,math_test_intermediate_algebra_1992,,,,,,,,,,,no,,1
+D155,Disagreements,2;3,,math_test_intermediate_algebra_2015,,,,,,,,,,,no,,1
+D156,Disagreements,1;4,,math_test_intermediate_algebra_2015,,,,,,,,,,,no,,1
+D157,Disagreements,1;2,,math_test_intermediate_algebra_362,,,,,,,,,,,no,,1
+D158,Disagreements,2;4,,math_test_intermediate_algebra_428,,,,,,,,,,,no,,1
+D159,Disagreements,3;4,,math_test_intermediate_algebra_431,,,,,,,,,,,no,,1
+D160,Disagreements,1;3,,math_test_intermediate_algebra_894,,,,,,,,,,,no,,1
+D161,Disagreements,2;3,,math_test_intermediate_algebra_956,,,,,,,,,,,no,,1
+D162,Disagreements,1;4,,math_test_intermediate_algebra_960,,,,,,,,,,,no,,1
+D163,Disagreements,1;2,,math_test_number_theory_1257,,,,,,,,,,,no,,1
+D164,Disagreements,2;4,,math_test_number_theory_459,,,,,,,,,,,no,,1
+D165,Disagreements,3;4,,math_test_number_theory_631,,,,,,,,,,,no,,1
+D166,Disagreements,1;3,,math_test_number_theory_864,,,,,,,,,,,no,,1
+D167,Disagreements,2;3,,math_test_prealgebra_1423,,,,,,,,,,,no,,1
+D168,Disagreements,1;4,,math_test_precalculus_1202,,,,,,,,,,,no,,1
+D169,Disagreements,1;2,,math_test_precalculus_1303,,,,,,,,,,,no,,1
+D170,Disagreements,2;4,,math_test_precalculus_24313,,,,,,,,,,,no,,1
+D171,Disagreements,3;4,,math_test_precalculus_398,,,,,,,,,,,no,,1
+D172,Disagreements,1;3,,math_test_precalculus_499,,,,,,,,,,,no,,1
+D173,Disagreements,2;3,,math_test_precalculus_499,,,,,,,,,,,no,,1
+D174,Disagreements,1;4,,math_test_precalculus_499,,,,,,,,,,,no,,1
+D175,Disagreements,1;2,,math_test_precalculus_499,,,,,,,,,,,no,,1
+D176,Disagreements,2;4,,math_test_precalculus_499,,,,,,,,,,,no,,1
+D177,Disagreements,3;4,,math_test_precalculus_499,,,,,,,,,,,no,,1
+D178,Disagreements,1;3,,math_test_precalculus_499,,,,,,,,,,,no,,1
+D179,Disagreements,2;3,,math_test_precalculus_541,,,,,,,,,,,no,,1
+D180,Disagreements,1;4,,math_test_precalculus_541,,,,,,,,,,,no,,1
+D181,Disagreements,1;2,,math_test_precalculus_541,,,,,,,,,,,no,,1
+D182,Disagreements,2;4,,math_test_precalculus_625,,,,,,,,,,,no,,1
+D183,Disagreements,3;4,,math_test_precalculus_625,,,,,,,,,,,no,,1
+D184,Disagreements,1,,math_test_counting_and_probability_508,,,,,,,,,,,yes,,64
+D185,Disagreements,2,,math_test_geometry_347,,,,,,,,,,,yes,,64
+D186,Disagreements,3,,math_test_prealgebra_1203,,,,,,,,,,,yes,,64
+D187,Disagreements,4,,math_test_prealgebra_1302,,,,,,,,,,,yes,,64
+D188,Disagreements,1,,math_test_number_theory_598,,,,,,,,,,,yes,,63
+D189,Disagreements,2,,math_test_precalculus_580,,,,,,,,,,,yes,,63
+D190,Disagreements,3,,math_test_algebra_2780,,,,,,,,,,,yes,,62
+D191,Disagreements,4,,math_test_number_theory_410,,,,,,,,,,,yes,,62
+D192,Disagreements,1,,math_test_algebra_2470,,,,,,,,,,,yes,,61
+D193,Disagreements,2,,math_test_precalculus_441,,,,,,,,,,,yes,,61
+D194,Disagreements,3,,math_test_precalculus_927,,,,,,,,,,,yes,,61
+D195,Disagreements,4,,math_test_counting_and_probability_737,,,,,,,,,,,yes,,60
+D196,Disagreements,1,,math_test_intermediate_algebra_1405,,,,,,,,,,,yes,,60
+D197,Disagreements,2,,math_test_geometry_226,,,,,,,,,,,yes,,59
+D198,Disagreements,3,,math_test_number_theory_417,,,,,,,,,,,yes,,58
+D199,Disagreements,4,,math_test_precalculus_477,,,,,,,,,,,yes,,58
+D200,Disagreements,1,,aime2024_08,,,,,,,,,,,yes,,57
+D201,Disagreements,2,,math_test_prealgebra_1991,,,,,,,,,,,yes,,54
+D202,Disagreements,3,,math_test_algebra_1519,,,,,,,,,,,yes,,52
+D203,Disagreements,4,,math_test_prealgebra_1924,,,,,,,,,,,yes,,52
+D204,Disagreements,1,,math_test_algebra_2257,,,,,,,,,,,yes,,51
+D205,Disagreements,2,,math_test_algebra_864,,,,,,,,,,,yes,,50
+D206,Disagreements,3,,math_test_intermediate_algebra_986,,,,,,,,,,,yes,,50
+D207,Disagreements,4,,math_test_prealgebra_1272,,,,,,,,,,,yes,,50
+D208,Disagreements,1,,math_test_algebra_1098,,,,,,,,,,,yes,,49
+D209,Disagreements,2,,math_test_algebra_518,,,,,,,,,,,yes,,49
+D210,Disagreements,3,,math_test_intermediate_algebra_128,,,,,,,,,,,yes,,49
+D211,Disagreements,4,,math_test_precalculus_44,,,,,,,,,,,yes,,49
+D212,Disagreements,1,,math_test_algebra_1265,,,,,,,,,,,yes,,48
+D213,Disagreements,2,,math_test_algebra_2517,,,,,,,,,,,yes,,48
+D214,Disagreements,3,,math_test_intermediate_algebra_1714,,,,,,,,,,,yes,,48
+D215,Disagreements,4,,math_test_prealgebra_1458,,,,,,,,,,,yes,,48
+D216,Disagreements,1,,math_test_precalculus_43,,,,,,,,,,,yes,,48
+D217,Disagreements,2,,math_test_algebra_2046,,,,,,,,,,,yes,,47
+D218,Disagreements,3,,math_test_algebra_2253,,,,,,,,,,,yes,,47
+D219,Disagreements,4,,math_test_algebra_1275,,,,,,,,,,,yes,,46
+D220,Disagreements,1,,math_test_algebra_2264,,,,,,,,,,,yes,,46
+D221,Disagreements,2,,math_test_algebra_972,,,,,,,,,,,yes,,46
+D222,Disagreements,3,,math_test_geometry_947,,,,,,,,,,,yes,,46
+D223,Disagreements,4,,math_test_precalculus_807,,,,,,,,,,,yes,,46
+D224,Disagreements,1,,math_test_algebra_1349,,,,,,,,,,,yes,,45
+D225,Disagreements,2,,math_test_geometry_795,,,,,,,,,,,yes,,45
+D226,Disagreements,3,,math_test_intermediate_algebra_431,,,,,,,,,,,yes,,45
+D227,Disagreements,4,,math_test_prealgebra_105,,,,,,,,,,,yes,,45
+D228,Disagreements,1,,math_test_intermediate_algebra_515,,,,,,,,,,,yes,,44
+D229,Disagreements,2,,math_test_intermediate_algebra_860,,,,,,,,,,,yes,,44
+D230,Disagreements,3,,math_test_intermediate_algebra_1232,,,,,,,,,,,yes,,43
+D231,Disagreements,4,,math_test_algebra_2584,,,,,,,,,,,yes,,42
+D232,Disagreements,1,,math_test_geometry_686,,,,,,,,,,,yes,,42
+D233,Disagreements,2,,aime2024_25,,,,,,,,,,,yes,,41
+D234,Disagreements,3,,math_test_algebra_1031,,,,,,,,,,,yes,,41
+D235,Disagreements,4,,math_test_algebra_509,,,,,,,,,,,yes,,41
+D236,Disagreements,1,,math_test_geometry_1108,,,,,,,,,,,yes,,41
+D237,Disagreements,2,,math_test_geometry_538,,,,,,,,,,,yes,,41
+D238,Disagreements,3,,math_test_prealgebra_1356,,,,,,,,,,,yes,,39
+D239,Disagreements,4,,math_test_precalculus_1105,,,,,,,,,,,yes,,39
+D240,Disagreements,1,,math_test_precalculus_541,,,,,,,,,,,yes,,39
+D241,Disagreements,2,,math_test_intermediate_algebra_1981,,,,,,,,,,,yes,,38
+D242,Disagreements,3,,math_test_counting_and_probability_14,,,,,,,,,,,yes,,37
+D243,Disagreements,4,,math_test_intermediate_algebra_1210,,,,,,,,,,,yes,,36
+D244,Disagreements,1,,aime2024_27,,,,,,,,,,,yes,,35
+D245,Disagreements,2,,math_test_precalculus_117,,,,,,,,,,,yes,,35
+D246,Disagreements,3,,math_test_precalculus_96,,,,,,,,,,,yes,,35
+D247,Disagreements,4,,math_test_counting_and_probability_377,,,,,,,,,,,yes,,34
+D248,Disagreements,1,,math_test_intermediate_algebra_1123,,,,,,,,,,,yes,,34
+D249,Disagreements,2,,math_test_intermediate_algebra_1410,,,,,,,,,,,yes,,34
+D250,Disagreements,3,,math_test_precalculus_1056,,,,,,,,,,,yes,,33
+D251,Disagreements,4,,math_test_counting_and_probability_51,,,,,,,,,,,yes,,32
+D252,Disagreements,1,,math_test_geometry_1140,,,,,,,,,,,yes,,32
+D253,Disagreements,2,,math_test_prealgebra_153,,,,,,,,,,,yes,,32
+D254,Disagreements,3,,math_test_prealgebra_1961,,,,,,,,,,,yes,,32
+D255,Disagreements,4,,math_test_precalculus_190,,,,,,,,,,,yes,,32
+D256,Disagreements,1,,aime2024_16,,,,,,,,,,,yes,,31
+D257,Disagreements,2,,math_test_counting_and_probability_1114,,,,,,,,,,,yes,,31
+D258,Disagreements,3,,math_test_intermediate_algebra_690,,,,,,,,,,,yes,,31
+D259,Disagreements,4,,math_test_number_theory_459,,,,,,,,,,,yes,,31
+D260,Disagreements,1,,aime2024_24,,,,,,,,,,,yes,,30
+D261,Disagreements,2,,math_test_intermediate_algebra_1063,,,,,,,,,,,yes,,30
+D262,Disagreements,3,,math_test_intermediate_algebra_1354,,,,,,,,,,,yes,,30
+D263,Disagreements,4,,math_test_intermediate_algebra_1111,,,,,,,,,,,yes,,29
+D264,Disagreements,1,,math_test_prealgebra_1233,,,,,,,,,,,yes,,29
+D265,Disagreements,2,,math_test_prealgebra_1995,,,,,,,,,,,yes,,29
+D266,Disagreements,3,,math_test_counting_and_probability_230,,,,,,,,,,,yes,,28
+D267,Disagreements,4,,math_test_geometry_846,,,,,,,,,,,yes,,28
+D268,Disagreements,1,,math_test_intermediate_algebra_1992,,,,,,,,,,,yes,,28
+D269,Disagreements,2,,math_test_algebra_1072,,,,,,,,,,,yes,,27
+D270,Disagreements,3,,math_test_algebra_2700,,,,,,,,,,,yes,,27
+D271,Disagreements,4,,math_test_algebra_291,,,,,,,,,,,yes,,27
+D272,Disagreements,1,,math_test_precalculus_1146,,,,,,,,,,,yes,,27
+D273,Disagreements,2,,math_test_intermediate_algebra_1806,,,,,,,,,,,yes,,26
+D274,Disagreements,3,,math_test_precalculus_681,,,,,,,,,,,yes,,26
+D275,Disagreements,4,,math_test_geometry_561,,,,,,,,,,,yes,,24
+D276,Disagreements,1,,math_test_intermediate_algebra_1454,,,,,,,,,,,yes,,23
+D277,Disagreements,2,,math_test_precalculus_499,,,,,,,,,,,yes,,23
+D278,Disagreements,3,,math_test_intermediate_algebra_956,,,,,,,,,,,yes,,22
+D279,Disagreements,4,,aime2024_19,,,,,,,,,,,yes,,20
+D280,Disagreements,1,,math_test_counting_and_probability_870,,,,,,,,,,,yes,,20
+D281,Disagreements,2,,math_test_counting_and_probability_188,,,,,,,,,,,yes,,19
+D282,Disagreements,3,,math_test_precalculus_742,,,,,,,,,,,yes,,19
+D283,Disagreements,4,,math_test_counting_and_probability_282,,,,,,,,,,,yes,,18
+D284,Disagreements,1,,math_test_intermediate_algebra_1197,,,,,,,,,,,yes,,16
+D285,Disagreements,2,,math_test_intermediate_algebra_183,,,,,,,,,,,yes,,16
+D286,Disagreements,3,,math_test_intermediate_algebra_1992,,,,,,,,,,,yes,,15
+D287,Disagreements,4,,math_test_prealgebra_1742,,,,,,,,,,,yes,,15
+D288,Disagreements,1,,math_test_precalculus_1291,,,,,,,,,,,yes,,15
+D289,Disagreements,2,,math_test_intermediate_algebra_1981,,,,,,,,,,,yes,,14
+D290,Disagreements,3,,math_test_precalculus_499,,,,,,,,,,,yes,,14
+D291,Disagreements,4,,math_test_algebra_518,,,,,,,,,,,yes,,13
+D292,Disagreements,1,,math_test_precalculus_779,,,,,,,,,,,yes,,13
+D293,Disagreements,2,,math_test_prealgebra_153,,,,,,,,,,,yes,,12
+D294,Disagreements,3,,math_test_prealgebra_1655,,,,,,,,,,,yes,,12
+D295,Disagreements,4,,math_test_precalculus_43,,,,,,,,,,,yes,,12
+D296,Disagreements,1,,math_test_intermediate_algebra_1410,,,,,,,,,,,yes,,11
+D297,Disagreements,2,,math_test_intermediate_algebra_428,,,,,,,,,,,yes,,11
+D298,Disagreements,3,,math_test_intermediate_algebra_690,,,,,,,,,,,yes,,11
+D299,Disagreements,4,,math_test_algebra_2257,,,,,,,,,,,yes,,10
+D300,Disagreements,1,,math_test_intermediate_algebra_1102,,,,,,,,,,,yes,,10
+D301,Disagreements,2,,math_test_intermediate_algebra_515,,,,,,,,,,,yes,,10
+D302,Disagreements,3,,math_test_prealgebra_1298,,,,,,,,,,,yes,,10
+D303,Disagreements,4,,math_test_counting_and_probability_14,,,,,,,,,,,yes,,9
+D304,Disagreements,1,,math_test_intermediate_algebra_558,,,,,,,,,,,yes,,9
+D305,Disagreements,2,,math_test_precalculus_263,,,,,,,,,,,yes,,9
+D306,Disagreements,3,,math_test_precalculus_659,,,,,,,,,,,yes,,9
+D307,Disagreements,4,,math_test_precalculus_801,,,,,,,,,,,yes,,9
+D308,Disagreements,1,,math_test_precalculus_807,,,,,,,,,,,yes,,9
+D309,Disagreements,2,,aime2024_26,,,,,,,,,,,yes,,8
+D310,Disagreements,3,,math_test_precalculus_356,,,,,,,,,,,yes,,8
+D311,Disagreements,4,,math_test_algebra_2735,,,,,,,,,,,yes,,7
+D312,Disagreements,1,,math_test_intermediate_algebra_960,,,,,,,,,,,yes,,7
+D313,Disagreements,2,,math_test_algebra_1078,,,,,,,,,,,yes,,6
+D314,Disagreements,3,,math_test_algebra_1078,,,,,,,,,,,yes,,6
+D315,Disagreements,4,,math_test_intermediate_algebra_754,,,,,,,,,,,yes,,6
+D316,Disagreements,1,,math_test_precalculus_541,,,,,,,,,,,yes,,6
+D317,Disagreements,2,,math_test_precalculus_695,,,,,,,,,,,yes,,6
+D318,Disagreements,3,,math_test_precalculus_695,,,,,,,,,,,yes,,6
+D319,Disagreements,4,,math_test_counting_and_probability_870,,,,,,,,,,,yes,,5
+D320,Disagreements,1,,math_test_geometry_538,,,,,,,,,,,yes,,5
+D321,Disagreements,2,,math_test_precalculus_477,,,,,,,,,,,yes,,5
+D322,Disagreements,3,,math_test_precalculus_801,,,,,,,,,,,yes,,5
+D323,Disagreements,4,,math_test_precalculus_807,,,,,,,,,,,yes,,5
+D324,Disagreements,1,,math_test_algebra_1078,,,,,,,,,,,yes,,4
+D325,Disagreements,2,,math_test_algebra_1265,,,,,,,,,,,yes,,4
+D326,Disagreements,3,,math_test_algebra_1275,,,,,,,,,,,yes,,4
+D327,Disagreements,4,,math_test_algebra_2253,,,,,,,,,,,yes,,4
+D328,Disagreements,1,,math_test_counting_and_probability_282,,,,,,,,,,,yes,,4
+D329,Disagreements,2,,math_test_geometry_795,,,,,,,,,,,yes,,4
+D330,Disagreements,3,,math_test_geometry_967,,,,,,,,,,,yes,,4
+D331,Disagreements,4,,math_test_prealgebra_1356,,,,,,,,,,,yes,,4
+D332,Disagreements,1,,math_test_precalculus_145,,,,,,,,,,,yes,,4
+D333,Disagreements,2,,math_test_precalculus_499,,,,,,,,,,,yes,,4
+D334,Disagreements,3,,math_test_precalculus_541,,,,,,,,,,,yes,,4
+D335,Disagreements,4,,math_test_precalculus_681,,,,,,,,,,,yes,,4
+D336,Disagreements,1,,math_test_algebra_1031,,,,,,,,,,,yes,,3
+D337,Disagreements,2,,math_test_algebra_291,,,,,,,,,,,yes,,3
+D338,Disagreements,3,,math_test_counting_and_probability_188,,,,,,,,,,,yes,,3
+D339,Disagreements,4,,math_test_counting_and_probability_870,,,,,,,,,,,yes,,3
+D340,Disagreements,1,,math_test_geometry_711,,,,,,,,,,,yes,,3
+D341,Disagreements,2,,math_test_intermediate_algebra_1467,,,,,,,,,,,yes,,3
+D342,Disagreements,3,,math_test_intermediate_algebra_199,,,,,,,,,,,yes,,3
+D343,Disagreements,4,,math_test_intermediate_algebra_754,,,,,,,,,,,yes,,3
+D344,Disagreements,1,,math_test_precalculus_1199,,,,,,,,,,,yes,,3
+D345,Disagreements,2,,math_test_precalculus_323,,,,,,,,,,,yes,,3
+D346,Disagreements,3,,math_test_precalculus_681,,,,,,,,,,,yes,,3
+D347,Disagreements,4,,math_test_algebra_2700,,,,,,,,,,,yes,,2
+D348,Disagreements,1,,math_test_algebra_291,,,,,,,,,,,yes,,2
+D349,Disagreements,2,,math_test_algebra_518,,,,,,,,,,,yes,,2
+D350,Disagreements,3,,math_test_counting_and_probability_230,,,,,,,,,,,yes,,2
+D351,Disagreements,4,,math_test_counting_and_probability_282,,,,,,,,,,,yes,,2
+D352,Disagreements,1,,math_test_counting_and_probability_282,,,,,,,,,,,yes,,2
+D353,Disagreements,2,,math_test_counting_and_probability_731,,,,,,,,,,,yes,,2
+D354,Disagreements,3,,math_test_geometry_538,,,,,,,,,,,yes,,2
+D355,Disagreements,4,,math_test_geometry_846,,,,,,,,,,,yes,,2
+D356,Disagreements,1,,math_test_intermediate_algebra_1063,,,,,,,,,,,yes,,2
+D357,Disagreements,2,,math_test_intermediate_algebra_1467,,,,,,,,,,,yes,,2
+D358,Disagreements,3,,math_test_intermediate_algebra_428,,,,,,,,,,,yes,,2
+D359,Disagreements,4,,math_test_intermediate_algebra_956,,,,,,,,,,,yes,,2
+D360,Disagreements,1,,math_test_prealgebra_1458,,,,,,,,,,,yes,,2
+D361,Disagreements,2,,math_test_precalculus_190,,,,,,,,,,,yes,,2
+D362,Disagreements,3,,math_test_precalculus_541,,,,,,,,,,,yes,,2
+D363,Disagreements,4,,math_test_precalculus_541,,,,,,,,,,,yes,,2
+D364,Disagreements,1,,math_test_precalculus_681,,,,,,,,,,,yes,,2
+D365,Disagreements,2,,math_test_precalculus_695,,,,,,,,,,,yes,,2
+D366,Disagreements,3,,math_test_precalculus_779,,,,,,,,,,,yes,,2
+D367,Disagreements,4,,math_test_precalculus_807,,,,,,,,,,,yes,,2
+D368,Disagreements,1,,math_test_precalculus_807,,,,,,,,,,,yes,,2
+D369,Disagreements,2,,math_test_precalculus_96,,,,,,,,,,,yes,,2
+D370,Disagreements,3,,math_test_algebra_1275,,,,,,,,,,,yes,,1
+D371,Disagreements,4,,math_test_algebra_1275,,,,,,,,,,,yes,,1
+D372,Disagreements,1,,math_test_algebra_1519,,,,,,,,,,,yes,,1
+D373,Disagreements,2,,math_test_algebra_1519,,,,,,,,,,,yes,,1
+D374,Disagreements,3,,math_test_algebra_2470,,,,,,,,,,,yes,,1
+D375,Disagreements,4,,math_test_algebra_2470,,,,,,,,,,,yes,,1
+D376,Disagreements,1,,math_test_algebra_2680,,,,,,,,,,,yes,,1
+D377,Disagreements,2,,math_test_algebra_2700,,,,,,,,,,,yes,,1
+D378,Disagreements,3,,math_test_algebra_2700,,,,,,,,,,,yes,,1
+D379,Disagreements,4,,math_test_algebra_2735,,,,,,,,,,,yes,,1
+D380,Disagreements,1,,math_test_algebra_864,,,,,,,,,,,yes,,1
+D381,Disagreements,2,,math_test_counting_and_probability_1114,,,,,,,,,,,yes,,1
+D382,Disagreements,3,,math_test_counting_and_probability_14,,,,,,,,,,,yes,,1
+D383,Disagreements,4,,math_test_counting_and_probability_188,,,,,,,,,,,yes,,1
+D384,Disagreements,1,,math_test_counting_and_probability_188,,,,,,,,,,,yes,,1
+D385,Disagreements,2,,math_test_counting_and_probability_230,,,,,,,,,,,yes,,1
+D386,Disagreements,3,,math_test_counting_and_probability_377,,,,,,,,,,,yes,,1
+D387,Disagreements,4,,math_test_counting_and_probability_51,,,,,,,,,,,yes,,1
+D388,Disagreements,1,,math_test_counting_and_probability_731,,,,,,,,,,,yes,,1
+D389,Disagreements,2,,math_test_counting_and_probability_870,,,,,,,,,,,yes,,1
+D390,Disagreements,3,,math_test_geometry_1108,,,,,,,,,,,yes,,1
+D391,Disagreements,4,,math_test_geometry_538,,,,,,,,,,,yes,,1
+D392,Disagreements,1,,math_test_geometry_561,,,,,,,,,,,yes,,1
+D393,Disagreements,2,,math_test_intermediate_algebra_1102,,,,,,,,,,,yes,,1
+D394,Disagreements,3,,math_test_intermediate_algebra_1102,,,,,,,,,,,yes,,1
+D395,Disagreements,4,,math_test_intermediate_algebra_1197,,,,,,,,,,,yes,,1
+D396,Disagreements,1,,math_test_intermediate_algebra_1210,,,,,,,,,,,yes,,1
+D397,Disagreements,2,,math_test_intermediate_algebra_1247,,,,,,,,,,,yes,,1
+D398,Disagreements,3,,math_test_intermediate_algebra_1405,,,,,,,,,,,yes,,1
+D399,Disagreements,4,,math_test_intermediate_algebra_1410,,,,,,,,,,,yes,,1
+D400,Disagreements,1,,math_test_intermediate_algebra_1981,,,,,,,,,,,yes,,1
+D401,Disagreements,2,,math_test_intermediate_algebra_1992,,,,,,,,,,,yes,,1
+D402,Disagreements,3,,math_test_intermediate_algebra_515,,,,,,,,,,,yes,,1
+D403,Disagreements,4,,math_test_intermediate_algebra_754,,,,,,,,,,,yes,,1
+D404,Disagreements,1,,math_test_intermediate_algebra_956,,,,,,,,,,,yes,,1
+D405,Disagreements,2,,math_test_intermediate_algebra_986,,,,,,,,,,,yes,,1
+D406,Disagreements,3,,math_test_prealgebra_1114,,,,,,,,,,,yes,,1
+D407,Disagreements,4,,math_test_prealgebra_1272,,,,,,,,,,,yes,,1
+D408,Disagreements,1,,math_test_prealgebra_1458,,,,,,,,,,,yes,,1
+D409,Disagreements,2,,math_test_prealgebra_153,,,,,,,,,,,yes,,1
+D410,Disagreements,3,,math_test_prealgebra_1807,,,,,,,,,,,yes,,1
+D411,Disagreements,4,,math_test_prealgebra_1807,,,,,,,,,,,yes,,1
+D412,Disagreements,1,,math_test_precalculus_1291,,,,,,,,,,,yes,,1
+D413,Disagreements,2,,math_test_precalculus_1303,,,,,,,,,,,yes,,1
+D414,Disagreements,3,,math_test_precalculus_477,,,,,,,,,,,yes,,1
+D415,Disagreements,4,,math_test_precalculus_499,,,,,,,,,,,yes,,1
+D416,Disagreements,1,,math_test_precalculus_499,,,,,,,,,,,yes,,1
+D417,Disagreements,2,,math_test_precalculus_499,,,,,,,,,,,yes,,1
+D418,Disagreements,3,,math_test_precalculus_541,,,,,,,,,,,yes,,1
+D419,Disagreements,4,,math_test_precalculus_541,,,,,,,,,,,yes,,1
+D420,Disagreements,1,,math_test_precalculus_541,,,,,,,,,,,yes,,1
+D421,Disagreements,2,,math_test_precalculus_695,,,,,,,,,,,yes,,1
+D422,Disagreements,3,,math_test_precalculus_695,,,,,,,,,,,yes,,1
+D423,Disagreements,4,,math_test_precalculus_697,,,,,,,,,,,yes,,1
+D424,Disagreements,1,,math_test_precalculus_96,,,,,,,,,,,yes,,1
+M001,Suspected misses,1;3,,math_test_intermediate_algebra_428,,,,,,,,,,,,no,2
+M002,Suspected misses,2;3,,math_test_intermediate_algebra_428,,,,,,,,,,,,no,1
+M003,Suspected misses,1;4,,math_test_precalculus_1146,,,,,,,,,,,,no,1
+M004,Suspected misses,1;2,,math_test_intermediate_algebra_183,,,,,,,,,,,,no,1
+M005,Suspected misses,2;4,,math_test_intermediate_algebra_431,,,,,,,,,,,,no,1
+M006,Suspected misses,3;4,,math_test_intermediate_algebra_428,,,,,,,,,,,,yes,39
+M007,Suspected misses,1;3,,math_test_intermediate_algebra_1102,,,,,,,,,,,,yes,23
+M008,Suspected misses,2;3,,math_test_precalculus_768,,,,,,,,,,,,yes,17
+M009,Suspected misses,1;4,,math_test_intermediate_algebra_1388,,,,,,,,,,,,yes,14
+M010,Suspected misses,1;2,,math_test_intermediate_algebra_1388,,,,,,,,,,,,yes,10
+M011,Suspected misses,2;4,,math_test_intermediate_algebra_1102,,,,,,,,,,,,yes,9
+M012,Suspected misses,3;4,,math_test_intermediate_algebra_690,,,,,,,,,,,,yes,2
+M013,Suspected misses,1;3,,math_test_intermediate_algebra_1102,,,,,,,,,,,,yes,1
+M014,Suspected misses,2;3,,math_test_intermediate_algebra_1102,,,,,,,,,,,,yes,1
+M015,Suspected misses,1;4,,math_test_intermediate_algebra_1388,,,,,,,,,,,,yes,1
+M016,Suspected misses,1;2,,math_test_intermediate_algebra_956,,,,,,,,,,,,yes,1
+M017,Suspected misses,2;4,,math_test_intermediate_algebra_1365,,,,,,,,,,,,yes,2
+M018,Suspected misses,3;4,,math_test_intermediate_algebra_431,,,,,,,,,,,,yes,2
+M019,Suspected misses,1;3,,math_test_number_theory_1257,,,,,,,,,,,,yes,2
+M020,Suspected misses,2;3,,aime2026_16,,,,,,,,,,,,yes,1
+M021,Suspected misses,1;4,,math_test_algebra_2023,,,,,,,,,,,,yes,1
+M022,Suspected misses,1;2,,math_test_algebra_686,,,,,,,,,,,,yes,1
+M023,Suspected misses,2;4,,math_test_geometry_947,,,,,,,,,,,,yes,1
+M024,Suspected misses,3;4,,math_test_intermediate_algebra_158,,,,,,,,,,,,yes,1
+M025,Suspected misses,1;3,,math_test_intermediate_algebra_2046,,,,,,,,,,,,yes,1
+M026,Suspected misses,2;3,,math_test_number_theory_46,,,,,,,,,,,,yes,1
+M027,Suspected misses,1;4,,math_test_number_theory_89,,,,,,,,,,,,yes,1
+M028,Suspected misses,1;2,,math_test_number_theory_911,,,,,,,,,,,,yes,1
+M029,Suspected misses,2;4,,math_test_prealgebra_951,,,,,,,,,,,,yes,1
+M030,Suspected misses,3;4,,math_test_precalculus_779,,,,,,,,,,,,yes,1
+M031,Suspected misses,1;3,,math_test_precalculus_1300,,,,,,,,,,,,yes,1
+M032,Suspected misses,2;3,,math_test_precalculus_1300,,,,,,,,,,,,yes,1
+M033,Suspected misses,1;4,,math_test_precalculus_1300,,,,,,,,,,,,yes,1
+M034,Suspected misses,1;2,,math_test_precalculus_1300,,,,,,,,,,,,yes,1
+M035,Suspected misses,2;4,,math_test_precalculus_1300,,,,,,,,,,,,yes,1
+M036,Suspected misses,3;4,,math_test_precalculus_263,,,,,,,,,,,,yes,1
+M037,Suspected misses,1;3,,math_test_precalculus_398,,,,,,,,,,,,yes,10
+M038,Suspected misses,2;3,,math_test_precalculus_625,,,,,,,,,,,,yes,8
+M039,Suspected misses,1;4,,math_test_precalculus_625,,,,,,,,,,,,yes,6
+M040,Suspected misses,1;2,,math_test_precalculus_398,,,,,,,,,,,,yes,4
+M041,Suspected misses,2;4,,math_test_precalculus_398,,,,,,,,,,,,yes,3
+M042,Suspected misses,3;4,,math_test_algebra_1275,,,,,,,,,,,,yes,2
+M043,Suspected misses,1;3,,math_test_geometry_795,,,,,,,,,,,,yes,2
+M044,Suspected misses,2;3,,math_test_intermediate_algebra_1123,,,,,,,,,,,,yes,2
+M045,Suspected misses,1;4,,math_test_prealgebra_1995,,,,,,,,,,,,yes,2
+M046,Suspected misses,1;2,,math_test_precalculus_1300,,,,,,,,,,,,yes,2
+M047,Suspected misses,2;4,,math_test_precalculus_24313,,,,,,,,,,,,yes,2
+M048,Suspected misses,3;4,,math_test_precalculus_625,,,,,,,,,,,,yes,2
+M049,Suspected misses,1;3,,math_test_algebra_1031,,,,,,,,,,,,yes,1
+M050,Suspected misses,2;3,,math_test_algebra_1275,,,,,,,,,,,,yes,1
+M051,Suspected misses,1;4,,math_test_algebra_2257,,,,,,,,,,,,yes,1
+M052,Suspected misses,1;2,,math_test_geometry_1140,,,,,,,,,,,,yes,1
+M053,Suspected misses,2;4,,math_test_geometry_795,,,,,,,,,,,,yes,1
+M054,Suspected misses,3;4,,math_test_intermediate_algebra_1210,,,,,,,,,,,,yes,1
+M055,Suspected misses,1;3,,math_test_intermediate_algebra_986,,,,,,,,,,,,yes,1
+M056,Suspected misses,2;3,,math_test_prealgebra_153,,,,,,,,,,,,yes,1
+M057,Suspected misses,1;4,,math_test_prealgebra_1742,,,,,,,,,,,,yes,1
+M058,Suspected misses,1;2,,math_test_precalculus_1300,,,,,,,,,,,,yes,1
+M059,Suspected misses,2;4,,math_test_precalculus_1300,,,,,,,,,,,,yes,1
+M060,Suspected misses,3;4,,math_test_precalculus_1300,,,,,,,,,,,,yes,1
+M061,Suspected misses,1;3,,math_test_precalculus_1300,,,,,,,,,,,,yes,1
+M062,Suspected misses,2;3,,math_test_precalculus_1300,,,,,,,,,,,,yes,1
+M063,Suspected misses,1;4,,math_test_precalculus_1300,,,,,,,,,,,,yes,1
+M064,Suspected misses,1;2,,math_test_precalculus_1300,,,,,,,,,,,,yes,1
+M065,Suspected misses,2;4,,math_test_precalculus_1300,,,,,,,,,,,,yes,1
+M066,Suspected misses,3;4,,math_test_precalculus_1300,,,,,,,,,,,,yes,1
+M067,Suspected misses,1;3,,math_test_precalculus_145,,,,,,,,,,,,yes,1
+M068,Suspected misses,2;3,,math_test_precalculus_24313,,,,,,,,,,,,yes,1
+M069,Suspected misses,1;4,,math_test_precalculus_24313,,,,,,,,,,,,yes,1
+M070,Suspected misses,1;2,,math_test_precalculus_398,,,,,,,,,,,,yes,1
+M071,Suspected misses,2;4,,math_test_precalculus_398,,,,,,,,,,,,yes,1
+M072,Suspected misses,3;4,,math_test_precalculus_398,,,,,,,,,,,,yes,1
+M073,Suspected misses,1;3,,math_test_precalculus_398,,,,,,,,,,,,yes,1
+M074,Suspected misses,2;3,,math_test_precalculus_398,,,,,,,,,,,,yes,1
+M075,Suspected misses,1;4,,math_test_precalculus_398,,,,,,,,,,,,yes,1
+M076,Suspected misses,1;2,,math_test_precalculus_398,,,,,,,,,,,,yes,1
+M077,Suspected misses,2;4,,math_test_precalculus_398,,,,,,,,,,,,yes,1
+M078,Suspected misses,3;4,,math_test_precalculus_625,,,,,,,,,,,,yes,1
+M079,Suspected misses,1;3,,math_test_precalculus_625,,,,,,,,,,,,yes,1
+M080,Suspected misses,2;3,,math_test_precalculus_625,,,,,,,,,,,,yes,1
+M081,Suspected misses,1;4,,math_test_precalculus_625,,,,,,,,,,,,yes,1
+M082,Suspected misses,1;2,,math_test_precalculus_625,,,,,,,,,,,,yes,1
+M083,Suspected misses,2;4,,math_test_precalculus_625,,,,,,,,,,,,yes,1
+M084,Suspected misses,3;4,,math_test_precalculus_96,,,,,,,,,,,,yes,1
+M085,Suspected misses,1;3,,math_test_precalculus_145,,,,,,,,,,,,yes,16
+M086,Suspected misses,2;3,,math_test_precalculus_145,,,,,,,,,,,,yes,4
+M087,Suspected misses,1;4,,math_test_precalculus_145,,,,,,,,,,,,yes,3
+M088,Suspected misses,1;2,,math_test_counting_and_probability_737,,,,,,,,,,,,yes,2
+M089,Suspected misses,2;4,,math_test_precalculus_263,,,,,,,,,,,,yes,2
+M090,Suspected misses,3;4,,math_test_precalculus_263,,,,,,,,,,,,yes,2
+M091,Suspected misses,1;3,,math_test_intermediate_algebra_690,,,,,,,,,,,,yes,1
+M092,Suspected misses,2;3,,math_test_precalculus_145,,,,,,,,,,,,yes,1
+M093,Suspected misses,1;4,,math_test_precalculus_145,,,,,,,,,,,,yes,1
+M094,Suspected misses,1;2,,math_test_precalculus_145,,,,,,,,,,,,yes,1

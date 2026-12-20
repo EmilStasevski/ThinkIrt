@@ -1,0 +1,155 @@
+item_id,gold,before,after,answer_before,answer_after,n_traces
+math_test_intermediate_algebra_428,"3, 5, 7",wrong,correct,7,"3, 5, 7",39
+math_test_intermediate_algebra_1102,"-2,1",wrong,correct,-2,"1, -2",23
+math_test_precalculus_768,3 \pm 2 \sqrt{2},wrong,correct,3 - 2\sqrt{2},"3 + 2\sqrt{2}, 3 - 2\sqrt{2}",17
+math_test_precalculus_145,\begin{pmatrix} -7 \\ 16 \\ 5 \end{pmatrix},wrong,correct,"(-7, 16, 5)","(-7, 16, 5)",16
+math_test_intermediate_algebra_1388,"1,-2",wrong,correct,-2,"1, -2",15
+math_test_intermediate_algebra_1102,"-2,1",wrong,correct,1,"-2, 1",10
+math_test_intermediate_algebra_1388,"1,-2",wrong,correct,1,"-2, 1",10
+math_test_precalculus_398,\begin{pmatrix} 1/5 \\ -18/5 \end{pmatrix},wrong,correct,"\left( \dfrac{1}{5}, -\dfrac{18}{5} \right)","\left( \dfrac{1}{5}, -\dfrac{18}{5} \right)",7
+math_test_precalculus_625,\begin{pmatrix} 16/49 \\ 48/49 \\ 24/49 \end{pmatrix},wrong,correct,"\left( \dfrac{16}{49}, \dfrac{48}{49}, \dfrac{24}{49} \right)","\left( \dfrac{16}{49}, \dfrac{48}{49}, \dfrac{24}{49} \right)",7
+math_test_precalculus_145,\begin{pmatrix} -7 \\ 16 \\ 5 \end{pmatrix},wrong,correct,"(-7,\;16,\;5)","(-7,\;16,\;5)",6
+math_test_precalculus_625,\begin{pmatrix} 16/49 \\ 48/49 \\ 24/49 \end{pmatrix},wrong,correct,\begin{pmatrix}\dfrac{16}{49}\\[4pt]\dfrac{48}{49}\\[4pt]\dfrac{24}{49}\end{pmatrix},\begin{pmatrix}\dfrac{16}{49}\\[4pt]\dfrac{48}{49}\\[4pt]\dfrac{24}{49}\end{pmatrix},6
+aime2025_15,735,unparsed,wrong,,000,4
+math_test_precalculus_398,\begin{pmatrix} 1/5 \\ -18/5 \end{pmatrix},wrong,correct, \begin{pmatrix} \dfrac{1}{5} \\[4pt] -\dfrac{18}{5} \end{pmatrix} ,\begin{pmatrix} \dfrac{1}{5} \\[4pt] -\dfrac{18}{5} \end{pmatrix},4
+math_test_precalculus_145,\begin{pmatrix} -7 \\ 16 \\ 5 \end{pmatrix},wrong,correct,"(-7,\,16,\,5)","(-7,\,16,\,5)",3
+math_test_precalculus_24313,\cot x,unparsed,correct,,cot x,3
+math_test_precalculus_398,\begin{pmatrix} 1/5 \\ -18/5 \end{pmatrix},wrong,correct," \left( \dfrac{1}{5}, -\dfrac{18}{5} \right) ","\left( \dfrac{1}{5}, -\dfrac{18}{5} \right)",3
+math_test_precalculus_398,\begin{pmatrix} 1/5 \\ -18/5 \end{pmatrix},wrong,correct,\begin{pmatrix}\dfrac{1}{5}\\[4pt]-\dfrac{18}{5}\end{pmatrix},\begin{pmatrix}\dfrac{1}{5}\\[4pt]-\dfrac{18}{5}\end{pmatrix},3
+math_test_algebra_1275,\frac{\sqrt{3}}{3},unparsed,correct,,\\dfrac{\\sqrt{3}}{3},2
+math_test_counting_and_probability_737,"58,500",wrong,correct,"58\,500","58\,500",2
+math_test_geometry_795,\frac{\sqrt{21}}{5},wrong,correct,\dfrac{\sqrt{21}},\\dfrac{\\sqrt{21}}{5},2
+math_test_intermediate_algebra_1123,\frac{10}{11},unparsed,correct,,10/11,2
+math_test_intermediate_algebra_1365,15,unparsed,correct,,15,2
+math_test_intermediate_algebra_431,(a+5)(b+2),unparsed,correct,,(a + 5)(b + 2),2
+math_test_intermediate_algebra_690,"(1,-16,-4,43)",wrong,correct,43,"1, -16, -4, 43",2
+math_test_number_theory_1257,204_5,unparsed,correct,,204_5,2
+math_test_prealgebra_1995,\frac{8}{21},unparsed,correct,,8/21,2
+math_test_precalculus_1300,\begin{pmatrix} -1/3 \\ 2/3 \\ 5/3 \end{pmatrix},wrong,correct,\mathbf{v}=\begin{pmatrix}-\dfrac13\\[4pt]\dfrac23\\[4pt]\dfrac53\end{pmatrix},\mathbf{v}=\begin{pmatrix}-\dfrac13\\[4pt]\dfrac23\\[4pt]\dfrac53\end{pmatrix},2
+math_test_precalculus_263,\begin{pmatrix} -2 \\ -14 \\ -7 \end{pmatrix},wrong,correct,"(-2, -14, -7)","(-2, -14, -7)",2
+math_test_precalculus_263,\begin{pmatrix} -2 \\ -14 \\ -7 \end{pmatrix},wrong,correct,"(-2,\,-14,\,-7)","(-2,\,-14,\,-7)",2
+math_test_precalculus_625,\begin{pmatrix} 16/49 \\ 48/49 \\ 24/49 \end{pmatrix},wrong,correct,\begin{pmatrix} \dfrac{16}{49} \\[4pt] \dfrac{48}{49} \\[4pt] \dfrac{24}{49} \end{pmatrix},\begin{pmatrix} \dfrac{16}{49} \\[4pt] \dfrac{48}{49} \\[4pt] \dfrac{24}{49} \end{pmatrix},2
+aime2026_16,178,unparsed,correct,,178,1
+aime2026_22,754,unparsed,wrong,,100m + n,1
+math_test_algebra_1031,\frac{11}{2},unparsed,correct,,5.5,1
+math_test_algebra_1275,\frac{\sqrt{3}}{3},unparsed,correct,,\\dfrac{\sqrt{3}}{3},1
+math_test_algebra_2023,1,unparsed,correct,,1,1
+math_test_algebra_2257,\frac9{19},unparsed,correct,,9/19,1
+math_test_algebra_686,4,unparsed,correct,,4,1
+math_test_geometry_1140,\frac{3840}{289},unparsed,correct,,\\dfrac{3840}{289},1
+math_test_geometry_795,\frac{\sqrt{21}}{5},unparsed,correct,,\\dfrac{\sqrt{21}}{5},1
+math_test_geometry_947,-\frac{24}{25},unparsed,correct,,-\dfrac{24}{25},1
+math_test_intermediate_algebra_1102,"-2,1",unparsed,correct,,"1, -2",1
+math_test_intermediate_algebra_1111,\frac{20000}{\pi},unparsed,wrong,\,20000,1
+math_test_intermediate_algebra_1210,-13x+3,unparsed,correct,,3 - 13x,1
+math_test_intermediate_algebra_158,27648,unparsed,correct,,27648,1
+math_test_intermediate_algebra_183,"(2,\infty)",unparsed,wrong,"\,\text{all possible values of }\displaystyle 
+\frac{c}{a}+\frac{a}{b+c}+\frac{b}{c}\text{ are }(2,\infty).\,","\,\text{all possible values of }\displaystyle 
+\frac{c}{a}+\frac{a}{b+c}+\frac{b}{c}\text{ are }(2,\infty).\,",1
+math_test_intermediate_algebra_2046,2,unparsed,correct,,2,1
+math_test_intermediate_algebra_428,"3, 5, 7",unparsed,wrong,,"3, 5",1
+math_test_intermediate_algebra_690,"(1,-16,-4,43)",wrong,correct,"(1, -16, -4, 43","1, -16, -4, 43",1
+math_test_intermediate_algebra_956,"(6,31,-1)",wrong,correct,-1,"6, 31, -1",1
+math_test_intermediate_algebra_960,\frac{17}{21},unparsed,wrong,,1,1
+math_test_intermediate_algebra_986,\frac{16}{5},unparsed,correct,,16/5,1
+math_test_number_theory_46,40_9,unparsed,correct,,40_9,1
+math_test_number_theory_89,900,unparsed,correct,,900,1
+math_test_number_theory_911,3,unparsed,correct,,3,1
+math_test_prealgebra_153,\frac 59,unparsed,correct,,5/9,1
+math_test_prealgebra_1742,\dfrac{33}{100},unparsed,correct,,0.33,1
+math_test_prealgebra_951,12,unparsed,correct,,12,1
+math_test_precalculus_1300,\begin{pmatrix} -1/3 \\ 2/3 \\ 5/3 \end{pmatrix},unparsed,correct,"\begin{pmatrix}
+-\dfrac13\\[4pt]
+\dfrac23\\[4pt]
+\dfrac53
+\end{pmatrix}","\begin{pmatrix}
+-\dfrac13\\[4pt]
+\dfrac23\\[4pt]
+\dfrac53
+\end{pmatrix}",1
+math_test_precalculus_1300,\begin{pmatrix} -1/3 \\ 2/3 \\ 5/3 \end{pmatrix},unparsed,correct,"\begin{pmatrix}
+-\dfrac13\\[6pt]
+\dfrac23\\[6pt]
+\dfrac53
+\end{pmatrix}","\begin{pmatrix}
+-\dfrac13\\[6pt]
+\dfrac23\\[6pt]
+\dfrac53
+\end{pmatrix}",1
+math_test_precalculus_1300,\begin{pmatrix} -1/3 \\ 2/3 \\ 5/3 \end{pmatrix},unparsed,correct,"\displaystyle 
+\begin{pmatrix}
+-\dfrac13\\[4pt]
+\dfrac23\\[4pt]
+\dfrac53
+\end{pmatrix}","\displaystyle 
+\begin{pmatrix}
+-\dfrac13\\[4pt]
+\dfrac23\\[4pt]
+\dfrac53
+\end{pmatrix}",1
+math_test_precalculus_1300,\begin{pmatrix} -1/3 \\ 2/3 \\ 5/3 \end{pmatrix},unparsed,correct,"\displaystyle 
+\mathbf v=\begin{pmatrix}
+-\frac13\\[4pt]
+\frac23\\[4pt]
+\frac53
+\end{pmatrix}","\displaystyle 
+\mathbf v=\begin{pmatrix}
+-\frac13\\[4pt]
+\frac23\\[4pt]
+\frac53
+\end{pmatrix}",1
+math_test_precalculus_1300,\begin{pmatrix} -1/3 \\ 2/3 \\ 5/3 \end{pmatrix},unparsed,correct,"\mathbf{v}=
+\begin{pmatrix}
+-\dfrac13\\[4pt]
+\dfrac23\\[4pt]
+\dfrac53
+\end{pmatrix}","\mathbf{v}=
+\begin{pmatrix}
+-\dfrac13\\[4pt]
+\dfrac23\\[4pt]
+\dfrac53
+\end{pmatrix}",1
+math_test_precalculus_1300,\begin{pmatrix} -1/3 \\ 2/3 \\ 5/3 \end{pmatrix},wrong,correct,"(-\frac{1}{3}, \frac{2}{3}, \frac{5}{3})","(-\frac{1}{3}, \frac{2}{3}, \frac{5}{3})",1
+math_test_precalculus_1300,\begin{pmatrix} -1/3 \\ 2/3 \\ 5/3 \end{pmatrix},wrong,correct,"\,\begin{pmatrix}-\dfrac13\\[2pt]\dfrac23\\[2pt]\dfrac53\end{pmatrix}","\,\begin{pmatrix}-\dfrac13\\[2pt]\dfrac23\\[2pt]\dfrac53\end{pmatrix}",1
+math_test_precalculus_1300,\begin{pmatrix} -1/3 \\ 2/3 \\ 5/3 \end{pmatrix},wrong,correct,\begin{pmatrix} -\dfrac13 \\[4pt] \dfrac23 \\[4pt] \dfrac53 \end{pmatrix},\begin{pmatrix} -\dfrac13 \\[4pt] \dfrac23 \\[4pt] \dfrac53 \end{pmatrix},1
+math_test_precalculus_1300,\begin{pmatrix} -1/3 \\ 2/3 \\ 5/3 \end{pmatrix},wrong,correct,\displaystyle \begin{pmatrix} -\frac13 \\[2pt] \frac23 \\[2pt] \frac53 \end{pmatrix},\displaystyle \begin{pmatrix} -\frac13 \\[2pt] \frac23 \\[2pt] \frac53 \end{pmatrix},1
+math_test_precalculus_1300,\begin{pmatrix} -1/3 \\ 2/3 \\ 5/3 \end{pmatrix},wrong,correct,\displaystyle \begin{pmatrix} -\frac13 \\[4pt] \frac23 \\[4pt] \frac53 \end{pmatrix},\displaystyle \begin{pmatrix} -\frac13 \\[4pt] \frac23 \\[4pt] \frac53 \end{pmatrix},1
+math_test_precalculus_1300,\begin{pmatrix} -1/3 \\ 2/3 \\ 5/3 \end{pmatrix},wrong,correct,\displaystyle \begin{pmatrix}-\frac{1}{3}\\[2pt]\frac{2}{3}\\[2pt]\frac{5}{3}\end{pmatrix},\displaystyle \begin{pmatrix}-\frac{1}{3}\\[2pt]\frac{2}{3}\\[2pt]\frac{5}{3}\end{pmatrix},1
+math_test_precalculus_1300,\begin{pmatrix} -1/3 \\ 2/3 \\ 5/3 \end{pmatrix},wrong,correct,\mathbf v=\begin{pmatrix}-\dfrac13\\[4pt]\dfrac23\\[4pt]\dfrac53\end{pmatrix},\mathbf v=\begin{pmatrix}-\dfrac13\\[4pt]\dfrac23\\[4pt]\dfrac53\end{pmatrix},1
+math_test_precalculus_1300,\begin{pmatrix} -1/3 \\ 2/3 \\ 5/3 \end{pmatrix},wrong,correct,\mathbf v=\begin{pmatrix}-\frac13\\[4pt]\frac23\\[4pt]\frac53\end{pmatrix},\mathbf v=\begin{pmatrix}-\frac13\\[4pt]\frac23\\[4pt]\frac53\end{pmatrix},1
+math_test_precalculus_1300,\begin{pmatrix} -1/3 \\ 2/3 \\ 5/3 \end{pmatrix},wrong,correct,\mathbf{v}=\begin{pmatrix}-\dfrac13\\[4pt] \dfrac23\\[4pt]\dfrac53\end{pmatrix},\mathbf{v}=\begin{pmatrix}-\dfrac13\\[4pt] \dfrac23\\[4pt]\dfrac53\end{pmatrix},1
+math_test_precalculus_145,\begin{pmatrix} -7 \\ 16 \\ 5 \end{pmatrix},wrong,correct,"(-7,\ 16,\ 5)","(-7,\ 16,\ 5)",1
+math_test_precalculus_145,\begin{pmatrix} -7 \\ 16 \\ 5 \end{pmatrix},wrong,correct,\begin{pmatrix} -7 \\[2pt] 16 \\[2pt] 5 \end{pmatrix},\begin{pmatrix} -7 \\[2pt] 16 \\[2pt] 5 \end{pmatrix},1
+math_test_precalculus_24313,\cot x,wrong,correct,cot x,cot x,1
+math_test_precalculus_263,\begin{pmatrix} -2 \\ -14 \\ -7 \end{pmatrix},unparsed,correct,"\mathbf A\begin{pmatrix}-13\\3\\4\end{pmatrix}
+= \begin{pmatrix}-2\\-14\\-7\end{pmatrix}","\mathbf A\begin{pmatrix}-13\\3\\4\end{pmatrix}
+= \begin{pmatrix}-2\\-14\\-7\end{pmatrix}",1
+math_test_precalculus_398,\begin{pmatrix} 1/5 \\ -18/5 \end{pmatrix},wrong,correct, \begin{pmatrix} \dfrac{1}{5} \\[2pt] -\dfrac{18}{5} \end{pmatrix} ,\begin{pmatrix} \dfrac{1}{5} \\[2pt] -\dfrac{18}{5} \end{pmatrix},1
+math_test_precalculus_398,\begin{pmatrix} 1/5 \\ -18/5 \end{pmatrix},wrong,correct,"\,\begin{pmatrix}\dfrac15\\[4pt]-\dfrac{18}5\end{pmatrix}","\,\begin{pmatrix}\dfrac15\\[4pt]-\dfrac{18}5\end{pmatrix}",1
+math_test_precalculus_398,\begin{pmatrix} 1/5 \\ -18/5 \end{pmatrix},wrong,correct,\begin{pmatrix} \dfrac{1}{5}\\[2pt] -\dfrac{18}{5} \end{pmatrix},\begin{pmatrix} \dfrac{1}{5}\\[2pt] -\dfrac{18}{5} \end{pmatrix},1
+math_test_precalculus_398,\begin{pmatrix} 1/5 \\ -18/5 \end{pmatrix},wrong,correct,\begin{pmatrix}\dfrac15\\[2pt]-\dfrac{18}5\end{pmatrix},\begin{pmatrix}\dfrac15\\[2pt]-\dfrac{18}5\end{pmatrix},1
+math_test_precalculus_398,\begin{pmatrix} 1/5 \\ -18/5 \end{pmatrix},wrong,correct,\begin{pmatrix}\dfrac{1}{5}\\[2pt]-\dfrac{18}{5}\end{pmatrix},\begin{pmatrix}\dfrac{1}{5}\\[2pt]-\dfrac{18}{5}\end{pmatrix},1
+math_test_precalculus_398,\begin{pmatrix} 1/5 \\ -18/5 \end{pmatrix},wrong,correct,\begin{pmatrix}\dfrac{1}{5}\\[6pt]-\dfrac{18}{5}\end{pmatrix},\begin{pmatrix}\dfrac{1}{5}\\[6pt]-\dfrac{18}{5}\end{pmatrix},1
+math_test_precalculus_398,\begin{pmatrix} 1/5 \\ -18/5 \end{pmatrix},wrong,correct,\begin{pmatrix}\tfrac15\\[2pt]-\tfrac{18}5\end{pmatrix},\begin{pmatrix}\tfrac15\\[2pt]-\tfrac{18}5\end{pmatrix},1
+math_test_precalculus_398,\begin{pmatrix} 1/5 \\ -18/5 \end{pmatrix},wrong,correct,"\left(\dfrac{1}{5},\;-\dfrac{18}{5}\right)","\left(\dfrac{1}{5},\;-\dfrac{18}{5}\right)",1
+math_test_precalculus_625,\begin{pmatrix} 16/49 \\ 48/49 \\ 24/49 \end{pmatrix},wrong,correct," \left( \dfrac{16}{49}, \dfrac{48}{49}, \dfrac{24}{49} \right) ","\left( \dfrac{16}{49}, \dfrac{48}{49}, \dfrac{24}{49} \right)",1
+math_test_precalculus_625,\begin{pmatrix} 16/49 \\ 48/49 \\ 24/49 \end{pmatrix},wrong,correct,"\begin{pmatrix}
+\displaystyle \frac{16}{49}\\[4pt]
+\displaystyle \frac{48}{49}\\[4pt]
+\displaystyle \frac{24}{49}
+\end{pmatrix}","\begin{pmatrix}
+\displaystyle \frac{16}{49}\\[4pt]
+\displaystyle \frac{48}{49}\\[4pt]
+\displaystyle \frac{24}{49}
+\end{pmatrix}",1
+math_test_precalculus_625,\begin{pmatrix} 16/49 \\ 48/49 \\ 24/49 \end{pmatrix},wrong,correct,\begin{pmatrix} \dfrac{16}{49}\\[4pt] \dfrac{48}{49}\\[4pt] \dfrac{24}{49}\end{pmatrix},\begin{pmatrix} \dfrac{16}{49}\\[4pt] \dfrac{48}{49}\\[4pt] \dfrac{24}{49}\end{pmatrix},1
+math_test_precalculus_625,\begin{pmatrix} 16/49 \\ 48/49 \\ 24/49 \end{pmatrix},wrong,correct,\begin{pmatrix} \frac{16}{49} \\[4pt] \frac{48}{49} \\[4pt] \frac{24}{49} \end{pmatrix},\begin{pmatrix} \frac{16}{49} \\[4pt] \frac{48}{49} \\[4pt] \frac{24}{49} \end{pmatrix},1
+math_test_precalculus_625,\begin{pmatrix} 16/49 \\ 48/49 \\ 24/49 \end{pmatrix},wrong,correct,\begin{pmatrix}\dfrac{16}{49} \\[2pt] \dfrac{48}{49} \\[2pt] \dfrac{24}{49}\end{pmatrix},\begin{pmatrix}\dfrac{16}{49} \\[2pt] \dfrac{48}{49} \\[2pt] \dfrac{24}{49}\end{pmatrix},1
+math_test_precalculus_625,\begin{pmatrix} 16/49 \\ 48/49 \\ 24/49 \end{pmatrix},wrong,correct,\displaystyle \begin{pmatrix}\frac{16}{49}\\[2pt]\frac{48}{49}\\[2pt]\frac{24}{49}\end{pmatrix},\displaystyle \begin{pmatrix}\frac{16}{49}\\[2pt]\frac{48}{49}\\[2pt]\frac{24}{49}\end{pmatrix},1
+math_test_precalculus_625,\begin{pmatrix} 16/49 \\ 48/49 \\ 24/49 \end{pmatrix},wrong,correct,"\displaystyle \operatorname{proj}_{\mathbf b}\mathbf a = 
+\frac{8}{49}\begin{pmatrix}2\\6\\3\end{pmatrix}
+= \begin{pmatrix}\frac{16}{49}\\[2pt]\frac{48}{49}\\[2pt]\frac{24}{49}\end{pmatrix}","\displaystyle \operatorname{proj}_{\mathbf b}\mathbf a = 
+\frac{8}{49}\begin{pmatrix}2\\6\\3\end{pmatrix}
+= \begin{pmatrix}\frac{16}{49}\\[2pt]\frac{48}{49}\\[2pt]\frac{24}{49}\end{pmatrix}",1
+math_test_precalculus_779,-2 + 7i,unparsed,correct,,-2 + 7i,1
+math_test_precalculus_96,\frac{7}{4},unparsed,correct,,7/4,1

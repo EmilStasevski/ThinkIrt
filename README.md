@@ -15,7 +15,7 @@ priors and no defaults.
 
 All **31,552 traces** (8 models × 493 items × 2 budgets × 4 samples) were generated on 11–13 Dec 2026 on one RTX 6000 Ada 48 GB
 in **29.8 GPU-hours** of generation (forecast: 40–50), with no gaps or duplicates.
-Next: hand check of the grading (sheets ready in [`handcheck/`](handcheck/)), then the brms models. Apertus 1.5 8B is planned as a ninth model.
+Next: hand check of the grading by 4 people ([`handcheck/`](handcheck/)); first raw brms fits are in [`results/brms/`](results/brms/). Apertus 1.5 8B is planned as a ninth model.
 
 | Model | KV cache | GPU-h | Accuracy, 2k → 16k budget | AIME only, 2k → 16k | AIME traces capped at 16k |
 |---|---|---|---|---|---|
@@ -37,8 +37,10 @@ By difficulty level: [`results/full/accuracy.csv`](results/full/accuracy.csv).
 - **No clear contamination signal:** accuracy at 16k is about the same on AIME 2026 and AIME 2024/25. With 30 new items this is weak evidence.
 
 **Known limitations**
-- **The automatic grading misses some right answers.** About 180 traces (0.6 %) on a few items look right but were graded wrong, mostly because
-  the model put several solutions in separate boxes and only the last was read. To be confirmed in the hand check, then regraded.
+- **The table above uses the original automatic grading, which rejects some right answers.** A fixed grader (`gen/regrade.py`) accepts 255 more
+  traces (0.8 %) and rejects none that were accepted. Accuracy rises by 0.1–1.1 points, and by 2.4 points for OLMo at 2k. 80 % of the changes
+  sit on 8 items with several solutions or a vector as the answer. Before / after: [`results/regrade/`](results/regrade/).
+  The fixed numbers replace the table once the hand check confirms them.
 - **DeepSeek-R1-Distill ran with the default KV cache, the other seven with FP8.** With FP8 its first shard was garbage (0.5 % correct at
   16k, 44 % unparsed); the validation step stopped it, and the rerun with the default cache was normal. FP8 is the likely cause.
 - **FP8 could cost some accuracy elsewhere.** On the 42 smoke-test items, Qwen3-8B and gpt-oss show no difference beyond noise, but
@@ -159,8 +161,12 @@ gen/run_smoke.sh       runs one model's smoke test (logs GPU state); run_s2_kvfp
 gen/full_run.sh        full run: every model in configs/full_queue.txt, resumable by shard, stops a model that fails validation
 gen/grab_gpu.sh        waits for the shared GPU to be free, then starts full_run.sh
 gen/summarize_full.py  raw traces → results/full/ tables
-gen/make_handcheck.py  builds the hand-check sheets; gen/score_handcheck.py = grader error rate from the filled-in sheets
-handcheck/             grading hand check: Excel sheets for two coders, key, instructions
+gen/regrade.py         fixed grader, before / after tables in results/regrade/ (CPU only)
+gen/make_handcheck.py  builds the hand check; gen/score_handcheck.py = agreement, conflicts and grader error rate
+handcheck/person1..4/  grading hand check, one folder per person (check.html with rendered maths, codes.xlsx)
+gen/make_analysis.py   raw traces → analysis/data/acc.csv, len.csv (plan §11); configs/models.csv = parameter counts
+R/                     brms models M0–M3 (R/setup.R priors + formulas, R/fit.R one model, R/run_all.sh all); see analysis/README.md
+results/brms/          raw model summaries and diagnostics
 configs/full_queue.txt models and their sampling settings
 gen/gpu_watch.sh       watches the shared GPU and logs/notifies when it becomes free or busy
 docs/smoke_report.md   full timing report

@@ -1,0 +1,9 @@
+llm,short,family,arch,total_params_b,active_params_b,kv_cache,note
+Qwen/Qwen3-1.7B,Qwen3-1.7B,Qwen3,dense,1.7,1.7,fp8,
+Qwen/Qwen3-4B,Qwen3-4B,Qwen3,dense,4.0,4.0,fp8,
+Qwen/Qwen3-8B,Qwen3-8B,Qwen3,dense,8.2,8.2,fp8,
+Qwen/Qwen3-14B,Qwen3-14B,Qwen3,dense,14.8,14.8,fp8,
+deepseek-ai/DeepSeek-R1-Distill-Qwen-7B,R1-Distill-7B,DeepSeek,dense,7.6,7.6,auto,distilled from DeepSeek-R1
+allenai/Olmo-3-7B-Think,OLMo-3-7B,OLMo,dense,7.3,7.3,fp8,fully open training data
+openai/gpt-oss-20b,gpt-oss-20b,gpt-oss,MoE,21.0,3.6,fp8,
+nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8,Nemotron-3-Nano,Nemotron,hybrid Mamba MoE,31.6,3.2,fp8,FP8 weights
