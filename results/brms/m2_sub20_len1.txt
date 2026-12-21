@@ -1,0 +1,79 @@
+Model m2_sub20_len1 | rows: 3168 | minutes: 10 | brms 2.24.1 
+
+ Family: MV(binomial, student) 
+  Links: mu = logit
+         mu = identity; sigma = log 
+Formula: k | trials(n) + subset(is_acc) ~ exp(logalpha) * eta 
+         eta ~ 1 + hi_c + level_c + log_params_c + (1 + hi_c | p | llm) + (1 | q | item)
+         logalpha ~ 0 + (1 | q | item)
+         log_think | cens(cens) + subset(is_len) ~ 1 + level_c + log_params_c + (1 | p | llm) + (1 | q | item) 
+         sigma ~ 1 + (1 | llm)
+   Data: structure(list(llm = c("Nemotron-3-Nano", "Nemotro (Number of observations: 3168) 
+  Draws: 4 chains, each with iter = 2000; warmup = 1000; thin = 1;
+         total post-warmup draws = 4000
+
+Multilevel Hyperparameters:
+~item (Number of levels: 99) 
+                                             Estimate Est.Error l-95% CI
+sd(k_eta_Intercept)                              3.48      0.39     2.80
+sd(k_logalpha_Intercept)                         0.45      0.08     0.30
+sd(logthink_Intercept)                           0.62      0.05     0.53
+cor(k_eta_Intercept,k_logalpha_Intercept)       -0.36      0.18    -0.67
+cor(k_eta_Intercept,logthink_Intercept)         -0.84      0.04    -0.92
+cor(k_logalpha_Intercept,logthink_Intercept)     0.27      0.17    -0.08
+                                             u-95% CI Rhat Bulk_ESS Tail_ESS
+sd(k_eta_Intercept)                              4.33 1.00      787     1503
+sd(k_logalpha_Intercept)                         0.62 1.00     1073     1960
+sd(logthink_Intercept)                           0.74 1.00      973     1581
+cor(k_eta_Intercept,k_logalpha_Intercept)        0.02 1.00     1327     2322
+cor(k_eta_Intercept,logthink_Intercept)         -0.74 1.00      995     1705
+cor(k_logalpha_Intercept,logthink_Intercept)     0.58 1.01     1249     2176
+
+~llm (Number of levels: 8) 
+                                        Estimate Est.Error l-95% CI u-95% CI
+sd(k_eta_Intercept)                         1.21      0.58     0.53     2.71
+sd(k_eta_hi_c)                              2.07      0.81     0.91     3.96
+sd(logthink_Intercept)                      0.58      0.19     0.33     1.07
+sd(sigma_logthink_Intercept)                0.73      0.22     0.43     1.25
+cor(k_eta_Intercept,k_eta_hi_c)             0.56      0.27    -0.09     0.92
+cor(k_eta_Intercept,logthink_Intercept)    -0.21      0.31    -0.75     0.43
+cor(k_eta_hi_c,logthink_Intercept)          0.25      0.31    -0.41     0.77
+                                        Rhat Bulk_ESS Tail_ESS
+sd(k_eta_Intercept)                     1.00      797     1451
+sd(k_eta_hi_c)                          1.00     1036     1672
+sd(logthink_Intercept)                  1.00     1677     2388
+sd(sigma_logthink_Intercept)            1.00     1845     2325
+cor(k_eta_Intercept,k_eta_hi_c)         1.00     1079     1931
+cor(k_eta_Intercept,logthink_Intercept) 1.00     2432     2521
+cor(k_eta_hi_c,logthink_Intercept)      1.00     2737     2633
+
+Regression Coefficients:
+                         Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS
+logthink_Intercept           7.79      0.29     7.20     8.38 1.00     1757
+sigma_logthink_Intercept    -0.88      0.23    -1.33    -0.42 1.00     1016
+k_eta_Intercept              5.34      0.85     3.33     6.69 1.00      796
+k_eta_hi_c                   2.78      0.93     0.73     4.30 1.00     1304
+k_eta_level_c               -3.90      0.50    -4.86    -2.86 1.00      618
+k_eta_log_params_c           0.10      0.73    -1.41     1.53 1.00     2136
+logthink_level_c             0.73      0.08     0.55     0.88 1.00      822
+logthink_log_params_c        0.11      0.38    -0.63     0.86 1.00     3722
+                         Tail_ESS
+logthink_Intercept           2204
+sigma_logthink_Intercept     1434
+k_eta_Intercept              1256
+k_eta_hi_c                   2135
+k_eta_level_c                1075
+k_eta_log_params_c           2692
+logthink_level_c             1220
+logthink_log_params_c        3144
+
+Further Distributional Parameters:
+            Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS Tail_ESS
+nu_logthink    25.42     12.41    10.03    56.98 1.00     6904     3414
+
+Draws were sampled using sample(hmc). For each parameter, Bulk_ESS
+and Tail_ESS are effective sample size measures, and Rhat is the potential
+scale reduction factor on split chains (at convergence, Rhat = 1).
+
+DIAGNOSTICS: divergences 3 | max R-hat 1.0064 | min ESS ratio 0.145 
+parameters with R-hat > 1.01: 0 | ESS bulk < 400: 0 | ESS tail < 400: 0 
