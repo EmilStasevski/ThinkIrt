@@ -19,8 +19,9 @@ Full guide with field meanings, rules and examples: [../README.md](../README.md#
    **A comment is needed ONLY when you code 0** (model answer differs from gold). For 1: no comment, just move on.
    `problem` is context only: you don't need to solve it. Click **source** under a text if the maths looks odd.
 5. **If you coded 0, find out why** (the most important part): in the orange box choose the main reason and give the ¶ number
-   of the first wrong step in **Model reasoning** (bottom of the card; ★ = paragraphs mentioning the gold answer). Explain in
-   **one sentence** in the comment (reason + ¶ + one sentence is enough; you don't need to solve the problem). Work backwards: stopped at the budget? gold answer ★ reached and dropped? where does the wrong
+   of the first wrong step in **Model reasoning** (bottom of the card; ★ = paragraphs mentioning the gold answer). In the comment
+   add **a few words** on what exactly is wrong ("used perimeter instead of area"). **No comment needed** for `cut_off` and
+   `abandoned_right` (reason + ¶ say it all); **required** for `gold_wrong` and `unclear`. You don't need to solve the problem. Work backwards: stopped at the budget? gold answer ★ reached and dropped? where does the wrong
    value first appear? Problems with a drawing show it, plus the Asymptote code the model actually read. Reasons and tips: [../README.md](../README.md#how-to-find-the-error-in-the-models-reasoning).
 
 ## When done

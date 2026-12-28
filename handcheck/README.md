@@ -67,14 +67,18 @@ If the text stops mid-thought and never commits to an answer, there is no final 
    > why the model is wrong (step 5). For **1** no comment is needed: just click and move on. For **?** write a few words on why you are unsure.
 
 5. **If you coded 0: find out why the model is wrong.** This is the most important part of the check: it tells us *how* reasoning
-   models fail, not just how often. An orange box appears on the card. Fill in:
+   models fail, not just how often. A box appears and the card turns red. Fill in:
    - **main reason** (one, the one that decided the outcome; see the list below);
    - **where**: the number(s) of the paragraph(s) (¶) in *Model reasoning* with the **first wrong step**, e.g. `¶14` or `¶14, ¶31`;
-   - **comment**: **one sentence** in your own words (about 10–25 words) saying what went wrong, e.g.
-     "¶14: uses the area formula of a square for the triangle", "¶52: had 161, then re-checked and switched to 109",
-     "stopped at ¶87 while still setting up coordinates, no answer".
+   - **comment**: only what the reason does not already say. It depends on the reason:
 
-   **How detailed?** Reason + ¶ + one sentence is enough. You do not need to solve the problem, write the correct solution or
+     | Reason | Comment |
+     |---|---|
+     | `cut_off`, `abandoned_right` | **none needed**: reason + ¶ say it all |
+     | `misread`, `wrong_method`, `calc_slip`, `missed_cases`, `answer_form` | **a few words** (3–15) on *what* is wrong, e.g. "used perimeter instead of area", "7·8 = 54", "forgot x = −3" |
+     | `gold_wrong`, `unclear` | **required**: one sentence explaining |
+
+   **How detailed?** Reason + ¶ (+ the few words above) is enough. You do not need to solve the problem, write the correct solution or
    list every mistake: name the **first** step that is wrong and what is wrong with it. If you cannot find it in about 10 minutes,
    choose `unclear` and say what you saw.
 

@@ -133,8 +133,20 @@ def money(t, problem):
     return re.sub(r"(?<![\\\w$])\$(?=\d[\d,]*(\.\d+)?(?![\d.,]*\$))", r"\\$", t)
 
 
+COMMANDS = ("frac dfrac tfrac sqrt cdot times div pi text mathrm mathbf boxed left right le ge leq geq ne neq approx infty pm mp "
+            "alpha beta gamma delta theta lambda mu sigma phi omega Delta Omega begin end circ angle triangle sin cos tan cot sec csc "
+            "log ln cup cap in emptyset quad qquad dots ldots cdots vec overline binom displaystyle sum prod int lim").split()
+DOUBLED = re.compile(r"(?<!\\)\\\\(?=(" + "|".join(sorted(COMMANDS, key=len, reverse=True)) + r")(?![a-zA-Z]))")
+
+
+def undouble(x):
+    """\\\\dfrac -> \\dfrac: some models double every backslash. A real line break before a variable (x\\\\y) is kept."""
+    return DOUBLED.sub(r"\\", x)
+
+
 def tex(x):
     """One answer or box as a TeX snippet that MathJax can render inline."""
+    x = undouble(x)
     x = re.sub(r"\\\\\[\d+(pt|em|ex|mm)\]", r"\\\\", x)
     x = re.sub(r"(?<!\\)\$", "", x).replace("\n", " ")
     return re.sub(r"(?<!\\)#", r"\\#", x).strip()
@@ -254,8 +266,8 @@ RULES = [
     "Formatting does not matter: 1/2 = 0.5 = \\frac{1}{2}; missing units, degree signs or 'x =' are fine; a missing number base (4210 instead of 4210_5) is fine.",
     "Equivalent forms count (2\\sqrt{2} = \\sqrt{8}). A rounded decimal for an exact value does not (0.333 vs 1/3 = 0).",
     "Sets of solutions: order does not matter, but all solutions and no extra ones. Points, tuples, vectors: order matters. Intervals: brackets matter.",
-    "COMMENT ONLY FOR 0: write a comment only when you code 0 (the model's answer differs from the gold answer): one sentence on why the model is wrong. For 1 no comment is needed. For ? a few words on why you are unsure.",
-    "If you code 0: choose the main reason why the model is wrong, give the paragraph (¶) of the first wrong step in Model reasoning, and explain in one sentence in the comment (reason + ¶ + one sentence is enough; no need to solve the problem).",
+    "COMMENT ONLY FOR 0: write a comment only when you code 0 (the model's answer differs from the gold answer): a few words on what is wrong. For 1 no comment is needed. For ? a few words on why you are unsure.",
+    "If you code 0: choose the main reason why the model is wrong, give the paragraph (¶) of the first wrong step in Model reasoning, and add a few words in the comment on what exactly is wrong. No comment needed for cut_off and abandoned_right (reason + ¶ say it all); required for gold_wrong and unclear. No need to solve the problem.",
     "Do not look in key.csv before finishing: it shows what the automatic grader decided. Full guide with examples: handcheck/README.md.",
     "EXAMPLE", "gold_answer: 3, 5, 7   |   final_text: The final answer is \\boxed{3}, \\boxed{5}, \\boxed{7}.   |   code: 1   |   comment: none needed",
 ]
@@ -281,8 +293,9 @@ Full guide with field meanings, rules and examples: [../README.md](../README.md#
    **A comment is needed ONLY when you code 0** (model answer differs from gold). For 1: no comment, just move on.
    `problem` is context only: you don't need to solve it. Click **source** under a text if the maths looks odd.
 5. **If you coded 0, find out why** (the most important part): in the orange box choose the main reason and give the ¶ number
-   of the first wrong step in **Model reasoning** (bottom of the card; ★ = paragraphs mentioning the gold answer). Explain in
-   **one sentence** in the comment (reason + ¶ + one sentence is enough; you don't need to solve the problem). Work backwards: stopped at the budget? gold answer ★ reached and dropped? where does the wrong
+   of the first wrong step in **Model reasoning** (bottom of the card; ★ = paragraphs mentioning the gold answer). In the comment
+   add **a few words** on what exactly is wrong ("used perimeter instead of area"). **No comment needed** for `cut_off` and
+   `abandoned_right` (reason + ¶ say it all); **required** for `gold_wrong` and `unclear`. You don't need to solve the problem. Work backwards: stopped at the budget? gold answer ★ reached and dropped? where does the wrong
    value first appear? Problems with a drawing show it, plus the Asymptote code the model actually read. Reasons and tips: [../README.md](../README.md#how-to-find-the-error-in-the-models-reasoning).
 
 ## When done
@@ -351,14 +364,14 @@ def html_page(p, tabs, diag={}):
                             out.append(f'<div class="fig">{img}<details><summary>{kind} code (this is what the model saw)</summary>'
                                        f'<div class="mathjax_ignore src">{esc(code)}</div></details></div>')
                         else:
-                            out.append(esc(x))
+                            out.append(esc(undouble(x)))
                     return "".join(out) + (f'<details><summary>source</summary><div class="mathjax_ignore src">{esc(v)}</div></details>')
                 if h in TEXT:
                     v = str(v)
                     a, b = (0, len(v)) if balanced(v) else clean_span(v)
                     raw = lambda t: f'<span class="mathjax_ignore src">{esc(t)}</span>' if t.strip() else esc(t)
                     note = "" if (a, b) == (0, len(v)) else '<div class="warn">Grey parts are shown as source: their maths is cut off.</div>'
-                    return (f'{note}<div>{raw(v[:a])}{esc(v[a:b])}{raw(v[b:])}</div>'
+                    return (f'{note}<div>{raw(v[:a])}{esc(undouble(v[a:b]))}{raw(v[b:])}</div>'
                             f'<details><summary>source</summary><div class="mathjax_ignore src">{esc(v)}</div></details>')
                 return esc(v)
             fields = "".join(f'<div class="f"><b>{esc(h)}</b><div class="v">{show(h)}</div></div>'
@@ -374,7 +387,7 @@ def html_page(p, tabs, diag={}):
                       f' <button onclick="jump(this,0)">last ¶</button></div><ol class="mathjax_ignore src">{lis}</ol></details>')
             why = (f'<div class="diag">Why is the model wrong? <select>{opts}</select>'
                     f'<input class="where" placeholder="where: ¶ number(s) of the first wrong step">'
-                    f'<span style="font-size:.85em;color:#a40"> + one sentence in the comment above</span></div>')
+                    f'<span style="font-size:.85em;color:#a40"> + in the comment a few words on what is wrong (not needed for cut_off / abandoned_right)</span></div>')
             parts.append(f'<div class="card" data-id="{esc(r["check_id"])}"><div class="hd">{esc(r["check_id"])}'
                          f'<span class="btns"><button class="b1">1</button><button class="b0">0</button><button class="bq">?</button>'
                          f'<input class="cm" placeholder="if 0: briefly why the model is wrong"></span></div>{why}{fields}{rs}</div>')
@@ -406,7 +419,8 @@ input{{margin-left:.5em;width:16em}} input.cm{{width:24em}}
 i.e. when the model's final answer differs from the gold answer. For <b>1</b> no comment is needed: click and move on.
 For <b>?</b> write a few words on why you are unsure.</p>
 <p><b>When you code 0, say why the model is wrong.</b> A box appears and the card turns red: choose the main reason, give the paragraph number(s) (¶) of
-the first wrong step in the model's reasoning, and explain in <b>one sentence</b> in the comment (reason + ¶ + one sentence is enough; you don't need to solve the problem). Open <i>Model reasoning</i> at the bottom
+the first wrong step in the model's reasoning, and in the comment add <b>a few words</b> on what exactly is wrong. <b>No comment needed for cut_off and abandoned_right</b>
+(reason + ¶ say it all); <b>required for gold_wrong and unclear</b>. You don't need to solve the problem. Open <i>Model reasoning</i> at the bottom
 of the card; paragraphs that mention the gold answer are marked ★. Main reasons:</p><ul>{errs}</ul>
 <p>Codes are saved in this browser automatically. Press <b>Download codes.csv</b> when done and put the file into <code>handcheck/person{p}/</code>.</p>
 {"".join(parts)}
