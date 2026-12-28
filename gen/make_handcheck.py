@@ -135,8 +135,13 @@ def money(t, problem):
 
 COMMANDS = ("frac dfrac tfrac sqrt cdot times div pi text mathrm mathbf boxed left right le ge leq geq ne neq approx infty pm mp "
             "alpha beta gamma delta theta lambda mu sigma phi omega Delta Omega begin end circ angle triangle sin cos tan cot sec csc "
-            "log ln cup cap in emptyset quad qquad dots ldots cdots vec overline binom displaystyle sum prod int lim").split()
-DOUBLED = re.compile(r"(?<!\\)\\\\(?=(" + "|".join(sorted(COMMANDS, key=len, reverse=True)) + r")(?![a-zA-Z]))")
+            "log ln cup cap in emptyset quad qquad dots ldots cdots vec overline binom displaystyle sum prod int lim "
+            "mathbb mathcal operatorname hat bar tilde underline textbf mbox prime perp parallel equiv cong sim propto "
+            "Rightarrow rightarrow Leftrightarrow implies iff to mid nmid lfloor rfloor lceil rceil langle rangle "
+            "pmatrix bmatrix cases aligned array tau rho epsilon varepsilon eta xi zeta kappa chi psi Pi Sigma Gamma Lambda Theta "
+            "lvert rvert vert lVert rVert subset subseteq setminus forall exists neg land lor oplus otimes boldsymbol").split()
+DOUBLED_JS = r"(?<!\\)\\\\(?=(" + "|".join(sorted(COMMANDS, key=len, reverse=True)) + r")(?![a-zA-Z]))"
+DOUBLED = re.compile(DOUBLED_JS)
 
 
 def undouble(x):
@@ -319,7 +324,7 @@ MATH = ("gold_answer", "model_answer", "all_boxes")   # shown rendered and as so
 TEXT = ("problem", "final_text")                      # rendered, with the source one click away
 SOURCES = ("Problem texts: MATH-500 (HuggingFaceH4/MATH-500, from Hendrycks et al. 2021, MIT licence); AIME 2024 "
            "(HuggingFaceH4/aime_2024); AIME 2025 and 2026 (MathArena/aime_2025, MathArena/aime_2026, CC BY-NC-SA 4.0). "
-           "Asymptote drawing code in problems is replaced by [diagram].")
+           "Drawings (Asymptote / TikZ code in the problem) are drawn from that code; the code is under each drawing.")
 
 
 FIGURE = re.compile(r"\[asy\](.*?)\[/asy\]|(\\begin\{tikzpicture\}.*?\\end\{tikzpicture\})", re.S)   # as in render_diagrams.py
@@ -441,7 +446,8 @@ document.querySelectorAll('.card').forEach(e=>{{const id=e.dataset.id;S[id]=Obje
  e.querySelector('.cm').oninput=ev=>{{S[id].comment=ev.target.value;save()}};
  e.querySelector('select').onchange=ev=>{{S[id].error_type=ev.target.value;save()}};
  e.querySelector('.where').oninput=ev=>{{S[id].where=ev.target.value;save()}};fill(e)}});
-function rm(b){{const o=b.closest('.rs').querySelector('ol');if(o.classList.contains('mathjax_ignore')){{o.classList.remove('mathjax_ignore','src');
+const DBL=new RegExp({json.dumps(DOUBLED_JS)},'g');
+function rm(b){{const o=b.closest('.rs').querySelector('ol');if(o.classList.contains('mathjax_ignore')){{o.querySelectorAll('li').forEach(l=>{{l.textContent=l.dataset.src.replace(DBL,'\\\\')}});o.classList.remove('mathjax_ignore','src');
  MathJax.typesetPromise([o]);b.textContent='Show source'}}else{{o.querySelectorAll('li').forEach(l=>{{l.textContent=l.dataset.src}});
  o.classList.add('mathjax_ignore','src');b.textContent='Render maths'}}}}
 document.querySelectorAll('.rs li').forEach(l=>l.dataset.src=l.textContent);

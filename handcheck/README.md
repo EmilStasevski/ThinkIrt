@@ -119,6 +119,61 @@ Work backwards, it is faster than reading everything:
 | `unclear` | Cannot tell, or something else | explain in the comment |
 
 If two reasons apply, choose the one that happened **first**, and mention the other in the comment.
+
+#### One example for each reason
+
+These are made-up but typical cases, written the way they look on the page. *Fill in* shows what to put into the
+reason box, the "where" box and the comment.
+
+**`cut_off`**: ran out of budget
+- Problem: *How many positive divisors does 6! have?* Gold: `30`.
+- Reasoning (2,048 tokens, header says "stopped at the budget"): ¶1–¶6 factor 720 = 2⁴·3²·5 correctly. ¶7 starts
+  "so the count is (4+1)(2+1)…" and the text ends there. No box, or a box with a guess like `\boxed{24}` after the stop.
+- Fill in: `cut_off` · where `7` · comment: none needed (optional: "on track").
+
+**`misread`**: solved a different question
+- Problem: *What is the sum of all **positive** integer solutions of |x − 3| < 5?* Gold: `28` (1 + 2 + … + 7).
+- Reasoning: ¶2 writes "−2 < x < 8, so the integers are −1, 0, 1, …, 7" and adds them all. Final `\boxed{27}`.
+- Fill in: `misread` · where `2` · comment: "ignored 'positive', included −1 and 0".
+
+**`wrong_method`**: wrong fact, formula or logic
+- Problem: *A regular polygon has interior angles of 150°. How many sides does it have?* Gold: `12`.
+- Reasoning: ¶3 uses "interior angle = 360°/n", so 150 = 360/n and n = 2.4, then ¶5 "rounds" to a hexagon. Final `\boxed{6}`.
+- Fill in: `wrong_method` · where `3` · comment: "used 360/n for the interior angle (that is the exterior angle)".
+
+**`calc_slip`**: good approach, arithmetic or algebra mistake
+- Problem: *Find the sum of the roots of 2x² − 14x + 9 = 0, times 3.* Gold: `21`.
+- Reasoning: ¶2 correctly says the sum of the roots is 14/2, then writes "= 8". ¶3: 3 · 8 = 24. Final `\boxed{24}`.
+- Fill in: `calc_slip` · where `2` · comment: "14/2 = 8".
+
+**`missed_cases`**: lost or extra solutions
+- Problem: *Find all real x with x² + x − 6 = 0. Enter them separated by commas.* Gold: `-3, 2`.
+- Reasoning: ¶2 factors (x + 3)(x − 2) correctly, but ¶3 "since we want x > 0…" (the problem never says that). Final `\boxed{2}`.
+- Fill in: `missed_cases` · where `3` · comment: "dropped x = −3 with an invented condition x > 0".
+  (If the model *never* found −3, it is still `missed_cases`; give the ¶ where it solved the equation.)
+
+**`abandoned_right`**: had the gold answer, then left it
+- Problem: AIME-style, gold `073`.
+- Reasoning: ¶18 ★ "so m + n = 73". ¶19 "Wait, let me double-check the case where the circle is tangent internally…",
+  ¶20–¶25 redo the count with an extra factor 2. Final `\boxed{146}`.
+- Fill in: `abandoned_right` · where `18-19` (★ paragraph, then the first paragraph that changes it) · comment: none needed.
+
+**`answer_form`**: right result in the reasoning, wrong final answer
+- Problem: *Find x + y, where (x, y) solves x + 2y = 7 and 3x − y = 7.* Gold: `5`.
+- Reasoning: ¶4 gets x = 3, y = 2 correctly. Final `\boxed{(3, 2)}`. It answered the pair, not x + y.
+- Other typical forms: `\boxed{0.667}` for gold `\frac{2}{3}`; ¶6 says 45 but the box says `\boxed{54}`.
+- Fill in: `answer_form` · where `final` (the slip is only in the final answer; give a ¶ if it happens in the reasoning) · comment: "boxed (x, y) instead of x + y".
+
+**`gold_wrong`**: the reference answer looks wrong (rare)
+- Problem: *What is the remainder when 2¹⁰⁰ is divided by 7?* Gold: `4`. Model: `\boxed{2}`.
+- You check: 2³ = 8 ≡ 1 (mod 7), 100 = 3·33 + 1, so 2¹⁰⁰ ≡ 2. The model is right and the gold answer is not.
+- Fill in: still code **0** (we always compare with the gold) · `gold_wrong` · where: empty ·
+  comment (required): "2^3≡1 mod 7, 100=3·33+1, so 2; gold 4 seems wrong". The final decision is made when we resolve disagreements.
+
+**`unclear`**: cannot tell, or none of the above
+- Problem: a long geometry problem. Gold `\frac{9}{2}`, model `\boxed{\frac{7}{2}}`.
+- Reasoning: 60 paragraphs that switch between three set-ups, and you can't find a single first wrong step in 10 minutes.
+- Fill in: `unclear` · where: your best guess or empty · comment (required): "switches set-ups ¶12/¶30/¶47, can't locate first error".
 The spreadsheet `codes.xlsx` has the same columns (`error_type`, `where`), but the reasoning is only on the page `check.html`.
 
 ### What each part is for
