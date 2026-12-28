@@ -15,17 +15,21 @@ Full guide with field meanings, rules and examples: [../README.md](../README.md#
    In *Disagreements* the answer is given as **`model_answer`**.
 3. **Compare**: same mathematical meaning? Formatting does not matter (`1/2` = `0.5` = `\frac{1}{2}`, `x = 3` = `3`);
    a missing or extra solution, a wrong order in a point, a wrong interval bracket or a rounded decimal does.
-4. **Click 1, 0 or ?**: 1 = same as gold, 0 = different or no final answer, ? = unsure (say why in the comment).
+4. **Click 1, 0 or ?**: 1 = same as gold, 0 = different or no final answer, ? = unsure (a few words why).
+   **A comment is needed ONLY when you code 0** (model answer differs from gold). For 1: no comment, just move on.
    `problem` is context only: you don't need to solve it. Click **source** under a text if the maths looks odd.
 5. **If you coded 0, find out why** (the most important part): in the orange box choose the main reason and give the ¶ number
    of the first wrong step in **Model reasoning** (bottom of the card; ★ = paragraphs mentioning the gold answer). Explain in
-   one sentence in the comment. Work backwards: stopped at the budget? gold answer ★ reached and dropped? where does the wrong
+   **one sentence** in the comment (reason + ¶ + one sentence is enough; you don't need to solve the problem). Work backwards: stopped at the budget? gold answer ★ reached and dropped? where does the wrong
    value first appear? Reasons and tips: [../README.md](../README.md#how-to-find-the-error-in-the-models-reasoning).
 
 ## When done
 Press **Download codes.csv** and put the file into this folder, or commit it. Your codes are kept in the browser
 in the meantime, also after closing it. Most rows are also coded by one other person, so don't compare notes until
 both of you are finished.
+
+The same problem can appear in several rows of *Disagreements* / *Suspected misses* (e.g. three rows with the same vector):
+each row is a different **way of writing** the answer, which the grader reads separately. Intended: check, code 1, move on.
 
 Already coded with an older version of `check.html`? Codes are kept by row ID, which did not change: open the new
 page in the same browser and they are there. In another browser, press **Download codes.csv** on the old page and

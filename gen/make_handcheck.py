@@ -235,7 +235,8 @@ def readme(wb, lines):
     for i, t in enumerate(lines, 1):
         c = ws.cell(i, 1)
         c.value, c.data_type = t, "s"
-        c.font = Font(name="Arial", size=14 if i == 1 else 10, bold=i == 1 or t.isupper())
+        c.font = Font(name="Arial", size=14 if i == 1 else 10, bold=i == 1 or t.isupper() or t.startswith("COMMENT ONLY"),
+                      color="C00000" if t.startswith("COMMENT ONLY") else None)
         c.alignment = Alignment(wrap_text=True, vertical="top")
 
 
@@ -252,10 +253,10 @@ RULES = [
     "Formatting does not matter: 1/2 = 0.5 = \\frac{1}{2}; missing units, degree signs or 'x =' are fine; a missing number base (4210 instead of 4210_5) is fine.",
     "Equivalent forms count (2\\sqrt{2} = \\sqrt{8}). A rounded decimal for an exact value does not (0.333 vs 1/3 = 0).",
     "Sets of solutions: order does not matter, but all solutions and no extra ones. Points, tuples, vectors: order matters. Intervals: brackets matter.",
-    "Use 'comment' for anything unusual (answer split over boxes, model changed its mind, gold looks wrong, broken rendering).",
-    "If you code 0: choose the main reason why the model is wrong, give the paragraph (¶) of the first wrong step in Model reasoning, and explain in the comment.",
+    "COMMENT ONLY FOR 0: write a comment only when you code 0 (the model's answer differs from the gold answer): one sentence on why the model is wrong. For 1 no comment is needed. For ? a few words on why you are unsure.",
+    "If you code 0: choose the main reason why the model is wrong, give the paragraph (¶) of the first wrong step in Model reasoning, and explain in one sentence in the comment (reason + ¶ + one sentence is enough; no need to solve the problem).",
     "Do not look in key.csv before finishing: it shows what the automatic grader decided. Full guide with examples: handcheck/README.md.",
-    "EXAMPLE", "gold_answer: 3, 5, 7   |   final_text: The final answer is \\boxed{3}, \\boxed{5}, \\boxed{7}.   |   code: 1   |   comment: three boxes",
+    "EXAMPLE", "gold_answer: 3, 5, 7   |   final_text: The final answer is \\boxed{3}, \\boxed{5}, \\boxed{7}.   |   code: 1   |   comment: none needed",
 ]
 
 PERSON_README = """# Hand check: person {p}
@@ -275,17 +276,21 @@ Full guide with field meanings, rules and examples: [../README.md](../README.md#
    In *Disagreements* the answer is given as **`model_answer`**.
 3. **Compare**: same mathematical meaning? Formatting does not matter (`1/2` = `0.5` = `\\frac{{1}}{{2}}`, `x = 3` = `3`);
    a missing or extra solution, a wrong order in a point, a wrong interval bracket or a rounded decimal does.
-4. **Click 1, 0 or ?**: 1 = same as gold, 0 = different or no final answer, ? = unsure (say why in the comment).
+4. **Click 1, 0 or ?**: 1 = same as gold, 0 = different or no final answer, ? = unsure (a few words why).
+   **A comment is needed ONLY when you code 0** (model answer differs from gold). For 1: no comment, just move on.
    `problem` is context only: you don't need to solve it. Click **source** under a text if the maths looks odd.
 5. **If you coded 0, find out why** (the most important part): in the orange box choose the main reason and give the ¶ number
    of the first wrong step in **Model reasoning** (bottom of the card; ★ = paragraphs mentioning the gold answer). Explain in
-   one sentence in the comment. Work backwards: stopped at the budget? gold answer ★ reached and dropped? where does the wrong
+   **one sentence** in the comment (reason + ¶ + one sentence is enough; you don't need to solve the problem). Work backwards: stopped at the budget? gold answer ★ reached and dropped? where does the wrong
    value first appear? Reasons and tips: [../README.md](../README.md#how-to-find-the-error-in-the-models-reasoning).
 
 ## When done
 Press **Download codes.csv** and put the file into this folder, or commit it. Your codes are kept in the browser
 in the meantime, also after closing it. Most rows are also coded by one other person, so don't compare notes until
 both of you are finished.
+
+The same problem can appear in several rows of *Disagreements* / *Suspected misses* (e.g. three rows with the same vector):
+each row is a different **way of writing** the answer, which the grader reads separately. Intended: check, code 1, move on.
 
 Already coded with an older version of `check.html`? Codes are kept by row ID, which did not change: open the new
 page in the same browser and they are there. In another browser, press **Download codes.csv** on the old page and
@@ -339,10 +344,11 @@ def html_page(p, tabs):
                       f'<div class="tools"><button onclick="rm(this)">Render maths</button> <button onclick="jump(this,1)">next ★</button>'
                       f' <button onclick="jump(this,0)">last ¶</button></div><ol class="mathjax_ignore src">{lis}</ol></details>')
             diag = (f'<div class="diag">Why is the model wrong? <select>{opts}</select>'
-                    f'<input class="where" placeholder="where: ¶ number(s) of the first wrong step"></div>')
+                    f'<input class="where" placeholder="where: ¶ number(s) of the first wrong step">'
+                    f'<span style="font-size:.85em;color:#a40"> + one sentence in the comment above</span></div>')
             parts.append(f'<div class="card" data-id="{esc(r["check_id"])}"><div class="hd">{esc(r["check_id"])}'
                          f'<span class="btns"><button>1</button><button>0</button><button>?</button>'
-                         f'<input class="cm" placeholder="comment"></span></div>{diag}{fields}{rs}</div>')
+                         f'<input class="cm" placeholder="comment (only for 0 or ?)"></span></div>{diag}{fields}{rs}</div>')
     rules = "".join(f"<li>{esc(x)}</li>" for x in RULES[1:] if not x.isupper() and "yellow" not in x)
     errs = "".join(f"<li><b>{k}</b>: {esc(v)}</li>" for k, v in ERRORS)
     return f"""<!DOCTYPE html><html><head><meta charset="utf-8"><title>Hand check person {p}</title>
@@ -364,8 +370,11 @@ details summary{{font-size:.75em;color:#888;cursor:pointer}} .m{{display:inline-
 button{{width:2.5em;margin-left:.3em}} button.on{{background:#2a2;color:#fff}} input{{margin-left:.5em;width:16em}}
 #bar{{position:fixed;bottom:0;left:0;right:0;background:#eee;padding:.5em;text-align:center;z-index:3}} small{{font-weight:normal;color:#777;margin-left:.5em}}</style>
 </head><body><h1>Grading hand check: person {p}</h1><ul>{rules}</ul>
+<p style="font-size:1.15em;border:2px solid #c60;padding:.5em;background:#fff8ee"><b>A comment is needed ONLY when you code 0</b>,
+i.e. when the model's final answer differs from the gold answer. For <b>1</b> no comment is needed: click and move on.
+For <b>?</b> write a few words on why you are unsure.</p>
 <p><b>When you code 0, say why the model is wrong.</b> An orange box appears: choose the main reason, give the paragraph number(s) (¶) of
-the first wrong step in the model's reasoning, and explain in a few words in the comment. Open <i>Model reasoning</i> at the bottom
+the first wrong step in the model's reasoning, and explain in <b>one sentence</b> in the comment (reason + ¶ + one sentence is enough; you don't need to solve the problem). Open <i>Model reasoning</i> at the bottom
 of the card; paragraphs that mention the gold answer are marked ★. Main reasons:</p><ul>{errs}</ul>
 <p>Codes are saved in this browser automatically. Press <b>Download codes.csv</b> when done and put the file into <code>handcheck/person{p}/</code>.</p>
 {"".join(parts)}

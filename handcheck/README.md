@@ -32,7 +32,7 @@ Your code tells us whether the automatic grader got that row right.
 | `final_text` | What the model wrote **after** its thinking: its visible answer. If the model ran out of thinking budget, this is the end of its text. `[...]` means text was left out. *Sample* shows the end of the text, *Suspected misses* the beginning. | Use it to find the model's **final answer** (below) and to see whether it changes its mind. |
 | `all_boxes` | Every `\boxed{...}` in `final_text`, in the order written, each shown rendered and as source (grey). | Usually the final answer is here. Several boxes can together be one answer (e.g. `\boxed{3}, \boxed{5}`). |
 | `model_answer` | *Disagreements only.* The answer the grader read (the last box) and **accepted as correct**, although its text differs from the gold answer. | Compare it with `gold_answer`. There is no `final_text` in this part. |
-| `code` / `comment` | Your verdict, and a note if useful. | See step 4. |
+| `code` / `comment` | Your verdict; the comment **only when you code 0** (and briefly for ?). | See steps 4 and 5. |
 
 **Final answer** = the answer the model finally commits to. Usually the last box. Not the last box when:
 - the model writes several boxes that together form one answer (a list of solutions, the parts of a point): take them together;
@@ -61,14 +61,20 @@ If the text stops mid-thought and never commits to an answer, there is no final 
    - **0** = it does not, or there is no final answer;
    - **?** = you cannot decide; write why in the comment, we discuss it together.
 
-   Write a comment whenever something is unusual: answer split over boxes, model changed its mind, gold looks wrong, rendering broken.
+   > **A comment is needed ONLY when you code 0**, i.e. when the model's final answer differs from the gold answer: there it says
+   > why the model is wrong (step 5). For **1** no comment is needed: just click and move on. For **?** write a few words on why you are unsure.
 
 5. **If you coded 0: find out why the model is wrong.** This is the most important part of the check: it tells us *how* reasoning
    models fail, not just how often. An orange box appears on the card. Fill in:
    - **main reason** (one, the one that decided the outcome; see the list below);
    - **where**: the number(s) of the paragraph(s) (¶) in *Model reasoning* with the **first wrong step**, e.g. `¶14` or `¶14, ¶31`;
-   - **comment**: one sentence in your own words, e.g. "¶14: uses the area formula of a square for the triangle", "¶52: had 161, then
-     re-checked and switched to 109".
+   - **comment**: **one sentence** in your own words (about 10–25 words) saying what went wrong, e.g.
+     "¶14: uses the area formula of a square for the triangle", "¶52: had 161, then re-checked and switched to 109",
+     "stopped at ¶87 while still setting up coordinates, no answer".
+
+   **How detailed?** Reason + ¶ + one sentence is enough. You do not need to solve the problem, write the correct solution or
+   list every mistake: name the **first** step that is wrong and what is wrong with it. If you cannot find it in about 10 minutes,
+   choose `unclear` and say what you saw.
 
    Cards with a 0 but no reason stay orange, and the bar at the bottom counts them.
 
@@ -116,12 +122,19 @@ The spreadsheet `codes.xlsx` has the same columns (`error_type`, `where`), but t
 - ***Suspected misses***: the grader said **wrong** (or could not read it), but it may be right, e.g. the answer is split over several boxes
   or written in an unusual notation. Find the final answer in `all_boxes` / `final_text` and compare.
 
+**Why does the same problem appear several times?** In *Disagreements* and *Suspected misses* one row = one **way of writing** the
+answer, not one problem. When different models (or runs) wrote the same vector as `(-7, 16, 5)`, `(-7,\,16,\,5)` and
+`\begin{pmatrix} -7 \\[2pt] 16 \\[2pt] 5 \end{pmatrix}`, each spelling is its own row (e.g. M085, M087, M093), because the grader
+reads each spelling separately and could be right on one and wrong on another. This is intended, not a mistake. Usually they are
+all the same answer: check that the numbers and their order match the gold answer, code 1 and move on; it takes seconds.
+Each row is also coded by a different second person (rotating pairs), so it is still a cross check.
+
 ### Examples
 
 | gold_answer | Model's final answer | Code | Why |
 |---|---|---|---|
 | `\frac{1}{2}` | `\boxed{0.5}` | 1 | same number |
-| `3, 5, 7` | `\boxed{3}, \boxed{5}, \boxed{7}` | 1 | one answer split over three boxes (comment: "three boxes") |
+| `3, 5, 7` | `\boxed{3}, \boxed{5}, \boxed{7}` | 1 | one answer split over three boxes (no comment needed) |
 | `-2, 1` | `\boxed{1}` | 0 | a solution is missing |
 | `(2, -1)` | `\boxed{(-1, 2)}` | 0 | a point: order matters |
 | `[2, 5)` | `\boxed{(2, 5)}` | 0 | wrong bracket |
