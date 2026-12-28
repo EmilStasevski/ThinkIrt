@@ -27,7 +27,7 @@ Your code tells us whether the automatic grader got that row right.
 
 | Field | What it is | What to do with it |
 |---|---|---|
-| `problem` | The question the model was given. `[diagram]` marks a picture that was left out. | Context only. Read it when you need to know what kind of answer is asked for (a set? an interval? a point? units?). |
+| `problem` | The question the model was given. Drawings are shown as pictures; under each, *Asymptote/TikZ code* is the drawing code the model actually got as text (models never see a picture). | Context only. Read it when you need to know what kind of answer is asked for (a set? an interval? a point? units?). |
 | `gold_answer` | The official correct answer from the dataset (MATH-500 or AIME). | Treat it as the truth. If you think the gold answer itself is wrong, still code against it and write `gold?` in the comment. |
 | `final_text` | What the model wrote **after** its thinking: its visible answer. If the model ran out of thinking budget, this is the end of its text. `[...]` means text was left out. *Sample* shows the end of the text, *Suspected misses* the beginning. | Use it to find the model's **final answer** (below) and to see whether it changes its mind. |
 | `all_boxes` | Every `\boxed{...}` in `final_text`, in the order written, each shown rendered and as source (grey). | Usually the final answer is here. Several boxes can together be one answer (e.g. `\boxed{3}, \boxed{5}`). |
@@ -60,6 +60,8 @@ If the text stops mid-thought and never commits to an answer, there is no final 
    - **1** = the final answer means the same as the gold answer;
    - **0** = it does not, or there is no final answer;
    - **?** = you cannot decide; write why in the comment, we discuss it together.
+     Don't use **?** just because the problem has a drawing or you can't solve it: you compare the final answer with the gold answer,
+     and that needs neither.
 
    > **A comment is needed ONLY when you code 0**, i.e. when the model's final answer differs from the gold answer: there it says
    > why the model is wrong (step 5). For **1** no comment is needed: just click and move on. For **?** write a few words on why you are unsure.
@@ -76,7 +78,8 @@ If the text stops mid-thought and never commits to an answer, there is no final 
    list every mistake: name the **first** step that is wrong and what is wrong with it. If you cannot find it in about 10 minutes,
    choose `unclear` and say what you saw.
 
-   Cards with a 0 but no reason stay orange, and the bar at the bottom counts them.
+   Colours: **1** = green, **0** = red, **?** = yellow. Cards with a 0 but no reason get a thick red border, and the bar at the
+   bottom counts them.
 
 ### How to find the error in the model's reasoning
 
@@ -161,4 +164,6 @@ Each row is also coded by a different second person (rotating pairs), so it is s
   Not a random sample, so it does not enter the error rate.
 
 `key.csv` holds who codes what and the automatic verdicts: **don't open it before coding is finished.** Problem texts: MATH-500 (MIT licence),
-AIME 2024 (HuggingFaceH4), AIME 2025/2026 (MathArena, CC BY-NC-SA 4.0). `gen/make_handcheck.py` rebuilds everything from the raw traces, which are not in the repository.
+AIME 2024 (HuggingFaceH4), AIME 2025/2026 (MathArena, CC BY-NC-SA 4.0). `gen/make_handcheck.py` rebuilds everything from the raw traces, which are not in the repository. The drawings in `diagrams/` are made
+from the problems' Asymptote code (MATH) and TikZ code (4 AIME 2025 problems) by `gen/render_diagrams.py` (needs Asymptote, LaTeX with
+TikZ, dvisvgm); the AoPS-only `TrigMacros` helper used by one problem is replaced by a small stand-in there.

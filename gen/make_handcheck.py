@@ -12,7 +12,7 @@ people, rotating over all 6 pairs; the formatting-only Disagreements are split, 
   uv run --with pandas --with pyarrow --with openpyxl --with "math-verify[antlr4_13_2]==0.9.0" python gen/make_handcheck.py
 Refuses to overwrite existing sheets unless --force is given.
 """
-import argparse, csv, glob, html, itertools, json, random, re, sys
+import argparse, base64, csv, glob, html, itertools, json, random, re, sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -245,6 +245,7 @@ RULES = [
     "You are not solving the problem. You only decide: does the model's final answer mean the same as the gold answer?",
     "1 = the final answer means the same as the gold answer. 0 = it does not, or there is no final answer. ? = cannot decide, to discuss.",
     "FIELDS",
+    "Colours: 1 = green, 0 = red (needs a reason), ? = yellow. Drawings in problems are shown as the model got them (Asymptote code, drawn for you); never code ? only because of a drawing.",
     "problem: the question (context only). gold_answer: the official correct answer, treat it as the truth (if it looks wrong, still code against it and comment 'gold?').",
     "final_text: what the model wrote after its thinking; [...] = text left out; grey = maths cut off, shown as typed. all_boxes: every \\boxed{} in it, in order.",
     "model_answer (Disagreements only): the answer the grader read and accepted as correct although it is written differently from the gold answer.",
@@ -282,7 +283,7 @@ Full guide with field meanings, rules and examples: [../README.md](../README.md#
 5. **If you coded 0, find out why** (the most important part): in the orange box choose the main reason and give the ¶ number
    of the first wrong step in **Model reasoning** (bottom of the card; ★ = paragraphs mentioning the gold answer). Explain in
    **one sentence** in the comment (reason + ¶ + one sentence is enough; you don't need to solve the problem). Work backwards: stopped at the budget? gold answer ★ reached and dropped? where does the wrong
-   value first appear? Reasons and tips: [../README.md](../README.md#how-to-find-the-error-in-the-models-reasoning).
+   value first appear? Problems with a drawing show it, plus the Asymptote code the model actually read. Reasons and tips: [../README.md](../README.md#how-to-find-the-error-in-the-models-reasoning).
 
 ## When done
 Press **Download codes.csv** and put the file into this folder, or commit it. Your codes are kept in the browser
@@ -308,7 +309,22 @@ SOURCES = ("Problem texts: MATH-500 (HuggingFaceH4/MATH-500, from Hendrycks et a
            "Asymptote drawing code in problems is replaced by [diagram].")
 
 
-def html_page(p, tabs):
+FIGURE = re.compile(r"\[asy\](.*?)\[/asy\]|(\\begin\{tikzpicture\}.*?\\end\{tikzpicture\})", re.S)   # as in render_diagrams.py
+
+
+def diagrams(items, folder):
+    """{item_id: [(svg as data URI, asy code), ...]} for the drawings made by gen/render_diagrams.py."""
+    out = {}
+    for i, t in items["problem"].items():
+        for k, m in enumerate(FIGURE.finditer(str(t))):
+            code, kind = (m[1], "Asymptote") if m[1] is not None else (m[2], "TikZ")
+            f = Path(folder, f"{i}_{k}.svg")
+            uri = "data:image/svg+xml;base64," + base64.b64encode(f.read_bytes()).decode() if f.exists() else ""
+            out.setdefault(i, []).append((uri, code.strip(), kind))
+    return out
+
+
+def html_page(p, tabs, diag={}):
     """One self-contained page: rendered maths (MathJax), 1 / 0 / ? buttons, error diagnosis for 0 codes,
     the model's reasoning with numbered paragraphs, codes kept in localStorage, CSV download and import."""
     esc = lambda t: html.escape(str(t or ""))
@@ -324,6 +340,19 @@ def html_page(p, tabs):
                     v = v if isinstance(v, list) else [v]
                     return "<br>".join(f'<span class="m">${esc(tex(str(x)))}$</span><code class="mathjax_ignore">{esc(x)}</code>'
                                        for x in v if str(x).strip())
+                if h == "problem" and r["item_id"] in diag:
+                    figs = diag[r["item_id"]]
+                    pieces = re.split(r"\[diagram (\d+), drawn in check.html\]", str(v))
+                    out = []
+                    for j, x in enumerate(pieces):
+                        if j % 2:
+                            uri, code, kind = figs[int(x) - 1]
+                            img = f'<img src="{uri}" alt="diagram">' if uri else "[diagram could not be drawn]"
+                            out.append(f'<div class="fig">{img}<details><summary>{kind} code (this is what the model saw)</summary>'
+                                       f'<div class="mathjax_ignore src">{esc(code)}</div></details></div>')
+                        else:
+                            out.append(esc(x))
+                    return "".join(out) + (f'<details><summary>source</summary><div class="mathjax_ignore src">{esc(v)}</div></details>')
                 if h in TEXT:
                     v = str(v)
                     a, b = (0, len(v)) if balanced(v) else clean_span(v)
@@ -343,12 +372,12 @@ def html_page(p, tabs):
                       f'{", stopped at the budget" if r.get("cut") else ""}. Gold answer mentioned: {first} (marked ★).</summary>'
                       f'<div class="tools"><button onclick="rm(this)">Render maths</button> <button onclick="jump(this,1)">next ★</button>'
                       f' <button onclick="jump(this,0)">last ¶</button></div><ol class="mathjax_ignore src">{lis}</ol></details>')
-            diag = (f'<div class="diag">Why is the model wrong? <select>{opts}</select>'
+            why = (f'<div class="diag">Why is the model wrong? <select>{opts}</select>'
                     f'<input class="where" placeholder="where: ¶ number(s) of the first wrong step">'
                     f'<span style="font-size:.85em;color:#a40"> + one sentence in the comment above</span></div>')
             parts.append(f'<div class="card" data-id="{esc(r["check_id"])}"><div class="hd">{esc(r["check_id"])}'
-                         f'<span class="btns"><button>1</button><button>0</button><button>?</button>'
-                         f'<input class="cm" placeholder="comment (only for 0 or ?)"></span></div>{diag}{fields}{rs}</div>')
+                         f'<span class="btns"><button class="b1">1</button><button class="b0">0</button><button class="bq">?</button>'
+                         f'<input class="cm" placeholder="if 0: briefly why the model is wrong"></span></div>{why}{fields}{rs}</div>')
     rules = "".join(f"<li>{esc(x)}</li>" for x in RULES[1:] if not x.isupper() and "yellow" not in x)
     errs = "".join(f"<li><b>{k}</b>: {esc(v)}</li>" for k, v in ERRORS)
     return f"""<!DOCTYPE html><html><head><meta charset="utf-8"><title>Hand check person {p}</title>
@@ -357,7 +386,9 @@ def html_page(p, tabs):
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
 <style>body{{font-family:Arial,sans-serif;max-width:1000px;margin:auto;padding:0 1em 6em}}
 .card{{border:1px solid #ccc;border-radius:6px;margin:1em 0;padding:.6em}} .card.done{{border-color:#2a2;background:#f5fff5}}
-.card.todo{{border-color:#c60;background:#fff8ee}}
+.card.done.zero{{border-color:#c22;background:#fff2f2}} .card.unsure{{border-color:#d90;background:#fffbea}}
+.card.todo{{border-color:#c22;border-width:2px;background:#fff2f2}}
+.fig{{margin:.5em 0}} .fig img{{max-width:360px;max-height:320px;background:#fff;border:1px solid #eee;padding:4px}}
 .hd{{font-weight:bold;display:flex;justify-content:space-between;position:sticky;top:0;background:inherit;z-index:2}}
 .f{{margin:.4em 0}} .f b{{font-size:.8em;color:#555}} .v{{white-space:pre-wrap}} mjx-container[display=true]{{overflow-x:auto;overflow-y:hidden;max-width:100%}} code{{color:#888;font-size:.8em;margin-left:1em;white-space:pre-wrap}}
 .src{{font-family:monospace;font-size:.85em;color:#333;background:#f6f6f6}} .warn{{color:#b60;font-size:.8em}}
@@ -367,13 +398,14 @@ details summary{{font-size:.75em;color:#888;cursor:pointer}} .m{{display:inline-
 .rs li::marker{{color:#888;content:"¶" counter(list-item) "  "}} .rs li.hit{{background:#fff3b0}} .rs li.hit::marker{{content:"★¶" counter(list-item) "  ";color:#b60}}
 .tools button{{width:auto;font-size:.8em}} .diag{{display:none;margin:.4em 0;padding:.4em;background:#fff0e0;font-size:.9em}}
 .card.zero .diag{{display:block}} .diag select{{max-width:28em}} .diag .where{{width:22em}}
-button{{width:2.5em;margin-left:.3em}} button.on{{background:#2a2;color:#fff}} input{{margin-left:.5em;width:16em}}
+button{{width:2.5em;margin-left:.3em}} button.on{{background:#2a2;color:#fff}} button.b0.on{{background:#c22}} button.bq.on{{background:#d90}}
+input{{margin-left:.5em;width:16em}} input.cm{{width:24em}}
 #bar{{position:fixed;bottom:0;left:0;right:0;background:#eee;padding:.5em;text-align:center;z-index:3}} small{{font-weight:normal;color:#777;margin-left:.5em}}</style>
 </head><body><h1>Grading hand check: person {p}</h1><ul>{rules}</ul>
 <p style="font-size:1.15em;border:2px solid #c60;padding:.5em;background:#fff8ee"><b>A comment is needed ONLY when you code 0</b>,
 i.e. when the model's final answer differs from the gold answer. For <b>1</b> no comment is needed: click and move on.
 For <b>?</b> write a few words on why you are unsure.</p>
-<p><b>When you code 0, say why the model is wrong.</b> An orange box appears: choose the main reason, give the paragraph number(s) (¶) of
+<p><b>When you code 0, say why the model is wrong.</b> A box appears and the card turns red: choose the main reason, give the paragraph number(s) (¶) of
 the first wrong step in the model's reasoning, and explain in <b>one sentence</b> in the comment (reason + ¶ + one sentence is enough; you don't need to solve the problem). Open <i>Model reasoning</i> at the bottom
 of the card; paragraphs that mention the gold answer are marked ★. Main reasons:</p><ul>{errs}</ul>
 <p>Codes are saved in this browser automatically. Press <b>Download codes.csv</b> when done and put the file into <code>handcheck/person{p}/</code>.</p>
@@ -385,9 +417,9 @@ of the card; paragraphs that mention the gold answer are marked ★. Main reason
 const K='handcheck-person{p}', S=JSON.parse(localStorage.getItem(K)||'{{}}'), F=['code','comment','error_type','where'];
 function save(){{localStorage.setItem(K,JSON.stringify(S));const c=document.querySelectorAll('.card');
  let d=0,z=0;c.forEach(e=>{{const s=S[e.dataset.id];const ok=!!(s&&s.code),zero=ok&&s.code==='0',miss=zero&&!s.error_type;
- e.classList.toggle('done',ok&&!miss);e.classList.toggle('todo',miss);e.classList.toggle('zero',zero);d+=ok?1:0;z+=miss?1:0;
+ e.classList.toggle('done',ok&&!miss);e.classList.toggle('unsure',ok&&s.code==='?');e.classList.toggle('todo',miss);e.classList.toggle('zero',zero);d+=ok?1:0;z+=miss?1:0;
  e.querySelectorAll('.btns button').forEach(b=>b.classList.toggle('on',ok&&b.textContent===s.code))}});
- document.getElementById('n').textContent=d+' of '+c.length+' coded'+(z?', '+z+' zeros still without a reason (orange)':'');}}
+ document.getElementById('n').textContent=d+' of '+c.length+' coded'+(z?', '+z+' zeros still without a reason (red)':'');}}
 function fill(e){{const s=S[e.dataset.id];e.querySelector('.cm').value=s.comment||'';e.querySelector('select').value=s.error_type||'';
  e.querySelector('.where').value=s.where||''}}
 document.querySelectorAll('.card').forEach(e=>{{const id=e.dataset.id;S[id]=Object.assign({{code:'',comment:'',error_type:'',where:''}},S[id]);
@@ -430,6 +462,9 @@ def main():
     out.mkdir(exist_ok=True)
     rng = random.Random(a.seed)
     items = pd.read_parquet(a.items).set_index("item_id")
+    DIAG = diagrams(items, out / "diagrams")
+    missing = sum(not f[0] for v in DIAG.values() for f in v)
+    print(f"diagrams: {sum(map(len, DIAG.values()))} in the problems, {missing} not drawn (run gen/render_diagrams.py)")
 
     R = []
     for f in sorted(glob.glob(f"{a.runs}/*/samples_shard*.jsonl")):
@@ -458,8 +493,8 @@ def main():
         r["check_id"] = f"H{i:03d}"
 
     def problem(i):
-        t = re.sub(r"\[asy\].*?\[/asy\]|\\begin\{tikzpicture\}.*?\\end\{tikzpicture\}", "[diagram]",
-                   str(items.at[i, "problem"]), flags=re.S).strip()
+        n = iter(range(1, 99))
+        t = FIGURE.sub(lambda m: f"[diagram {next(n)}, drawn in check.html]", str(items.at[i, "problem"])).strip()
         return t + ("\n(AIME: the answer is an integer from 0 to 999.)" if items.at[i, "level"] == 6 else "")
 
     def blind(r):
@@ -535,7 +570,7 @@ def main():
         for t, _, cols in tabs:
             sheet(wb, t, cols, mine[t], ["code", "comment", "error_type", "where"])
         wb.save(d / "codes.xlsx")
-        (d / "check.html").write_text(html_page(p, [(t, mine[t], cols) for t, _, cols in tabs]))
+        (d / "check.html").write_text(html_page(p, [(t, mine[t], cols) for t, _, cols in tabs], DIAG))
         (d / "README.md").write_text(PERSON_README.format(p=p, n=sum(map(len, mine.values())),
                                                           **{k.split()[0]: len(v) for k, v in mine.items()}))
 
