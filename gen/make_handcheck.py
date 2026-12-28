@@ -51,6 +51,61 @@ def final_text(r):
     return re.sub(r"<[|｜][^<>]{1,40}[|｜]>|</s>", "", t).strip()
 
 
+def balanced(t):
+    """True if every maths delimiter in t is closed, so MathJax cannot swallow the following text."""
+    t = t.replace("\\\\", "").replace("\\$", "")
+    envs = re.findall(r"\\(begin|end)\{(\w+\*?)\}", t)
+    return (t.replace("$$", "").count("$") % 2 == 0 and t.count("$$") % 2 == 0
+            and t.count("\\[") == t.count("\\]") and t.count("\\(") == t.count("\\)")
+            and all(sum(1 if k == "begin" else -1 for k, e in envs if e == n) == 0 for n in {e for _, e in envs}))
+
+
+def cut(t, head=False):
+    """About TAIL characters of t, cut at a line break where all maths delimiters are closed.
+    Returns (text, ok); ok = False means no clean cut was found and the text must be shown unrendered."""
+    if len(t) <= TAIL:
+        return t, balanced(t)
+    if head:
+        ends = [m.start() for m in re.finditer(r"\n", t) if TAIL // 2 <= m.start() <= 2 * TAIL]
+        for e in sorted(ends, key=lambda e: abs(e - TAIL)):
+            if balanced(t[:e]):
+                return t[:e].rstrip() + "\n[...]", True
+        return t[:TAIL] + " [...]", False
+    starts = [m.end() for m in re.finditer(r"\n", t) if len(t) - 2 * TAIL <= m.end() <= len(t) - TAIL // 2]
+    for s in sorted(starts, key=lambda s: abs(len(t) - s - TAIL)):
+        if balanced(t[s:]):
+            return "[...]\n" + t[s:].lstrip(), True
+    return "[...] " + t[-TAIL:], False
+
+
+def clean_span(t):
+    """(start, end) of the longest stretch of t between line breaks whose maths is balanced."""
+    br = [0] + [m.end() for m in re.finditer(r"\n", t)] + [len(t)]
+    best = (0, 0)
+    for i, a in enumerate(br):
+        for b in br[:i:-1]:
+            if b - a <= best[1] - best[0]:
+                break
+            if balanced(t[a:b]):
+                best = (a, b)
+                break
+    return best
+
+
+def money(t, problem):
+    """In money problems, a $ directly before an amount that is not closed right away ($26.52 = ...) is a dollar sign."""
+    if "\\$" not in problem:
+        return t
+    return re.sub(r"(?<![\\\w$])\$(?=\d[\d,]*(\.\d+)?(?![\d.,]*\$))", r"\\$", t)
+
+
+def tex(x):
+    """One answer or box as a TeX snippet that MathJax can render inline."""
+    x = re.sub(r"\\\\\[\d+(pt|em|ex|mm)\]", r"\\\\", x)
+    x = re.sub(r"(?<!\\)\$", "", x).replace("\n", " ")
+    return re.sub(r"(?<!\\)#", r"\\#", x).strip()
+
+
 def norm(s):
     """Remove differences that are only LaTeX formatting."""
     s = re.sub(r"\\[dt]frac", r"\\frac", s)
@@ -116,7 +171,9 @@ def sheet(wb, title, cols, rows, edit):
     for i, row in enumerate(rows, 2):
         for j, (h, _) in enumerate(cols, 1):
             c = ws.cell(i, j)
-            v = re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f]", "", str(row.get(h, "")))
+            v = row.get(h, "")
+            v = "\n".join(v) if isinstance(v, list) else str(v)
+            v = re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f]", "", v)
             if v:
                 c.value, c.data_type = v, "s"
             c.number_format, c.font = "@", THIN
@@ -164,6 +221,11 @@ PERSON_README = """# Hand check: person {p}
    with a comment if useful. Your codes are kept in the browser, also after closing it.
 4. When done, press **Download codes.csv** and put the file into this folder, or commit it.
 
+Already coded with an older version of `check.html`? Codes are kept by row ID, which did not change: open the new
+page in the same browser and they are there. In another browser, press **Download codes.csv** on the old page and
+**Import codes.csv** on the new one. Grey text is shown as source because its maths is cut off; "source" under a
+field shows what the model wrote.
+
 Prefer a spreadsheet? Code the yellow column of `codes.xlsx` instead. Use one of the two, not both.
 Rules for coding: see the top of `check.html` or the *Read me* tab of `codes.xlsx`.
 Most rows are also coded by one other person, so don't compare notes until both of you are finished.
@@ -171,6 +233,10 @@ Most rows are also coded by one other person, so don't compare notes until both 
 
 
 MATH = ("gold_answer", "model_answer", "all_boxes")   # shown rendered and as source
+TEXT = ("problem", "final_text")                      # rendered, with the source one click away
+SOURCES = ("Problem texts: MATH-500 (HuggingFaceH4/MATH-500, from Hendrycks et al. 2021, MIT licence); AIME 2024 "
+           "(HuggingFaceH4/aime_2024); AIME 2025 and 2026 (MathArena/aime_2025, MathArena/aime_2026, CC BY-NC-SA 4.0). "
+           "Asymptote drawing code in problems is replaced by [diagram].")
 
 
 def html_page(p, tabs):
@@ -181,8 +247,20 @@ def html_page(p, tabs):
         note = " (do this first: blind)" if t == "Sample" else " (do after Sample: these rows reveal the automatic verdict)"
         parts.append(f'<h2 id="{esc(t)}">{esc(t)}: {len(rows)} rows<small>{note}</small></h2>')
         for r in rows:
-            show = lambda h: esc(r.get(h)) if h not in MATH else "<br>".join(
-                f"${esc(x)}$" + f' <code>{esc(x)}</code>' for x in str(r.get(h)).split("\n") if x.strip())
+            def show(h):
+                v = r.get(h)
+                if h in MATH:
+                    v = v if isinstance(v, list) else [v]
+                    return "<br>".join(f'<span class="m">${esc(tex(str(x)))}$</span><code class="mathjax_ignore">{esc(x)}</code>'
+                                       for x in v if str(x).strip())
+                if h in TEXT:
+                    v = str(v)
+                    a, b = (0, len(v)) if balanced(v) else clean_span(v)
+                    raw = lambda t: f'<span class="mathjax_ignore src">{esc(t)}</span>' if t.strip() else esc(t)
+                    note = "" if (a, b) == (0, len(v)) else '<div class="warn">Grey parts are shown as source: their maths is cut off.</div>'
+                    return (f'{note}<div>{raw(v[:a])}{esc(v[a:b])}{raw(v[b:])}</div>'
+                            f'<details><summary>source</summary><div class="mathjax_ignore src">{esc(v)}</div></details>')
+                return esc(v)
             fields = "".join(f'<div class="f"><b>{esc(h)}</b><div class="v">{show(h)}</div></div>'
                              for h, _ in cols if h not in ("check_id", "code", "comment") and r.get(h))
             parts.append(f'<div class="card" data-id="{esc(r["check_id"])}"><div class="hd">{esc(r["check_id"])}'
@@ -190,18 +268,23 @@ def html_page(p, tabs):
                          f'<input placeholder="comment"></span></div>{fields}</div>')
     rules = "".join(f"<li>{esc(x)}</li>" for x in RULES[1:] if not x.isupper() and "yellow" not in x)
     return f"""<!DOCTYPE html><html><head><meta charset="utf-8"><title>Hand check person {p}</title>
-<script>MathJax={{tex:{{inlineMath:[['$','$'],['\\\\(','\\\\)']],displayMath:[['$$','$$'],['\\\\[','\\\\]']]}}}};</script>
+<script>MathJax={{loader:{{load:['[tex]/noerrors']}},tex:{{packages:{{'[+]':['noerrors']}},processEscapes:true,
+ inlineMath:[['$','$'],['\\\\(','\\\\)']],displayMath:[['$$','$$'],['\\\\[','\\\\]']]}}}};</script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
 <style>body{{font-family:Arial,sans-serif;max-width:1000px;margin:auto;padding:0 1em 6em}}
 .card{{border:1px solid #ccc;border-radius:6px;margin:1em 0;padding:.6em}} .card.done{{border-color:#2a2;background:#f5fff5}}
 .hd{{font-weight:bold;display:flex;justify-content:space-between;position:sticky;top:0;background:inherit}}
-.f{{margin:.4em 0}} .f b{{font-size:.8em;color:#555}} .v{{white-space:pre-wrap;overflow-x:auto}} code{{color:#888;font-size:.8em;margin-left:1em}}
+.f{{margin:.4em 0}} .f b{{font-size:.8em;color:#555}} .v{{white-space:pre-wrap}} mjx-container[display=true]{{overflow-x:auto;overflow-y:hidden;max-width:100%}} code{{color:#888;font-size:.8em;margin-left:1em;white-space:pre-wrap}}
+.src{{font-family:monospace;font-size:.85em;color:#333;background:#f6f6f6}} .warn{{color:#b60;font-size:.8em}}
+details summary{{font-size:.75em;color:#888;cursor:pointer}} .m{{display:inline-block;min-width:4em}}
 button{{width:2.5em;margin-left:.3em}} button.on{{background:#2a2;color:#fff}} input{{margin-left:.5em;width:16em}}
 #bar{{position:fixed;bottom:0;left:0;right:0;background:#eee;padding:.5em;text-align:center}} small{{font-weight:normal;color:#777;margin-left:.5em}}</style>
 </head><body><h1>Grading hand check: person {p}</h1><ul>{rules}</ul>
 <p>Codes are saved in this browser automatically. Press <b>Download codes.csv</b> when done and put the file into <code>handcheck/person{p}/</code>.</p>
 {"".join(parts)}
-<div id="bar"><span id="n"></span> <button style="width:auto" onclick="dl()">Download codes.csv</button></div>
+<p><small>{esc(SOURCES)}</small></p>
+<div id="bar"><span id="n"></span> <button style="width:auto" onclick="dl()">Download codes.csv</button>
+<label style="margin-left:1em;font-size:.9em">Import codes.csv <input type="file" accept=".csv" onchange="imp(this.files[0])" style="width:auto"></label></div>
 <script>
 const K='handcheck-person{p}', S=JSON.parse(localStorage.getItem(K)||'{{}}');
 function save(){{localStorage.setItem(K,JSON.stringify(S));const c=document.querySelectorAll('.card');
@@ -214,6 +297,10 @@ document.querySelectorAll('.card').forEach(e=>{{const id=e.dataset.id;S[id]=S[id
 function dl(){{const q=v=>'"'+String(v).replace(/"/g,'""')+'"';let t='check_id,code,comment\\n';
  for(const[k,v]of Object.entries(S))if(v.code||v.comment)t+=[k,v.code,q(v.comment)].join(',')+'\\n';
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{{type:'text/csv'}}));a.download='codes.csv';a.click()}}
+function imp(f){{if(!f)return;f.text().then(t=>{{let n=0;for(const l of t.split(/\\r?\\n/).slice(1)){{
+ const m=l.match(/^([^,]+),([^,]*),"?(.*?)"?$/);if(!m||!(m[1] in S))continue;
+ S[m[1]]={{code:m[2],comment:m[3].replace(/""/g,'"')}};n++}}
+ document.querySelectorAll('.card').forEach(e=>{{e.querySelector('input').value=S[e.dataset.id].comment}});save();alert(n+' codes imported')}})}}
 save();
 </script></body></html>"""
 
@@ -260,14 +347,14 @@ def main():
         r["check_id"] = f"H{i:03d}"
 
     def problem(i):
-        if items.at[i, "source"].endswith("MATH-500"):
-            return items.at[i, "problem"]
-        return f"(AIME, answer is an integer 0-999. Text: huggingface.co/datasets/{items.at[i, 'source']})"
+        t = re.sub(r"\[asy\].*?\[/asy\]|\\begin\{tikzpicture\}.*?\\end\{tikzpicture\}", "[diagram]",
+                   str(items.at[i, "problem"]), flags=re.S).strip()
+        return t + ("\n(AIME: the answer is an integer from 0 to 999.)" if items.at[i, "level"] == 6 else "")
 
     def blind(r):
-        t = r["final"]
+        text, ok = cut(money(r["final"], str(items.at[r["item_id"], "problem"])))
         return {"check_id": r["check_id"], "item_id": r["item_id"], "problem": problem(r["item_id"]), "gold_answer": r["gold"],
-                "final_text": ("[...] " if len(t) > TAIL else "") + t[-TAIL:], "all_boxes": "\n".join(boxes(t))}
+                "final_text": text, "final_text_ok": ok, "all_boxes": boxes(r["final"])}
     sample_cols = [("check_id", 9), ("item_id", 18), ("problem", 50), ("gold_answer", 22), ("final_text", 60),
                    ("all_boxes", 25), ("code", 8), ("comment", 30)]
 
@@ -293,9 +380,10 @@ def main():
         if fixed or suspicious(r):
             why = suspicious(r) or "notation the old grader misread"
             M[r["item_id"], tuple(boxes(r["final"])), why, "yes" if fixed else "no"].append(r)
-    mis = [{"item_id": i, "gold_answer": v[0]["gold"], "all_boxes": "\n".join(b), "reason": why, "fixed_grader_accepts": fx, "n_traces": len(v),
-            "final_text": v[0]["final"][:TAIL]} for (i, b, why, fx), v in M.items()]
-    mis.sort(key=lambda d: (d["fixed_grader_accepts"], d["reason"], -d["n_traces"], d["item_id"], d["all_boxes"]))
+    mis = [{"item_id": i, "gold_answer": v[0]["gold"], "all_boxes": list(b), "reason": why, "fixed_grader_accepts": fx, "n_traces": len(v),
+            "final_text": cut(money(v[0]["final"], str(items.at[i, "problem"])), head=True)[0]}
+           for (i, b, why, fx), v in M.items()]
+    mis.sort(key=lambda d: (d["fixed_grader_accepts"], d["reason"], -d["n_traces"], d["item_id"], "\n".join(d["all_boxes"])))
     for i, d in enumerate(mis, 1):
         d["check_id"] = f"M{i:03d}"
 
