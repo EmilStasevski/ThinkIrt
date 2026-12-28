@@ -12,7 +12,7 @@ Checks by hand how often the automatic grading is wrong, for both the original g
 
 Each folder has `check.html` (maths rendered, 1 / 0 / ? buttons, codes saved in the browser, **Download codes.csv** button),
 `codes.xlsx` (the same rows for coding in Excel instead) and a short README. Do the *Sample* part first: it is blind, and the other two
-parts reveal the automatic verdict. Expect about 2–3 hours each; most Disagreement rows take seconds.
+parts reveal the automatic verdict. Expect about 2–3 hours for the codes, plus 5–10 minutes for each answer you code 0 (about 50 per person, mostly in *Sample*); most Disagreement rows take seconds.
 
 **Cross check.** Every row of *Sample* (150), *Suspected misses* (94) and the 183 *Disagreements* that differ by more than formatting is
 coded by two people, rotating over all six pairs (each pair shares ~71 rows). The 241 formatting-only Disagreements
@@ -63,6 +63,51 @@ If the text stops mid-thought and never commits to an answer, there is no final 
 
    Write a comment whenever something is unusual: answer split over boxes, model changed its mind, gold looks wrong, rendering broken.
 
+5. **If you coded 0: find out why the model is wrong.** This is the most important part of the check: it tells us *how* reasoning
+   models fail, not just how often. An orange box appears on the card. Fill in:
+   - **main reason** (one, the one that decided the outcome; see the list below);
+   - **where**: the number(s) of the paragraph(s) (¶) in *Model reasoning* with the **first wrong step**, e.g. `¶14` or `¶14, ¶31`;
+   - **comment**: one sentence in your own words, e.g. "¶14: uses the area formula of a square for the triangle", "¶52: had 161, then
+     re-checked and switched to 109".
+
+   Cards with a 0 but no reason stay orange, and the bar at the bottom counts them.
+
+### How to find the error in the model's reasoning
+
+Open **Model reasoning** at the bottom of the card. It is the model's full thinking before its final answer, split into numbered
+paragraphs (¶1, ¶2, …). The header line tells you how long it is and whether the model **stopped at the budget** (2k or 16k thinking
+tokens). Paragraphs that mention the gold answer are marked **★** in yellow. Use **next ★**, **last ¶**, **Render maths**
+(turns the LaTeX into formulas; **Show source** turns it back) and your browser's search (Ctrl+F / Cmd+F).
+
+Work backwards, it is faster than reading everything:
+1. **Did it stop at the budget?** If the header says "stopped at the budget" and the last paragraphs are still mid-calculation,
+   the reason is usually `cut_off`. Still look quickly whether it was on a good track (comment "on track" / "already lost").
+2. **Is the gold answer marked ★?** Then the model reached the right answer at some point. Jump with **next ★** to see what it did next:
+   if it dropped or "corrected" it, the reason is `abandoned_right`; the ¶ is where it switched away.
+3. **Where does the wrong final value come from?** Search for the model's final answer (Ctrl+F) and find the first paragraph where it
+   appears. Read backwards from there until you find the step that is wrong. That paragraph is **where**.
+4. **Classify that step** with the list below. If the model misunderstood the question at the very start (¶1–¶5), it is `misread`,
+   even if the later algebra is fine.
+5. You don't have to check every line or solve the problem yourself. When the trace is very long and you can't find the error in
+   about 10 minutes, choose `unclear` and write what you saw.
+
+### Main reasons (choose one)
+
+| Reason | Meaning | Typical sign |
+|---|---|---|
+| `cut_off` | Ran out of thinking budget: still working when stopped; answer missing or a guess | header says "stopped at the budget"; last ¶ mid-calculation |
+| `misread` | Misread the problem: solved a different question, dropped or invented a condition, answered a different quantity | the setup in the first paragraphs is already wrong |
+| `wrong_method` | Wrong approach, wrong fact or wrong formula | a false theorem, wrong formula, invalid step of logic |
+| `calc_slip` | Calculation or algebra slip in an otherwise good approach | e.g. 7 × 8 = 54, a lost minus sign, wrong expansion |
+| `missed_cases` | Missing or extra cases or solutions | finds x = 2 but not x = −3; counts a case twice |
+| `abandoned_right` | Reached the gold answer (★), then changed or dropped it | ★ paragraphs, then "wait, let me re-check…" and a different answer |
+| `answer_form` | The right result is in the reasoning, but the final answer is written wrongly | rounded, copied wrong, gives x instead of the asked x + y |
+| `gold_wrong` | The gold answer itself looks wrong | you are confident the model's answer is right: explain in the comment |
+| `unclear` | Cannot tell, or something else | explain in the comment |
+
+If two reasons apply, choose the one that happened **first**, and mention the other in the comment.
+The spreadsheet `codes.xlsx` has the same columns (`error_type`, `where`), but the reasoning is only on the page `check.html`.
+
 ### What each part is for
 
 - ***Sample*** (do first, blind): random answers of every kind. Do the full steps; don't guess what the grader decided.
@@ -89,8 +134,11 @@ If the text stops mid-thought and never commits to an answer, there is no final 
 1. Put each `codes.csv` into its person folder (or fill `codes.xlsx`), then run
    `uv run --with openpyxl python gen/score_handcheck.py`.
 2. It prints agreement per pair and overall (Cohen's kappa) and writes `conflicts.csv`: rows where the two coders differ or one wrote `?`.
-3. Settle those together and write the agreed codes into `resolutions.csv` (columns `check_id,code,note`). Run the script again.
+3. Settle those together and write the agreed codes into `resolutions.csv` (columns `check_id,code,note`, optionally `error_type`
+   to settle a disputed reason). Run the script again.
 4. It then prints the grader error rate for the old and the fixed grader. Target from the plan: 95 % upper bound ≤ 3 %.
+5. It also writes `errors.csv`: every answer coded 0 with both coders' reasons, ¶ and comments, and prints how often the two
+   coders chose the same reason and a table of reasons by model and budget (for the report: *how* the models fail).
 
 ## How the rows were chosen
 - *Sample:* per model, 3 graded-correct and 5 graded-wrong answers for each of forced / finished (128), plus 22 of the 53 unparsed ones,

@@ -11,6 +11,10 @@ Error rate: an error is a Sample row whose final code differs from the automatic
 Wrong and unparsed answers are oversampled, so besides the plan's Beta(1 + e, 1 + n - e) for the sample, the script
 reweights: one Beta(1, 1) posterior per verdict x forced/finished group, averaged with the group's share of all traces.
 Once every Disagreement is final, wrongly accepted answers are counted exactly instead of estimated.
+
+Error reasons: for every row finally coded 0, the coders' main reason (error_type) and the paragraph of the first wrong step
+(where) go to handcheck/errors.csv. Equal reasons are final; different ones are 'disputed' unless resolutions.csv has an
+error_type column for that row. The script prints agreement on the reason and a table of reasons by model and budget.
 """
 import argparse, csv, random
 from collections import defaultdict
@@ -27,15 +31,19 @@ def norm(c):
     return c
 
 
-def person_codes(d):
+FIELDS = ("comment", "error_type", "where")
+
+
+def person_rows(d):
+    """{check_id: {code, comment, error_type, where}} from codes.csv, or else from codes.xlsx."""
     if (d / "codes.csv").exists():
-        return {r["check_id"]: norm(r["code"]) for r in csv.DictReader(open(d / "codes.csv"))}
-    out = {}
-    for ws in list(load_workbook(d / "codes.xlsx", read_only=True))[1:]:
-        rows = list(ws.iter_rows(values_only=True))
-        for r in rows[1:]:
-            out[r[0]] = norm(dict(zip(rows[0], r))["code"])
-    return out
+        rows = list(csv.DictReader(open(d / "codes.csv")))
+    else:
+        rows = []
+        for ws in list(load_workbook(d / "codes.xlsx", read_only=True))[1:]:
+            t = list(ws.iter_rows(values_only=True))
+            rows += [dict(zip(t[0], r)) for r in t[1:]]
+    return {r["check_id"]: {"code": norm(r.get("code")), **{f: str(r.get(f) or "").strip() for f in FIELDS}} for r in rows}
 
 
 def kappa(pairs):
@@ -58,8 +66,11 @@ a = ap.parse_args()
 d, rng = Path(a.dir), random.Random(2027)
 key = {r["check_id"]: r for r in csv.DictReader(open(d / "key.csv"))}
 people = sorted(int(p.name[6:]) for p in d.glob("person*") if p.is_dir())
-codes = {p: person_codes(d / f"person{p}") for p in people}
-res = {r["check_id"]: norm(r["code"]) for r in csv.DictReader(open(d / "resolutions.csv"))} if (d / "resolutions.csv").exists() else {}
+rows = {p: person_rows(d / f"person{p}") for p in people}
+codes = {p: {i: r["code"] for i, r in rows[p].items()} for p in people}
+res_rows = list(csv.DictReader(open(d / "resolutions.csv"))) if (d / "resolutions.csv").exists() else []
+res = {r["check_id"]: norm(r["code"]) for r in res_rows}
+res_err = {r["check_id"]: r["error_type"].strip() for r in res_rows if (r.get("error_type") or "").strip()}
 
 final, conflicts, pairwise = {}, [], defaultdict(list)
 for i, k in key.items():
@@ -133,3 +144,36 @@ for tab, test, what in (
     hit = [i for i in T if i in final and test(T[i], final[i])]
     print(f"{tab}: {sum(i in final for i in T)} of {len(T)} final; {what}: {len(hit)} answers, "
           f"{sum(int(T[i]['n_traces']) for i in hit)} traces", hit)
+
+# ---- why the model is wrong ----
+E, agree = [], []
+for i, k in key.items():
+    if final.get(i) != 0 or k["tab"] == "Disagreements":
+        continue
+    given = {p: rows[int(p)].get(i, {}) for p in k["coders"].split(";")}
+    types = [g.get("error_type", "") for g in given.values() if g.get("code") == "0" and g.get("error_type")]
+    if len(types) == 2:
+        agree.append(types[0] == types[1])
+    reason = res_err.get(i) or (types[0] if types and len(set(types)) == 1 else ("disputed" if types else "missing"))
+    E.append({"check_id": i, "tab": k["tab"], "model": k["model"] or "several", "item_id": k["item_id"], "stratum": k["stratum"],
+              "budget": k["budget"], "status": k["status"], "error_type": reason,
+              **{f"person{p}_{f}": g.get(f, "") for p, g in given.items() for f in ("error_type",) + FIELDS[2:] + FIELDS[:1]}})
+if E:
+    cols = sorted({c for e in E for c in e}, key=lambda c: (c.startswith("person"), c))
+    with open(d / "errors.csv", "w", newline="") as fh:
+        w = csv.DictWriter(fh, list(E[0])[:8] + [c for c in cols if c.startswith("person")], lineterminator="\n")
+        w.writeheader()
+        w.writerows(E)
+    print(f"\nWhy the model is wrong: {len(E)} rows finally coded 0 (Sample and Suspected misses) -> {d}/errors.csv")
+    if agree:
+        print(f"  both coders gave the same main reason in {sum(agree)} of {len(agree)} double-coded rows ({sum(agree) / len(agree):.0%})")
+    reasons = sorted({e["error_type"] for e in E}, key=lambda r: -sum(e["error_type"] == r for e in E))
+    short = lambda m: m.split("/")[-1].replace("NVIDIA-", "").replace("-30B-A3B-FP8", "")[:14]
+    models = sorted({e["model"] for e in E})
+    print(f"  {'reason':16}{'all':>5}{'2k':>5}{'16k':>5}  " + "".join(f"{short(m):>15}" for m in models))
+    for r in reasons:
+        x = [e for e in E if e["error_type"] == r]
+        print(f"  {r:16}{len(x):5}{sum(e['budget'] == '2048' for e in x):5}{sum(e['budget'] == '16384' for e in x):5}  "
+              + "".join(f"{sum(e['model'] == m for e in x):15}" for m in models))
+    print("  Suspected misses group traces of several models and budgets: they count under 'all' and 'several' only.")
+    print("  Sample rows oversample wrong answers by design, so read these as counts, not shares of all errors.")

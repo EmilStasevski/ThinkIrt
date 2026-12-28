@@ -51,6 +51,40 @@ def final_text(r):
     return re.sub(r"<[|｜][^<>]{1,40}[|｜]>|</s>", "", t).strip()
 
 
+ERRORS = [   # (key, label): the main reason a final answer differs from the gold answer
+    ("cut_off", "Ran out of budget: still working when stopped, answer missing or a guess"),
+    ("misread", "Misread the problem: solved a different question or used a wrong condition"),
+    ("wrong_method", "Wrong approach, wrong fact or wrong formula"),
+    ("calc_slip", "Calculation or algebra slip in an otherwise good approach"),
+    ("missed_cases", "Missing or extra cases / solutions"),
+    ("abandoned_right", "Reached the gold answer, then changed or dropped it"),
+    ("answer_form", "Right result in the reasoning, final answer written wrongly (rounded, copied wrong, wrong quantity)"),
+    ("gold_wrong", "The gold answer looks wrong"),
+    ("unclear", "Cannot tell / other (explain in comment)"),
+]
+
+
+def reasoning(r):
+    """The model's thinking (text before the final answer), without special tokens, as paragraphs."""
+    end = "<|channel|>final" if "gpt-oss" in r["model"] else "</think>"
+    j = r["text"].find(end)
+    t = r["text"][:j] if j >= 0 else r["text"]
+    t = re.sub(r"<[|｜][^<>]{1,40}[|｜]>|</s>|<think>", "", t).strip()
+    t = re.sub(r"^analysis(?=\S)", "", t) if "gpt-oss" in r["model"] else t
+    return [x.strip() for x in re.split(r"\n\s*\n", t) if x.strip()]
+
+
+def gold_hits(paras, gold):
+    """Numbers (1-based) of the paragraphs that mention the gold answer."""
+    g = norm(gold)
+    if not g or len(g) > 40:
+        return []
+    if re.fullmatch(r"-?\d+(\.\d+)?", g):
+        pat = re.compile(r"(?<![\d.])" + re.escape(g) + r"(?![\d]|\.\d)")
+        return [i for i, x in enumerate(paras, 1) if pat.search(x.replace(",", ""))]
+    return [i for i, x in enumerate(paras, 1) if len(g) >= 3 and g in norm(x)]
+
+
 def balanced(t):
     """True if every maths delimiter in t is closed, so MathJax cannot swallow the following text."""
     t = t.replace("\\\\", "").replace("\\$", "")
@@ -187,6 +221,11 @@ def sheet(wb, title, cols, rows, edit):
     ws.add_data_validation(dv)
     k = get_column_letter([h for h, _ in cols].index(edit[0]) + 1)
     dv.add(f"{k}2:{k}{len(rows) + 1}")
+    if "error_type" in edit:
+        de = DataValidation(type="list", formula1='"' + ",".join(k for k, _ in ERRORS) + '"', allow_blank=True)
+        ws.add_data_validation(de)
+        k = get_column_letter([h for h, _ in cols].index("error_type") + 1)
+        de.add(f"{k}2:{k}{len(rows) + 1}")
 
 
 def readme(wb, lines):
@@ -214,6 +253,7 @@ RULES = [
     "Equivalent forms count (2\\sqrt{2} = \\sqrt{8}). A rounded decimal for an exact value does not (0.333 vs 1/3 = 0).",
     "Sets of solutions: order does not matter, but all solutions and no extra ones. Points, tuples, vectors: order matters. Intervals: brackets matter.",
     "Use 'comment' for anything unusual (answer split over boxes, model changed its mind, gold looks wrong, broken rendering).",
+    "If you code 0: choose the main reason why the model is wrong, give the paragraph (¶) of the first wrong step in Model reasoning, and explain in the comment.",
     "Do not look in key.csv before finishing: it shows what the automatic grader decided. Full guide with examples: handcheck/README.md.",
     "EXAMPLE", "gold_answer: 3, 5, 7   |   final_text: The final answer is \\boxed{3}, \\boxed{5}, \\boxed{7}.   |   code: 1   |   comment: three boxes",
 ]
@@ -237,6 +277,10 @@ Full guide with field meanings, rules and examples: [../README.md](../README.md#
    a missing or extra solution, a wrong order in a point, a wrong interval bracket or a rounded decimal does.
 4. **Click 1, 0 or ?**: 1 = same as gold, 0 = different or no final answer, ? = unsure (say why in the comment).
    `problem` is context only: you don't need to solve it. Click **source** under a text if the maths looks odd.
+5. **If you coded 0, find out why** (the most important part): in the orange box choose the main reason and give the ¶ number
+   of the first wrong step in **Model reasoning** (bottom of the card; ★ = paragraphs mentioning the gold answer). Explain in
+   one sentence in the comment. Work backwards: stopped at the budget? gold answer ★ reached and dropped? where does the wrong
+   value first appear? Reasons and tips: [../README.md](../README.md#how-to-find-the-error-in-the-models-reasoning).
 
 ## When done
 Press **Download codes.csv** and put the file into this folder, or commit it. Your codes are kept in the browser
@@ -247,7 +291,8 @@ Already coded with an older version of `check.html`? Codes are kept by row ID, w
 page in the same browser and they are there. In another browser, press **Download codes.csv** on the old page and
 **Import codes.csv** on the new one.
 
-Prefer a spreadsheet? Code the yellow column of `codes.xlsx` instead (rules in its *Read me* tab). Use one of the two, not both.
+Prefer a spreadsheet? Code the yellow column of `codes.xlsx` instead (rules in its *Read me* tab; the reasoning is only
+in `check.html`). Use one of the two, not both.
 """
 
 
@@ -259,8 +304,10 @@ SOURCES = ("Problem texts: MATH-500 (HuggingFaceH4/MATH-500, from Hendrycks et a
 
 
 def html_page(p, tabs):
-    """One self-contained page: rendered maths (MathJax), 1 / 0 / ? buttons, codes kept in localStorage, CSV download."""
+    """One self-contained page: rendered maths (MathJax), 1 / 0 / ? buttons, error diagnosis for 0 codes,
+    the model's reasoning with numbered paragraphs, codes kept in localStorage, CSV download and import."""
     esc = lambda t: html.escape(str(t or ""))
+    opts = '<option value="">main reason: choose</option>' + "".join(f'<option value="{k}">{esc(v)}</option>' for k, v in ERRORS)
     parts = []
     for t, rows, cols in tabs:
         note = " (do this first: blind)" if t == "Sample" else " (do after Sample: these rows reveal the automatic verdict)"
@@ -281,45 +328,81 @@ def html_page(p, tabs):
                             f'<details><summary>source</summary><div class="mathjax_ignore src">{esc(v)}</div></details>')
                 return esc(v)
             fields = "".join(f'<div class="f"><b>{esc(h)}</b><div class="v">{show(h)}</div></div>'
-                             for h, _ in cols if h not in ("check_id", "code", "comment") and r.get(h))
+                             for h, _ in cols if h not in ("check_id", "code", "comment", "error_type", "where") and r.get(h))
+            rs = ""
+            if r.get("reasoning"):
+                P, hits = r["reasoning"], set(r.get("gold_hits", []))
+                first = f"first in ¶{min(hits)}, in {len(hits)} paragraphs" if hits else "never"
+                lis = "".join(f'<li{" class=hit" if i in hits else ""}>{esc(x)}</li>' for i, x in enumerate(P, 1))
+                rs = (f'<details class="rs"><summary><b>Model reasoning</b>: {len(P)} paragraphs, {r["think_tokens"]:,} thinking tokens'
+                      f'{", stopped at the budget" if r.get("cut") else ""}. Gold answer mentioned: {first} (marked ★).</summary>'
+                      f'<div class="tools"><button onclick="rm(this)">Render maths</button> <button onclick="jump(this,1)">next ★</button>'
+                      f' <button onclick="jump(this,0)">last ¶</button></div><ol class="mathjax_ignore src">{lis}</ol></details>')
+            diag = (f'<div class="diag">Why is the model wrong? <select>{opts}</select>'
+                    f'<input class="where" placeholder="where: ¶ number(s) of the first wrong step"></div>')
             parts.append(f'<div class="card" data-id="{esc(r["check_id"])}"><div class="hd">{esc(r["check_id"])}'
                          f'<span class="btns"><button>1</button><button>0</button><button>?</button>'
-                         f'<input placeholder="comment"></span></div>{fields}</div>')
+                         f'<input class="cm" placeholder="comment"></span></div>{diag}{fields}{rs}</div>')
     rules = "".join(f"<li>{esc(x)}</li>" for x in RULES[1:] if not x.isupper() and "yellow" not in x)
+    errs = "".join(f"<li><b>{k}</b>: {esc(v)}</li>" for k, v in ERRORS)
     return f"""<!DOCTYPE html><html><head><meta charset="utf-8"><title>Hand check person {p}</title>
 <script>MathJax={{loader:{{load:['[tex]/noerrors']}},tex:{{packages:{{'[+]':['noerrors']}},processEscapes:true,
  inlineMath:[['$','$'],['\\\\(','\\\\)']],displayMath:[['$$','$$'],['\\\\[','\\\\]']]}}}};</script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
 <style>body{{font-family:Arial,sans-serif;max-width:1000px;margin:auto;padding:0 1em 6em}}
 .card{{border:1px solid #ccc;border-radius:6px;margin:1em 0;padding:.6em}} .card.done{{border-color:#2a2;background:#f5fff5}}
-.hd{{font-weight:bold;display:flex;justify-content:space-between;position:sticky;top:0;background:inherit}}
+.card.todo{{border-color:#c60;background:#fff8ee}}
+.hd{{font-weight:bold;display:flex;justify-content:space-between;position:sticky;top:0;background:inherit;z-index:2}}
 .f{{margin:.4em 0}} .f b{{font-size:.8em;color:#555}} .v{{white-space:pre-wrap}} mjx-container[display=true]{{overflow-x:auto;overflow-y:hidden;max-width:100%}} code{{color:#888;font-size:.8em;margin-left:1em;white-space:pre-wrap}}
 .src{{font-family:monospace;font-size:.85em;color:#333;background:#f6f6f6}} .warn{{color:#b60;font-size:.8em}}
 details summary{{font-size:.75em;color:#888;cursor:pointer}} .m{{display:inline-block;min-width:4em}}
+.rs{{margin-top:.6em;border-top:1px dashed #ccc;padding-top:.4em}} .rs>summary{{font-size:.85em;color:#333}}
+.rs ol{{position:relative;white-space:pre-wrap;max-height:70vh;overflow-y:auto;padding-left:3.5em;font-size:.85em}} .rs li{{margin:.4em 0}}
+.rs li::marker{{color:#888;content:"¶" counter(list-item) "  "}} .rs li.hit{{background:#fff3b0}} .rs li.hit::marker{{content:"★¶" counter(list-item) "  ";color:#b60}}
+.tools button{{width:auto;font-size:.8em}} .diag{{display:none;margin:.4em 0;padding:.4em;background:#fff0e0;font-size:.9em}}
+.card.zero .diag{{display:block}} .diag select{{max-width:28em}} .diag .where{{width:22em}}
 button{{width:2.5em;margin-left:.3em}} button.on{{background:#2a2;color:#fff}} input{{margin-left:.5em;width:16em}}
-#bar{{position:fixed;bottom:0;left:0;right:0;background:#eee;padding:.5em;text-align:center}} small{{font-weight:normal;color:#777;margin-left:.5em}}</style>
+#bar{{position:fixed;bottom:0;left:0;right:0;background:#eee;padding:.5em;text-align:center;z-index:3}} small{{font-weight:normal;color:#777;margin-left:.5em}}</style>
 </head><body><h1>Grading hand check: person {p}</h1><ul>{rules}</ul>
+<p><b>When you code 0, say why the model is wrong.</b> An orange box appears: choose the main reason, give the paragraph number(s) (¶) of
+the first wrong step in the model's reasoning, and explain in a few words in the comment. Open <i>Model reasoning</i> at the bottom
+of the card; paragraphs that mention the gold answer are marked ★. Main reasons:</p><ul>{errs}</ul>
 <p>Codes are saved in this browser automatically. Press <b>Download codes.csv</b> when done and put the file into <code>handcheck/person{p}/</code>.</p>
 {"".join(parts)}
 <p><small>{esc(SOURCES)}</small></p>
 <div id="bar"><span id="n"></span> <button style="width:auto" onclick="dl()">Download codes.csv</button>
 <label style="margin-left:1em;font-size:.9em">Import codes.csv <input type="file" accept=".csv" onchange="imp(this.files[0])" style="width:auto"></label></div>
 <script>
-const K='handcheck-person{p}', S=JSON.parse(localStorage.getItem(K)||'{{}}');
+const K='handcheck-person{p}', S=JSON.parse(localStorage.getItem(K)||'{{}}'), F=['code','comment','error_type','where'];
 function save(){{localStorage.setItem(K,JSON.stringify(S));const c=document.querySelectorAll('.card');
- let d=0;c.forEach(e=>{{const s=S[e.dataset.id];const ok=s&&s.code;e.classList.toggle('done',!!ok);d+=ok?1:0;
- e.querySelectorAll('button').forEach(b=>b.classList.toggle('on',ok&&b.textContent===s.code))}});
- document.getElementById('n').textContent=d+' of '+c.length+' coded';}}
-document.querySelectorAll('.card').forEach(e=>{{const id=e.dataset.id;S[id]=S[id]||{{code:'',comment:''}};
- e.querySelectorAll('button').forEach(b=>b.onclick=()=>{{S[id].code=S[id].code===b.textContent?'':b.textContent;save()}});
- const i=e.querySelector('input');i.value=S[id].comment;i.oninput=()=>{{S[id].comment=i.value;save()}}}});
-function dl(){{const q=v=>'"'+String(v).replace(/"/g,'""')+'"';let t='check_id,code,comment\\n';
- for(const[k,v]of Object.entries(S))if(v.code||v.comment)t+=[k,v.code,q(v.comment)].join(',')+'\\n';
+ let d=0,z=0;c.forEach(e=>{{const s=S[e.dataset.id];const ok=!!(s&&s.code),zero=ok&&s.code==='0',miss=zero&&!s.error_type;
+ e.classList.toggle('done',ok&&!miss);e.classList.toggle('todo',miss);e.classList.toggle('zero',zero);d+=ok?1:0;z+=miss?1:0;
+ e.querySelectorAll('.btns button').forEach(b=>b.classList.toggle('on',ok&&b.textContent===s.code))}});
+ document.getElementById('n').textContent=d+' of '+c.length+' coded'+(z?', '+z+' zeros still without a reason (orange)':'');}}
+function fill(e){{const s=S[e.dataset.id];e.querySelector('.cm').value=s.comment||'';e.querySelector('select').value=s.error_type||'';
+ e.querySelector('.where').value=s.where||''}}
+document.querySelectorAll('.card').forEach(e=>{{const id=e.dataset.id;S[id]=Object.assign({{code:'',comment:'',error_type:'',where:''}},S[id]);
+ e.querySelectorAll('.btns button').forEach(b=>b.onclick=()=>{{S[id].code=S[id].code===b.textContent?'':b.textContent;save()}});
+ e.querySelector('.cm').oninput=ev=>{{S[id].comment=ev.target.value;save()}};
+ e.querySelector('select').onchange=ev=>{{S[id].error_type=ev.target.value;save()}};
+ e.querySelector('.where').oninput=ev=>{{S[id].where=ev.target.value;save()}};fill(e)}});
+function rm(b){{const o=b.closest('.rs').querySelector('ol');if(o.classList.contains('mathjax_ignore')){{o.classList.remove('mathjax_ignore','src');
+ MathJax.typesetPromise([o]);b.textContent='Show source'}}else{{o.querySelectorAll('li').forEach(l=>{{l.textContent=l.dataset.src}});
+ o.classList.add('mathjax_ignore','src');b.textContent='Render maths'}}}}
+document.querySelectorAll('.rs li').forEach(l=>l.dataset.src=l.textContent);
+function jump(b,star){{const o=b.closest('.rs').querySelector('ol');const L=[...o.querySelectorAll(star?'li.hit':'li')];if(!L.length)return;
+ if(!star){{L[L.length-1].scrollIntoView({{block:'nearest'}});o.scrollTop=o.scrollHeight;return}}
+ const i=((+o.dataset.k||0)%L.length);o.dataset.k=i+1;o.scrollTop=L[i].offsetTop-20}}
+function dl(){{const q=v=>'"'+String(v||'').replace(/"/g,'""')+'"';let t=['check_id',...F].join(',')+'\\n';
+ for(const[k,v]of Object.entries(S))if(v.code||v.comment||v.error_type||v.where)t+=[k,v.code,q(v.comment),v.error_type||'',q(v.where)].join(',')+'\\n';
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{{type:'text/csv'}}));a.download='codes.csv';a.click()}}
-function imp(f){{if(!f)return;f.text().then(t=>{{let n=0;for(const l of t.split(/\\r?\\n/).slice(1)){{
- const m=l.match(/^([^,]+),([^,]*),"?(.*?)"?$/);if(!m||!(m[1] in S))continue;
- S[m[1]]={{code:m[2],comment:m[3].replace(/""/g,'"')}};n++}}
- document.querySelectorAll('.card').forEach(e=>{{e.querySelector('input').value=S[e.dataset.id].comment}});save();alert(n+' codes imported')}})}}
+function csv(t){{const R=[];let r=[],f='',q=false;for(let i=0;i<t.length;i++){{const c=t[i];
+ if(q){{if(c==='"'&&t[i+1]==='"'){{f+='"';i++}}else if(c==='"')q=false;else f+=c}}
+ else if(c==='"')q=true;else if(c===','){{r.push(f);f=''}}else if(c==='\\n'||c==='\\r'){{if(c==='\\r'&&t[i+1]==='\\n')i++;r.push(f);R.push(r);r=[];f=''}}else f+=c}}
+ if(f||r.length){{r.push(f);R.push(r)}}return R}}
+function imp(f){{if(!f)return;f.text().then(t=>{{const R=csv(t),H=R.shift();let n=0;for(const r of R){{const id=r[H.indexOf('check_id')];
+ if(!(id in S))continue;F.forEach(k=>{{const j=H.indexOf(k);if(j>=0)S[id][k]=r[j]||''}});n++}}
+ document.querySelectorAll('.card').forEach(fill);save();alert(n+' codes imported')}})}}
 save();
 </script></body></html>"""
 
@@ -372,10 +455,13 @@ def main():
 
     def blind(r):
         text, ok = cut(money(r["final"], str(items.at[r["item_id"], "problem"])))
+        P = reasoning(r)
         return {"check_id": r["check_id"], "item_id": r["item_id"], "problem": problem(r["item_id"]), "gold_answer": r["gold"],
-                "final_text": text, "final_text_ok": ok, "all_boxes": boxes(r["final"])}
+                "final_text": text, "final_text_ok": ok, "all_boxes": boxes(r["final"]), "reasoning": P,
+                "gold_hits": gold_hits(P, r["gold"]), "think_tokens": r["think_tokens"], "cut": r["status"] == "forced"}
     sample_cols = [("check_id", 9), ("item_id", 18), ("problem", 50), ("gold_answer", 22), ("final_text", 60),
-                   ("all_boxes", 25), ("code", 8), ("comment", 30)]
+                   ("all_boxes", 25), ("code", 8), ("comment", 30),
+                   ("error_type", 16), ("where", 14)]
 
     # ---- every answer where Math-Verify says correct but the strings differ ----
     D = defaultdict(Counter)
@@ -400,7 +486,9 @@ def main():
             why = suspicious(r) or "notation the old grader misread"
             M[r["item_id"], tuple(boxes(r["final"])), why, "yes" if fixed else "no"].append(r)
     mis = [{"item_id": i, "gold_answer": v[0]["gold"], "all_boxes": list(b), "reason": why, "fixed_grader_accepts": fx, "n_traces": len(v),
-            "final_text": cut(money(v[0]["final"], str(items.at[i, "problem"])), head=True)[0]}
+            "final_text": cut(money(v[0]["final"], str(items.at[i, "problem"])), head=True)[0],
+            "reasoning": reasoning(v[0]), "gold_hits": gold_hits(reasoning(v[0]), v[0]["gold"]),
+            "think_tokens": v[0]["think_tokens"], "cut": v[0]["status"] == "forced"}
            for (i, b, why, fx), v in M.items()]
     mis.sort(key=lambda d: (d["fixed_grader_accepts"], d["reason"], -d["n_traces"], d["item_id"], "\n".join(d["all_boxes"])))
     for i, d in enumerate(mis, 1):
@@ -421,9 +509,9 @@ def main():
 
     tabs = [("Sample", S, sample_cols),
             ("Disagreements", dis, [("check_id", 9), ("item_id", 30), ("problem", 50), ("gold_answer", 35), ("model_answer", 35),
-                                    ("code", 8), ("comment", 30)]),
+                                    ("code", 8), ("comment", 30), ("error_type", 16), ("where", 14)]),
             ("Suspected misses", mis, [("check_id", 9), ("item_id", 30), ("problem", 50), ("gold_answer", 30), ("all_boxes", 30),
-                                       ("final_text", 60), ("code", 8), ("comment", 30)])]
+                                       ("final_text", 60), ("code", 8), ("comment", 30), ("error_type", 16), ("where", 14)])]
     for p in range(1, N_PEOPLE + 1):
         d = out / f"person{p}"
         d.mkdir(exist_ok=True)
@@ -436,7 +524,7 @@ def main():
                     "Easier to read: open check.html in a browser (maths rendered). You can code there and download codes.csv, or code here.",
                     "Most rows are also coded by one other person. Do not compare before both are done.", *RULES])
         for t, _, cols in tabs:
-            sheet(wb, t, cols, mine[t], ["code", "comment"])
+            sheet(wb, t, cols, mine[t], ["code", "comment", "error_type", "where"])
         wb.save(d / "codes.xlsx")
         (d / "check.html").write_text(html_page(p, [(t, mine[t], cols) for t, _, cols in tabs]))
         (d / "README.md").write_text(PERSON_README.format(p=p, n=sum(map(len, mine.values())),
