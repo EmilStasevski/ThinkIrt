@@ -1,7 +1,7 @@
 # Grading hand check (4 people)
 
 Checks by hand how often the automatic grading is wrong, for both the original grader and the fixed one (`gen/regrade.py`).
-**Status: ready, nothing coded yet.** Steps for coding: [How to check a row](#how-to-check-a-row-step-by-step).
+**Status (29 Dec 2026): person 1 done (275 of 275 rows; the codes are committed only once the partners are done, to keep the cross check blind), persons 2–4 open.** Steps for coding: [How to check a row](#how-to-check-a-row-step-by-step).
 
 | Folder | Rows | Open |
 |---|---|---|
@@ -175,6 +175,25 @@ reason box, the "where" box and the comment.
 - Reasoning: 60 paragraphs that switch between three set-ups, and you can't find a single first wrong step in 10 minutes.
 - Fill in: `unclear` · where: your best guess or empty · comment (required): "switches set-ups ¶12/¶30/¶47, can't locate first error".
 The spreadsheet `codes.xlsx` has the same columns (`error_type`, `where`), but the reasoning is only on the page `check.html`.
+
+#### Real examples from the first finished part (person 1)
+
+Row IDs are left out on purpose: the second coder of these rows codes them blind.
+
+| Problem (short) | Gold | Model | Code · reason · where | Comment |
+|---|---|---|---|---|
+| distance between (2, −6) and (−4, 3) | `3\sqrt{13}` | `4\sqrt{7}` | 0 · `calc_slip` · ¶3 | "36+81=112 instead of 117" |
+| octagon coloured red/blue, rotate so all blue vertices land on red | `371` | `137` | 0 · `wrong_method` · ¶6, ¶9–10 | "assumes r(B)=R (exactly 4 blue); the condition is r(B)⊆R" |
+| cookie money converted to bills, cents left over | `59` | `0` | 0 · `misread` | "assumes all coins can be converted; only whole dollars can" |
+| angle PQR in a drawing with PT ∥ QR | `116` | `64` | 0 · `misread` · ¶7, ¶11 | "takes the 128° exterior angle as interior; finds x=64, not the asked angle" |
+| 70 squares on a 3×n grid, find n | `19` | `12` | 0 · `cut_off` · ¶40 | none needed (here: "right equation, stopped before solving") |
+| vector projection | `\begin{pmatrix}-2\\-14\\-7\end{pmatrix}` | `[-2, -14, -7]^T` | **1** | same vector: a real **grader miss** (the grader said wrong) |
+
+**Slips found in the first part (please avoid):**
+- Coding **1** when the answer is obviously different (e.g. gold 371, model 373). In *Sample*, first compare the numbers; code 1 only if they mean the same.
+- A long decimal for an exact answer (`3.14159…` for `\pi`, `0.8095238095` for `\frac{17}{21}`) is **0**, even if the automatic grader accepted it.
+- Copying the previous row's comment: the comment must be about *this* row's problem.
+- "where" takes only the ¶ number(s), e.g. `16` or `9-10`; the explanation goes into the comment.
 
 ### What each part is for
 

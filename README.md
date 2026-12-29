@@ -11,7 +11,25 @@ priors and no defaults.
 
 ---
 
-## Status (13 Dec 2026): data generation finished for 8 models
+## Progress (29 Dec 2026)
+
+| Stage | State |
+|---|---|
+| Data generation (31,552 traces) | done 13 Dec |
+| Hand check of the grading ([`handcheck/`](handcheck/)) | person 1 of 4 done (275 rows; 23 coded wrong, with reasons); persons 2–4 open |
+| brms fits ([`analysis/README.md`](analysis/README.md#update-29-dec-2026-model-iteration-model-comparison-predictive-checks)) | m0_acc, m1, **m1b** (budget × difficulty), m0_len, m2 on 20 % of items; prior and posterior predictive checks; PSIS-LOO |
+| Slides ([`slides/main.tex`](slides/main.tex), upload the folder to Overleaf) | first draft, 13 slides + backup; figures from `R/figs.R` |
+| Still to do | full m2 / m3, grouped 10-fold CV, prior sensitivity, calibration, budget decision, rerun after the hand check |
+
+First results (fixed automatic grader, before the hand check):
+- **Model comparison (PSIS-LOO):** 2PL with budget × difficulty (m1b) best; m1 −12.3 (SE 6.5); Rasch-type m0 −269 (SE 37).
+  Item discrimination matters; the budget × difficulty term helps a little: β = 1.19 [0.81, 1.56] logit per level.
+- **Every model gains from 8× more thinking**, most on hard items; OLMo gains most, Qwen3-1.7B and R1-Distill least.
+- **Ranking:** gpt-oss-20b > Nemotron ≈ Qwen3-14B > Qwen3-8B > 4B > OLMo > R1-Distill > 1.7B; the top three are not clearly separated
+  (P(gpt-oss abler than Qwen3-14B) = 0.88). Model size has no clear effect once the models are in the model.
+- **Joint model (20 % of items):** easy items are fast, cor(easiness, thinking time) = −0.84 [−0.92, −0.74].
+
+## Data status (13 Dec 2026): data generation finished for 8 models
 
 All **31,552 traces** (8 models × 493 items × 2 budgets × 4 samples) were generated on 11–13 Dec 2026 on one RTX 6000 Ada 48 GB
 in **29.8 GPU-hours** of generation (forecast: 40–50), with no gaps or duplicates.
@@ -167,6 +185,8 @@ handcheck/person1..4/  grading hand check, one folder per person (check.html wit
 gen/make_analysis.py   raw traces → analysis/data/acc.csv, len.csv (plan §11); configs/models.csv = parameter counts
 R/                     brms models M0–M3 (R/setup.R priors + formulas, R/fit.R one model, R/run_all.sh all); see analysis/README.md
 results/brms/          raw model summaries and diagnostics
+R/figs.R               slide figures (slides/fig/), PSIS-LOO comparison, prior and posterior predictive checks
+slides/main.tex        presentation draft (beamer; upload slides/ to Overleaf)
 configs/full_queue.txt models and their sampling settings
 gen/gpu_watch.sh       watches the shared GPU and logs/notifies when it becomes free or busy
 docs/smoke_report.md   full timing report

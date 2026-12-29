@@ -52,3 +52,29 @@ ceiling items are the next step.
 - Lowest discrimination in m1: `precalculus_768`, `precalculus_625`, `precalculus_742`, … — partly the same items the grading fix touched,
   so check them in the hand check.
 - m2 (joint model) runs next, first on the 20 % item subset to time it.
+
+## Update (29 Dec 2026): model iteration, model comparison, predictive checks
+
+New: **m1b** = m1 + a `hi_c × level_c` term (the budget gain may grow with difficulty), the prior predictive check of m0_acc,
+PSIS-LOO for m0_acc / m1 / m1b, and posterior predictive checks. Code: `R/figs.R` (figures into [`slides/fig/`](../slides/fig/)).
+
+| | m0_acc | m1 (2PL) | m1b (2PL + budget × level) |
+|---|---|---|---|
+| Minutes | 2.3 | 7.2 | 5.4 |
+| Divergences / max R-hat | 0 / 1.026 | 75 / 1.021 | 6 / 1.015 |
+| elpd_loo (SE) | −3,488 (100) | −3,231 (87) | **−3,219 (86)** |
+| Δelpd vs best (SE) | −269.3 (37.1) | −12.3 (6.5) | 0 |
+
+- **Item discrimination (2PL) is clearly needed** (m0 → m1: +269 elpd). The budget × difficulty term adds a little more
+  (≈ 2 SE): β(hi × level) = **1.19 [0.81, 1.56]**, i.e. 8× more thinking helps more on harder items, as the raw data suggest.
+- In m1b the plain budget effect is 2.87 [1.43, 3.76] logits at level 3 and the level effect −4.82 per step; size still has no clear effect
+  (0.13 [−1.52, 1.68]). Ranking unchanged: gpt-oss-20b > Nemotron ≈ Qwen3-14B > 8B > 4B > OLMo > R1-Distill > 1.7B;
+  P(gpt-oss abler than Qwen3-14B) = 0.88. Full table: [`results/brms/m1b_report.txt`](../results/brms/m1b_report.txt).
+- **Prior predictive check** (m0_acc, prior only): the implied share correct per cell covers [0, 1] with mass at 0 and 1, like the data;
+  no prior–data conflict visible.
+- **Posterior predictive check** by difficulty × budget ([`results/brms/ppc_level_budget.csv`](../results/brms/ppc_level_budget.csv)):
+  all three models reproduce the observed shares on the fitted items (AIME at 2k: observed 12.6 %, m1b 13.0 % [12.2, 13.9]).
+- **Caveats:** PSIS-LOO leaves out single model × item × budget cells; 0.2–1.7 % of cells have Pareto k > 0.7 (worst in m1), so
+  the planned grouped 10-fold CV over items is still needed. Convergence is still not clean (bulk ESS < 400 for 32–76 item parameters,
+  mostly ceiling items).
+- These fits use the fixed automatic grader. The hand check is in progress (person 1 of 4 done, 29 Dec); the fits are rerun when it is complete.

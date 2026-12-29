@@ -1,0 +1,60 @@
+== m0_acc 
+
+Computed from 4000 by 7888 log-likelihood matrix.
+
+         Estimate    SE
+elpd_loo  -3488.0  99.9
+p_loo       479.3  20.8
+looic      6975.9 199.8
+------
+MCSE of elpd_loo is NA.
+MCSE and ESS estimates assume MCMC draws (r_eff in [0.3, 2.6]).
+
+Pareto k diagnostic values:
+                         Count Pct.    Min. ESS
+(-Inf, 0.7]   (good)     7849  99.5%   120     
+   (0.7, 1]   (bad)        30   0.4%   <NA>    
+   (1, Inf)   (very bad)    9   0.1%   <NA>    
+See help('pareto-k-diagnostic') for details.
+== m1 
+
+Computed from 4000 by 7888 log-likelihood matrix.
+
+         Estimate    SE
+elpd_loo  -3231.0  86.6
+p_loo       625.7  26.4
+looic      6461.9 173.1
+------
+MCSE of elpd_loo is NA.
+MCSE and ESS estimates assume MCMC draws (r_eff in [0.1, 2.4]).
+
+Pareto k diagnostic values:
+                         Count Pct.    Min. ESS
+(-Inf, 0.7]   (good)     7752  98.3%   62      
+   (0.7, 1]   (bad)       119   1.5%   <NA>    
+   (1, Inf)   (very bad)   17   0.2%   <NA>    
+See help('pareto-k-diagnostic') for details.
+== m1b 
+
+Computed from 4000 by 7888 log-likelihood matrix.
+
+         Estimate    SE
+elpd_loo  -3218.7  86.1
+p_loo       615.9  25.6
+looic      6437.3 172.1
+------
+MCSE of elpd_loo is NA.
+MCSE and ESS estimates assume MCMC draws (r_eff in [0.2, 2.4]).
+
+Pareto k diagnostic values:
+                         Count Pct.    Min. ESS
+(-Inf, 0.7]   (good)     7778  98.6%   102     
+   (0.7, 1]   (bad)        97   1.2%   <NA>    
+   (1, Inf)   (very bad)   13   0.2%   <NA>    
+See help('pareto-k-diagnostic') for details.
+
+loo_compare (elpd_diff relative to the best model):
+  model elpd_diff se_diff p_worse diag_diff        diag_elpd
+    m1b       0.0     0.0      NA           110 k_psis > 0.7
+     m1     -12.3     6.5    0.97           136 k_psis > 0.7
+ m0_acc    -269.3    37.1    1.00            39 k_psis > 0.7

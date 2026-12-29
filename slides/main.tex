@@ -1,0 +1,232 @@
+% ThinkIrt: 12-minute presentation (ABDA 2026/27, TU Dortmund). Upload the folder slides/ to Overleaf (main.tex + fig/).
+% Figures are made by R/figs.R. Numbers come from results/brms/ and are preliminary until the hand check is finished.
+\documentclass[aspectratio=169,11pt]{beamer}
+\usetheme{default}
+\usecolortheme{default}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]          % slide numbers, as required
+\setbeamertemplate{caption}[numbered]
+\usepackage{booktabs,amsmath,amssymb,graphicx,xcolor}
+\newcommand{\todo}[1]{\textcolor{orange}{[#1]}}
+\graphicspath{{fig/}}
+
+\title{When does extra thinking pay off?}
+\subtitle{A Bayesian speed--accuracy model of reasoning LLMs as test-takers}
+\author{Emil Stasevski \and \todo{Member 2} \and \todo{Member 3} \and \todo{Member 4}}
+\institute{Applied Bayesian Data Analysis, TU Dortmund, WS 2026/27 --- Project P1}
+\date{February 2027}
+
+\begin{document}
+
+% ---------------------------------------------------------------- 1
+\begin{frame}
+  \titlepage
+\end{frame}
+
+% ---------------------------------------------------------------- 2  (~1 min)
+\begin{frame}{Motivation: leaderboards hide \emph{how} models reach their scores}
+  \begin{columns}[T]
+    \column{.42\textwidth}
+    \begin{itemize}\small
+      \item Reasoning LLMs ``think'' (write a hidden chain of thought) before answering.
+      \item Leaderboards report one accuracy $\pm$ CLT interval: unreliable for a few hundred items (Bowyer et al.\ 2025).
+      \item \textbf{Question:} when does more thinking buy accuracy --- for which models, on which items?
+      \item \textbf{Idea:} psychometrics. Models = test-takers, problems = test items; model \emph{accuracy and thinking time jointly}
+            (van der Linden 2007).
+    \end{itemize}
+    \column{.56\textwidth}
+    \begin{figure}
+      \includegraphics[width=\linewidth]{data_acc}
+      \caption{Observed share correct by difficulty; solid/dashed = 2k/16k thinking tokens.}
+    \end{figure}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------- 3  (~1.5 min)
+\begin{frame}{Data: we generated it ourselves}
+  \begin{columns}[T]
+    \column{.5\textwidth}\footnotesize
+    \textbf{Items (493 maths problems)}
+    \begin{itemize}
+      \item MATH-500 (Hendrycks et al.\ 2021; Lightman et al.\ 2023): level 1 (43), levels 2--5 (90 each)
+      \item AIME 2024/25 (60) and AIME 2026 (30, after the models' training cut-off)
+    \end{itemize}
+    \textbf{Test-takers (8 open models)}
+    \begin{itemize}
+      \item Qwen3 1.7B/4B/8B/14B, R1-Distill-7B, OLMo-3-7B, gpt-oss-20b, Nemotron-3-Nano
+    \end{itemize}
+    \column{.5\textwidth}\footnotesize
+    \textbf{Design}
+    \begin{itemize}
+      \item 2 thinking budgets (2,048 / 16,384 tokens) $\times$ 4 samples
+      \item $8 \times 493 \times 2 \times 4 = \mathbf{31{,}552}$ traces, 30 GPU-hours (RTX 6000 Ada, vLLM)
+      \item Budget forcing (s1): at the budget the thinking is cut and the answer forced
+            $\Rightarrow$ thinking length is \textbf{right-censored}
+      \item Grading: Math-Verify + our fix; \textbf{hand check} of 668 cases (150 random answers + 518 doubtful gradings) by 4 people, mostly double-coded
+    \end{itemize}
+  \end{columns}
+  \vspace{.5em}\footnotesize Previous use: MATH/AIME are standard LLM benchmarks; IRT on benchmarks: Fluid Benchmarking (Hofmann et al.\ 2025);
+  accuracy + CoT length: LaRT (2025, EM, no censoring).
+\end{frame}
+
+% ---------------------------------------------------------------- 4
+\begin{frame}{Thinking length grows with difficulty and hits the budget}
+  \begin{figure}
+    \includegraphics[height=.68\textheight]{data_len}
+    \caption{Thinking tokens per trace (log scale). At 2k most hard traces are cut at the budget (censored); at 16k many AIME traces still are.}
+  \end{figure}
+\end{frame}
+
+% ---------------------------------------------------------------- 5  (~1.5 min)
+\begin{frame}{Models}
+  \footnotesize Model $m$, item $i$, budget $b$ ($h_b=\pm\tfrac12$), $k_{mib}$ of $n=4$ samples correct, $\ell_i$ = centred difficulty level.
+  \begin{description}[M2 (main)]\setlength{\itemsep}{2pt}
+    \item[M0] Rasch-type GLMM: $k_{mib}\sim\mathrm{Bin}(4,p_{mib})$,\\
+      $\operatorname{logit} p_{mib} = \eta_{mib} = \beta_0 + \beta_h h_b + \beta_\ell \ell_i + \beta_s s_m + u_m + v_m h_b + w_i$
+    \item[M1] 2PL IRT: $\operatorname{logit} p_{mib} = \alpha_i\,\eta_{mib}$, $\log\alpha_i \sim N(0,\sigma_\alpha)$ (discrimination)
+    \item[M1b] M1 $+\ \beta_{h\ell}\, h_b \ell_i$ (budget gain depends on difficulty): $\hat\beta_{h\ell} = 1.19\ [0.81, 1.56]$
+    \item[M2 (main)] M1 jointly with thinking length $T$ of each trace:
+      \[ \log T_{mibs} \sim t_\nu(\mu_{mib}, \sigma_m), \ \text{right-censored at } \log b,\qquad
+         \mu_{mib} = \gamma_0 + \gamma_\ell \ell_i + \gamma_s s_m + \tau_m + \tau_i \]
+      $(w_i, \log\alpha_i, \tau_i)$ and $(u_m, v_m, \tau_m)$ correlated (multivariate normal, LKJ prior)
+  \end{description}
+  \footnotesize $s_m$ = centred $\log_{10}$ active parameters. All fitted with brms 2.24 / CmdStan, 4 chains $\times$ 2000 iterations.
+\end{frame}
+
+% ---------------------------------------------------------------- 6  (~1 min)
+\begin{frame}{Priors: explicit, proper, weakly informative}
+  \begin{columns}[T]
+    \column{.6\textwidth}\scriptsize
+    \begin{tabular}{@{}lll@{}}\toprule
+      Parameter & Prior & Reason \\\midrule
+      $\beta_0$ (logit) & $N(0, 1.5)$ & accuracy 5--95\,\% plausible \\
+      $\beta$ effects (logit) & $N(0, 1)$ & no effect beyond $\pm 2$ \\
+      group SDs (accuracy) & $\mathrm{Exp}(1)$ & \\
+      SD of $\log\alpha_i$ & $\mathrm{Exp}(2)$ & discrimination $\approx 0.5$--$2$ \\
+      correlations & $\mathrm{LKJ}(2)$ & mild shrinkage to 0 \\
+      $\gamma_0$ (log tokens) & $N(7.5, 1.5)$ & $\approx 1{,}800$ tokens; 100--30k \\
+      $\gamma$ effects & $N(0, 0.5)$ & \\
+      $\log\sigma$ & $N(-0.5, 0.5)$ & \\
+      $\nu$ & $\mathrm{Gamma}(2, 0.1)$ & heavy tails allowed \\\bottomrule
+    \end{tabular}
+    \column{.38\textwidth}
+    \begin{figure}
+      \includegraphics[width=\linewidth]{prior_pred}
+      \caption{Prior predictive share correct per cell (M0): covers all of $[0,1]$, piles up at 0 and 1 like the data.}
+    \end{figure}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------- 7
+\begin{frame}{Convergence}
+  \small
+  \begin{tabular}{@{}lrrrrl@{}}\toprule
+    Model & rows & minutes & divergences & max $\hat R$ & ESS \\\midrule
+    M0 (accuracy)     & 7,888 & 2.3 & 0 & 1.026 & 60 params bulk ESS $<400$ \\
+    M1 (2PL)          & 7,888 & 7.2 & 75 & 1.021 & 32 params bulk ESS $<400$ \\
+    M1b               & 7,888 & 5.4 & 6 & 1.015 & 76 params bulk ESS $<400$ \\
+    M0 prior only     & 7,888 & 0.5 & 0 & 1.003 & all $\ge 400$ \\
+    M2 (20\,\% items) & 3,168 & 10 & 3 & 1.006 & all $\ge 400$ \\\bottomrule
+  \end{tabular}
+  \begin{itemize}\small
+    \item Problems come from the \textbf{ceiling}: 334 of 493 items are solved by every sample of every model at 16k,
+          so their easiness is only bounded from below.
+    \item Fixes: longer chains, higher \texttt{adapt\_delta}, or pooling the ceiling items.
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------- 8  (~1.5 min)
+\begin{frame}{Results: ability and the gain from 8$\times$ more thinking}
+  \begin{columns}[T]
+    \column{.5\textwidth}
+    \begin{figure}\includegraphics[width=.85\linewidth]{ability}
+      \caption{Ability (M1b; posterior mean, 90\,\% interval).}\end{figure}
+    \column{.5\textwidth}
+    \begin{figure}\includegraphics[width=.85\linewidth]{gain}
+      \caption{Gain from 2k to 16k tokens (logit).}\end{figure}
+  \end{columns}
+  \footnotesize gpt-oss-20b first, but $P(\text{gpt-oss} > \text{Qwen3-14B}) = 0.88$ only; every model gains ($P(\text{gain}\le 0)=0$);
+  OLMo gains most. Size (active parameters) has no clear effect: $0.13\ [-1.52, 1.68]$.
+\end{frame}
+
+% ---------------------------------------------------------------- 9
+\begin{frame}{Results: the joint model (M2)}
+  \begin{itemize}\small
+    \item Easy items are \textbf{fast}: $\operatorname{cor}(\text{easiness}, \text{time-intensity}) = -0.84\ [-0.92, -0.74]$
+    \item One difficulty level $\approx +0.73$ log-tokens $\approx \times 2.1$ thinking
+    \item Model level: verbosity is \emph{not} clearly related to ability ($-0.21\ [-0.75, 0.43]$)
+    \item Nemotron and gpt-oss think shortest, OLMo longest
+  \end{itemize}
+  \footnotesize (20\,\% item subset, 1 trace per cell; full fit is the next step.)
+\end{frame}
+
+% ---------------------------------------------------------------- 10  (~1.5 min)
+\begin{frame}{Model comparison and posterior predictive check}
+  \begin{columns}[T]
+    \column{.42\textwidth}\small
+    PSIS-LOO over model $\times$ item $\times$ budget cells:\\[.3em]
+    \footnotesize
+    \begin{tabular}{@{}lrr@{}}\toprule
+      Model & $\Delta$elpd & SE \\\midrule
+      M1b (+ budget$\times$level) & 0 & -- \\
+      M1 (2PL) & $-12.3$ & 6.5 \\
+      M0 (Rasch-type) & $-269.3$ & 37.1 \\\bottomrule
+    \end{tabular}\\[.4em]
+    \small Item discrimination matters a lot; the interaction helps a little ($\approx 2$ SE).
+    1--2\,\% of Pareto $k > 0.7$ $\Rightarrow$ next: grouped 10-fold CV over items.
+    \column{.56\textwidth}
+    \begin{figure}\includegraphics[width=\linewidth]{ppc_level_budget}
+      \caption{Posterior predictive share correct by difficulty and budget (x = observed).}\end{figure}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------- 11
+\begin{frame}{Limitations and next steps}
+  \begin{itemize}\small
+    \item Grading is automatic; the hand check (4 people, double-coded) measures its error rate \todo{result}.
+    \item Ceiling items dominate; convergence not yet clean.
+    \item Length models use 1 of 4 traces per cell (runtime).
+    \item FP8 KV cache for 7 of 8 models; R1-Distill with default cache.
+    \item 8 models only: model-level correlations are weakly identified.
+    \item Next: full M2 + M3 (no censoring), grouped CV, calibration, prior sensitivity (\texttt{priorsense}),
+          best budget per difficulty: $\max_b\ E[\text{acc}] - \lambda E[\text{tokens}]$.
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------- 12
+\begin{frame}{Conclusion and what we learned}
+  \begin{columns}[T]
+    \column{.5\textwidth}\small
+    \textbf{Conclusion}
+    \begin{itemize}
+      \item Extra thinking helps every model, mostly on hard items.
+      \item Ranking at the top is uncertain; posterior probabilities say how much.
+      \item Thinking time is a strong signal of item difficulty.
+    \end{itemize}
+    \column{.5\textwidth}\small
+    \textbf{Reflection}
+    \begin{itemize}
+      \item \todo{own learnings: e.g. censoring, identification of 2PL in brms, ceiling effects, cost of joint models}
+    \end{itemize}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------- 13
+\begin{frame}{TL;DR}
+  \begin{itemize}
+    \item 8 reasoning LLMs $\times$ 493 maths problems $\times$ 2 thinking budgets, modelled like a psychometric test.
+    \item 8$\times$ more thinking raises accuracy for all models, by far most on hard items.
+    \item Harder items take longer ($r \approx -0.84$ between easiness and thinking time).
+    \item Bayesian IRT gives rankings \emph{with} uncertainty instead of a leaderboard.
+  \end{itemize}
+  \vfill
+  \small Contact: \todo{e-mail addresses} \quad Code and data: \texttt{github.com/EmilStasevski/ThinkIrt}
+\end{frame}
+
+% ---------------------------------------------------------------- backup
+\appendix
+\begin{frame}{Backup: hand check of the automatic grading}
+  \small \todo{agreement between coders, grader error rate, error reasons by budget/model (handcheck/errors.csv)}
+\end{frame}
+
+\end{document}

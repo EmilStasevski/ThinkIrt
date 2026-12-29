@@ -38,6 +38,12 @@ pri_m1 <- c(prior(normal(0, 1.5), class = b, nlpar = eta, coef = Intercept),
             prior(exponential(2), class = sd, nlpar = logalpha),
             prior(lkj(2),         class = cor))
 
+# M1b: M1 plus budget x difficulty (m0_acc / m1 overpredict AIME at 2k: the budget gain should grow with difficulty).
+f_m1b <- bf(k | trials(n) ~ exp(logalpha) * eta,
+            eta      ~ 1 + hi_c * level_c + log_params_c + (1 + hi_c | llm) + (1 | i | item),
+            logalpha ~ 0 + (1 | i | item),
+            nl = TRUE)
+
 # M2: joint accuracy + censored length; |p| shares llm effects, |q| item effects. Same identification as M1.
 make_d2 <- function(acc, len, censored = TRUE) {
   len2 <- if (censored) len else mutate(len, cens = "none")          # M3: capped traces treated as ended at the budget
@@ -67,6 +73,7 @@ spec <- function(name, acc, len) switch(name,
   m0_acc = list(f = f_m0_acc, data = acc, family = binomial(), prior = pri_rasch),
   m0_len = list(f = f_m0_len, data = len, family = student(), prior = pri_len),
   m1     = list(f = f_m1, data = acc, family = binomial(), prior = pri_m1),
+  m1b    = list(f = f_m1b, data = acc, family = binomial(), prior = pri_m1),
   m2     = list(f = f_acc + f_len + set_rescor(FALSE), data = make_d2(acc, len), family = NULL, prior = pri_m2),
   m3     = list(f = f_acc + f_len + set_rescor(FALSE), data = make_d2(acc, len, censored = FALSE), family = NULL, prior = pri_m2),
   stop("unknown model ", name))
