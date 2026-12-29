@@ -25,7 +25,9 @@ Full guide with field meanings, rules and examples: [../README.md](../README.md#
    value first appear? Problems with a drawing show it, plus the Asymptote code the model actually read. Reasons and tips: [../README.md](../README.md#how-to-find-the-error-in-the-models-reasoning).
 
 ## When done
-Press **Download codes.csv** and put the file into this folder, or commit it. Your codes are kept in the browser
+First check the bar at the bottom of the page: it must say **0 not coded** and show no red rows. Use
+**next not coded ›** / **next red ›** (or **list**, which links every open row) to find what is left: open rows carry an
+orange *not coded yet* tag, zeros without a reason a red *0 without reason* tag. Then press **Download codes.csv** and put the file into this folder, or commit it. Your codes are kept in the browser
 in the meantime, also after closing it. Most rows are also coded by one other person, so don't compare notes until
 both of you are finished.
 

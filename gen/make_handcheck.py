@@ -304,7 +304,9 @@ Full guide with field meanings, rules and examples: [../README.md](../README.md#
    value first appear? Problems with a drawing show it, plus the Asymptote code the model actually read. Reasons and tips: [../README.md](../README.md#how-to-find-the-error-in-the-models-reasoning).
 
 ## When done
-Press **Download codes.csv** and put the file into this folder, or commit it. Your codes are kept in the browser
+First check the bar at the bottom of the page: it must say **0 not coded** and show no red rows. Use
+**next not coded ›** / **next red ›** (or **list**, which links every open row) to find what is left: open rows carry an
+orange *not coded yet* tag, zeros without a reason a red *0 without reason* tag. Then press **Download codes.csv** and put the file into this folder, or commit it. Your codes are kept in the browser
 in the meantime, also after closing it. Most rows are also coded by one other person, so don't compare notes until
 both of you are finished.
 
@@ -393,7 +395,7 @@ def html_page(p, tabs, diag={}):
             why = (f'<div class="diag">Why is the model wrong? <select>{opts}</select>'
                     f'<input class="where" placeholder="where: ¶ number(s) of the first wrong step">'
                     f'<span style="font-size:.85em;color:#a40"> + in the comment a few words on what is wrong (not needed for cut_off / abandoned_right)</span></div>')
-            parts.append(f'<div class="card" data-id="{esc(r["check_id"])}"><div class="hd">{esc(r["check_id"])}'
+            parts.append(f'<div class="card" id="c-{esc(r["check_id"])}" data-id="{esc(r["check_id"])}"><div class="hd"><span>{esc(r["check_id"])} <span class="tag"></span></span>'
                          f'<span class="btns"><button class="b1">1</button><button class="b0">0</button><button class="bq">?</button>'
                          f'<input class="cm" placeholder="if 0: briefly why the model is wrong"></span></div>{why}{fields}{rs}</div>')
     rules = "".join(f"<li>{esc(x)}</li>" for x in RULES[1:] if not x.isupper() and "yellow" not in x)
@@ -418,7 +420,11 @@ details summary{{font-size:.75em;color:#888;cursor:pointer}} .m{{display:inline-
 .card.zero .diag{{display:block}} .diag select{{max-width:28em}} .diag .where{{width:22em}}
 button{{width:2.5em;margin-left:.3em}} button.on{{background:#2a2;color:#fff}} button.b0.on{{background:#c22}} button.bq.on{{background:#d90}}
 input{{margin-left:.5em;width:16em}} input.cm{{width:24em}}
-#bar{{position:fixed;bottom:0;left:0;right:0;background:#eee;padding:.5em;text-align:center;z-index:3}} small{{font-weight:normal;color:#777;margin-left:.5em}}</style>
+#bar{{position:fixed;bottom:0;left:0;right:0;background:#eee;padding:.5em;text-align:center;z-index:3}}
+.tag{{font-size:.75em;font-weight:bold;padding:1px 6px;border-radius:8px;margin-left:.5em}} .tag.nc{{background:#ffe2b8;color:#8a4b00}} .tag.nr{{background:#c22;color:#fff}}
+.card.flash{{outline:3px solid #36f}} #tl{{max-height:40vh;overflow-y:auto;text-align:left;background:#fff;border:1px solid #ccc;padding:.4em;margin-top:.4em}}
+#tl a{{display:inline-block;margin:2px 4px;padding:1px 5px;border-radius:4px;text-decoration:none;font-size:.85em}} #tl a.nc{{background:#ffe2b8;color:#8a4b00}} #tl a.nr{{background:#c22;color:#fff}}
+#tl h4{{margin:.3em 0}} small{{font-weight:normal;color:#777;margin-left:.5em}}</style>
 </head><body><h1>Grading hand check: person {p}</h1><ul>{rules}</ul>
 <p style="font-size:1.15em;border:2px solid #c60;padding:.5em;background:#fff8ee"><b>A comment is needed ONLY when you code 0</b>,
 i.e. when the model's final answer differs from the gold answer. For <b>1</b> no comment is needed: click and move on.
@@ -427,18 +433,33 @@ For <b>?</b> write a few words on why you are unsure.</p>
 the first wrong step in the model's reasoning, and in the comment add <b>a few words</b> on what exactly is wrong. <b>No comment needed for cut_off and abandoned_right</b>
 (reason + ¶ say it all); <b>required for gold_wrong and unclear</b>. You don't need to solve the problem. Open <i>Model reasoning</i> at the bottom
 of the card; paragraphs that mention the gold answer are marked ★. Main reasons:</p><ul>{errs}</ul>
+<p><b>Finding what is left:</b> every row not coded yet has an orange <span class="tag nc">not coded yet</span> tag, and every 0 without a
+reason a red <span class="tag nr">0 without reason</span> tag. The bar at the bottom counts both; <i>next not coded</i> and <i>next red</i> jump
+to the next such row, and <i>list</i> shows links to all of them.</p>
 <p>Codes are saved in this browser automatically. Press <b>Download codes.csv</b> when done and put the file into <code>handcheck/person{p}/</code>.</p>
 {"".join(parts)}
 <p><small>{esc(SOURCES)}</small></p>
-<div id="bar"><span id="n"></span> <button style="width:auto" onclick="dl()">Download codes.csv</button>
-<label style="margin-left:1em;font-size:.9em">Import codes.csv <input type="file" accept=".csv" onchange="imp(this.files[0])" style="width:auto"></label></div>
+<div id="bar"><span id="n"></span> <button style="width:auto" onclick="go('nc')">next not coded &#8250;</button>
+<button style="width:auto" onclick="go('nr')">next red (0 without reason) &#8250;</button>
+<button style="width:auto" onclick="const t=document.getElementById('tl');t.hidden=!t.hidden">list</button>
+<button style="width:auto" onclick="dl()">Download codes.csv</button>
+<label style="margin-left:1em;font-size:.9em">Import codes.csv <input type="file" accept=".csv" onchange="imp(this.files[0])" style="width:auto"></label><div id="tl" hidden></div></div>
 <script>
 const K='handcheck-person{p}', S=JSON.parse(localStorage.getItem(K)||'{{}}'), F=['code','comment','error_type','where'];
 function save(){{localStorage.setItem(K,JSON.stringify(S));const c=document.querySelectorAll('.card');
  let d=0,z=0;c.forEach(e=>{{const s=S[e.dataset.id];const ok=!!(s&&s.code),zero=ok&&s.code==='0',miss=zero&&!s.error_type;
  e.classList.toggle('done',ok&&!miss);e.classList.toggle('unsure',ok&&s.code==='?');e.classList.toggle('todo',miss);e.classList.toggle('zero',zero);d+=ok?1:0;z+=miss?1:0;
+ const g=e.querySelector('.tag');g.className='tag'+(ok?(miss?' nr':''):' nc');g.textContent=ok?(miss?'0 without reason':''):'not coded yet';
  e.querySelectorAll('.btns button').forEach(b=>b.classList.toggle('on',ok&&b.textContent===s.code))}});
- document.getElementById('n').textContent=d+' of '+c.length+' coded'+(z?', '+z+' zeros still without a reason (red)':'');}}
+ document.getElementById('n').textContent=d+' of '+c.length+' coded, '+(c.length-d)+' not coded'+(z?', '+z+' zeros still without a reason (red)':'');
+ let L={{nc:[],nr:[]}};c.forEach(e=>{{const t=e.querySelector('.tag');if(t.classList.contains('nc'))L.nc.push(e.dataset.id);if(t.classList.contains('nr'))L.nr.push(e.dataset.id)}});
+ const lk=(k,a)=>a.map(i=>'<a class="'+k+'" href="#c-'+i+'" data-i="'+i+'" onclick="go1(this.dataset.i);return false">'+i+'</a>').join('');
+ document.getElementById('tl').innerHTML='<h4>Red: 0 without a reason ('+L.nr.length+')</h4>'+(lk('nr',L.nr)||'none')+
+  '<h4>Not coded yet ('+L.nc.length+')</h4>'+(lk('nc',L.nc)||'none, all coded');}}
+function go1(i){{const e=document.getElementById('c-'+i);e.scrollIntoView({{block:'start'}});e.classList.add('flash');setTimeout(()=>e.classList.remove('flash'),1500)}}
+function go(k){{const c=[...document.querySelectorAll('.card')].filter(e=>e.querySelector('.tag').classList.contains(k));
+ if(!c.length){{alert(k==='nc'?'All rows are coded.':'No red rows: every 0 has a reason.');return}}
+ const n=c.find(e=>e.getBoundingClientRect().top>5)||c[0];go1(n.dataset.id)}}
 function fill(e){{const s=S[e.dataset.id];e.querySelector('.cm').value=s.comment||'';e.querySelector('select').value=s.error_type||'';
  e.querySelector('.where').value=s.where||''}}
 document.querySelectorAll('.card').forEach(e=>{{const id=e.dataset.id;S[id]=Object.assign({{code:'',comment:'',error_type:'',where:''}},S[id]);

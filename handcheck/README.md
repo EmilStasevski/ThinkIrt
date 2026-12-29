@@ -10,7 +10,7 @@ Checks by hand how often the automatic grading is wrong, for both the original g
 | [`person3/`](person3/) | 273 | `check.html` in a browser |
 | [`person4/`](person4/) | 273 | `check.html` in a browser |
 
-Each folder has `check.html` (maths rendered, 1 / 0 / ? buttons, codes saved in the browser, **Download codes.csv** button),
+Each folder has `check.html` (maths rendered, 1 / 0 / ? buttons, codes saved in the browser, **Download codes.csv** button; rows not coded yet carry an orange *not coded yet* tag and zeros without a reason a red one, and the bottom bar has **next not coded ›**, **next red ›** and a **list** of links to all open rows),
 `codes.xlsx` (the same rows for coding in Excel instead) and a short README. Do the *Sample* part first: it is blind, and the other two
 parts reveal the automatic verdict. Expect about 2–3 hours for the codes, plus 5–10 minutes for each answer you code 0 (about 50 per person, mostly in *Sample*); most Disagreement rows take seconds.
 
